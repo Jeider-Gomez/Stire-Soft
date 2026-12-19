@@ -1,0 +1,366 @@
+{
+  "fecha": "2026-12-19T06:41:54.659Z",
+  "base": "http://localhost:3005",
+  "rutas": [
+    {
+      "rol": "estudiante",
+      "ruta": "/estudiante",
+      "llego": "/estudiante",
+      "fria": {
+        "total": 1012,
+        "lcp": 384,
+        "kb": 374,
+        "kbJs": 328,
+        "pedidos": 251,
+        "url": "/estudiante"
+      },
+      "caliente": {
+        "total": 863,
+        "lcp": 272,
+        "kb": 2,
+        "kbJs": 0,
+        "pedidos": 251,
+        "url": "/estudiante"
+      },
+      "celular": {
+        "total": 16344,
+        "lcp": 12776,
+        "kb": 383,
+        "kbJs": 338,
+        "pedidos": 251,
+        "url": "/estudiante"
+      },
+      "axe": []
+    },
+    {
+      "rol": "estudiante",
+      "ruta": "/estudiante/unidad/1",
+      "llego": "/estudiante/unidad/1",
+      "fria": {
+        "total": 1001,
+        "lcp": 416,
+        "kb": 384,
+        "kbJs": 340,
+        "pedidos": 251,
+        "url": "/estudiante/unidad/1"
+      },
+      "caliente": {
+        "total": 803,
+        "lcp": 268,
+        "kb": 2,
+        "kbJs": 0,
+        "pedidos": 251,
+        "url": "/estudiante/unidad/1"
+      },
+      "celular": {
+        "total": 17947,
+        "lcp": 13664,
+        "kb": 391,
+        "kbJs": 347,
+        "pedidos": 251,
+        "url": "/estudiante/unidad/1"
+      },
+      "axe": []
+    },
+    {
+      "rol": "estudiante",
+      "ruta": "/estudiante/repasos",
+      "llego": "/estudiante/repasos",
+      "fria": {
+        "total": 987,
+        "lcp": 368,
+        "kb": 393,
+        "kbJs": 346,
+        "pedidos": 251,
+        "url": "/estudiante/repasos"
+      },
+      "caliente": {
+        "total": 775,
+        "lcp": 212,
+        "kb": 2,
+        "kbJs": 0,
+        "pedidos": 251,
+        "url": "/estudiante/repasos"
+      },
+      "celular": {
+        "total": 16372,
+        "lcp": 13312,
+        "kb": 391,
+        "kbJs": 345,
+        "pedidos": 251,
+        "url": "/estudiante/repasos"
+      },
+      "axe": []
+    },
+    {
+      "rol": "estudiante",
+      "ruta": "/estudiante/progreso",
+      "llego": "/estudiante/progreso",
+      "fria": {
+        "total": 1103,
+        "lcp": 512,
+        "kb": 381,
+        "kbJs": 334,
+        "pedidos": 251,
+        "url": "/estudiante/progreso"
+      },
+      "caliente": {
+        "total": 767,
+        "lcp": 200,
+        "kb": 2,
+        "kbJs": 0,
+        "pedidos": 251,
+        "url": "/estudiante/progreso"
+      },
+      "celular": {
+        "total": 17883,
+        "lcp": 12336,
+        "kb": 409,
+        "kbJs": 362,
+        "pedidos": 251,
+        "url": "/estudiante/progreso"
+      },
+      "axe": []
+    },
+    {
+      "rol": "docente",
+      "ruta": "/docente",
+      "llego": "/docente",
+      "fria": {
+        "total": 918,
+        "lcp": 328,
+        "kb": 397,
+        "kbJs": 351,
+        "pedidos": 251,
+        "url": "/docente"
+      },
+      "caliente": {
+        "total": 778,
+        "lcp": 204,
+        "kb": 2,
+        "kbJs": 0,
+        "pedidos": 251,
+        "url": "/docente"
+      },
+      "celular": {
+        "total": 16794,
+        "lcp": 11996,
+        "kb": 387,
+        "kbJs": 342,
+        "pedidos": 251,
+        "url": "/docente"
+      },
+      "axe": []
+    },
+    {
+      "rol": "docente",
+      "ruta": "/docente/clase/1",
+      "llego": "/docente/clase/1",
+      "fria": {
+        "total": 913,
+        "lcp": 284,
+        "kb": 387,
+        "kbJs": 343,
+        "pedidos": 251,
+        "url": "/docente/clase/1"
+      },
+      "caliente": {
+        "total": 749,
+        "lcp": 180,
+        "kb": 2,
+        "kbJs": 0,
+        "pedidos": 251,
+        "url": "/docente/clase/1"
+      },
+      "celular": {
+        "total": 19395,
+        "lcp": 11296,
+        "kb": 443,
+        "kbJs": 397,
+        "pedidos": 251,
+        "url": "/docente/clase/1"
+      },
+      "axe": []
+    },
+    {
+      "rol": "docente",
+      "ruta": "/docente/entregas",
+      "llego": "/docente/entregas",
+      "fria": {
+        "total": 1016,
+        "lcp": 420,
+        "kb": 404,
+        "kbJs": 359,
+        "pedidos": 251,
+        "url": "/docente/entregas"
+      },
+      "caliente": {
+        "total": 734,
+        "lcp": 168,
+        "kb": 2,
+        "kbJs": 0,
+        "pedidos": 251,
+        "url": "/docente/entregas"
+      },
+      "celular": {
+        "total": 18233,
+        "lcp": 11400,
+        "kb": 389,
+        "kbJs": 344,
+        "pedidos": 251,
+        "url": "/docente/entregas"
+      },
+      "axe": []
+    },
+    {
+      "rol": "docente",
+      "ruta": "/docente/contenidos",
+      "llego": "/docente/contenidos",
+      "fria": {
+        "total": 898,
+        "lcp": 312,
+        "kb": 445,
+        "kbJs": 401,
+        "pedidos": 251,
+        "url": "/docente/contenidos"
+      },
+      "caliente": {
+        "total": 720,
+        "lcp": 168,
+        "kb": 2,
+        "kbJs": 0,
+        "pedidos": 251,
+        "url": "/docente/contenidos"
+      },
+      "celular": {
+        "total": 19040,
+        "lcp": 13736,
+        "kb": 439,
+        "kbJs": 393,
+        "pedidos": 251,
+        "url": "/docente/contenidos"
+      },
+      "axe": []
+    },
+    {
+      "rol": "admin",
+      "ruta": "/admin",
+      "llego": "/admin",
+      "fria": {
+        "total": 827,
+        "lcp": 264,
+        "kb": 398,
+        "kbJs": 354,
+        "pedidos": 251,
+        "url": "/admin"
+      },
+      "caliente": {
+        "total": 683,
+        "lcp": 148,
+        "kb": 2,
+        "kbJs": 0,
+        "pedidos": 251,
+        "url": "/admin"
+      },
+      "celular": {
+        "total": 14151,
+        "lcp": 9340,
+        "kb": 350,
+        "kbJs": 308,
+        "pedidos": 211,
+        "url": "/admin"
+      },
+      "axe": []
+    },
+    {
+      "rol": "admin",
+      "ruta": "/admin/dashboard",
+      "llego": "/admin/dashboard",
+      "fria": {
+        "total": 874,
+        "lcp": 308,
+        "kb": 393,
+        "kbJs": 349,
+        "pedidos": 251,
+        "url": "/admin/dashboard"
+      },
+      "caliente": {
+        "total": 674,
+        "lcp": 148,
+        "kb": 2,
+        "kbJs": 0,
+        "pedidos": 251,
+        "url": "/admin/dashboard"
+      },
+      "celular": {
+        "total": 14580,
+        "lcp": 9588,
+        "kb": 356,
+        "kbJs": 314,
+        "pedidos": 215,
+        "url": "/admin/dashboard"
+      },
+      "axe": []
+    },
+    {
+      "rol": "admin",
+      "ruta": "/admin/catalogo",
+      "llego": "/admin/catalogo",
+      "fria": {
+        "total": 957,
+        "lcp": 388,
+        "kb": 393,
+        "kbJs": 349,
+        "pedidos": 251,
+        "url": "/admin/catalogo"
+      },
+      "caliente": {
+        "total": 682,
+        "lcp": 136,
+        "kb": 2,
+        "kbJs": 0,
+        "pedidos": 251,
+        "url": "/admin/catalogo"
+      },
+      "celular": {
+        "total": 14498,
+        "lcp": 8456,
+        "kb": 353,
+        "kbJs": 311,
+        "pedidos": 212,
+        "url": "/admin/catalogo"
+      },
+      "axe": []
+    },
+    {
+      "rol": "admin",
+      "ruta": "/admin/sistema",
+      "llego": "/admin/sistema",
+      "fria": {
+        "total": 853,
+        "lcp": 288,
+        "kb": 391,
+        "kbJs": 348,
+        "pedidos": 251,
+        "url": "/admin/sistema"
+      },
+      "caliente": {
+        "total": 757,
+        "lcp": 176,
+        "kb": 2,
+        "kbJs": 0,
+        "pedidos": 251,
+        "url": "/admin/sistema"
+      },
+      "celular": {
+        "total": 13980,
+        "lcp": 8600,
+        "kb": 349,
+        "kbJs": 308,
+        "pedidos": 209,
+        "url": "/admin/sistema"
+      },
+      "axe": []
+    }
+  ]
+}

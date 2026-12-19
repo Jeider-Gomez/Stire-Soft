@@ -28,8 +28,12 @@ Punto de retorno del proyecto: la etiqueta `v3.0.0` marca este estado. Quien con
 - **Pendientes cerrados:** P38 (repaso sin rojo en «Mi progreso»), P32 (la cámara de la asistencia sigue al plegar el
   panel), P24 (`/admin/usuarios` redirige con el router) y el hallazgo 2 de la simulación del novato (en el celular el
   recorrido señala el formulario y el globo baja de 268 a 201 px).
+- **P59, carga en el celular:** los íconos van en un solo archivo y Rollup junta los trozos pequeños
+  (`nuxt.config.ts`). Medido con `scripts/v3/medir-partida.mjs` antes y después: de 210–250 pedidos a 90–129 por página
+  y, en un celular con 3G rápida, de 14–19 s a 9–11 s en la primera visita (`docs/v3/medicion/README.md`). Recorrido de
+  humo: 17 pantallas de los tres roles sin errores en la consola.
 - **Prueba de la encuesta SUS:** ya no depende de la zona horaria de la máquina.
-- **Verificación:** `npm run build` sin errores, 3113 pruebas en verde (294 suites), `nuxi typecheck` sin errores,
+- **Verificación:** `npm run build` sin errores, 3114 pruebas en verde (294 suites), `nuxi typecheck` sin errores,
   `nuxt generate` correcto, y recorrido en local con el docente demo (reordenar y recargar, botón de la guía).
 - **Despliegue:** todo es del frontend (Vercel lo publica al llegar a `main`). El servidor no cambia; sigue
   pendiente desplegar `746a82e` (juez al entregar), del 20/11.

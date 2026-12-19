@@ -1,4 +1,14 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import type { OutputOptions } from 'rollup'
+
+// P59 (se aplica en `hooks['vite:extendConfig']`, abajo). Nuxt compila con su propio Vite 7, que usa Rollup 4: por eso el tipo es el de Rollup.
+// Los tipos de la configuración salen del Vite 8 que instalan las devtools (usa Rolldown, sin
+// `experimentalMinChunkSize`); como constante aparte se comprueba contra Rollup, el que de verdad corre, sin un cast.
+const salidaRollup: OutputOptions = {
+  manualChunks: (id: string) => (/[\\/]node_modules[\\/]lucide-vue-next[\\/]/.test(id) ? 'iconos' : undefined),
+  experimentalMinChunkSize: 10_000,
+}
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
@@ -71,6 +81,21 @@ export default defineNuxtConfig({
 
   typescript: {
     strict: true
-  }
+  },
+
+  // P59: en un celular con conexión lenta cada página pedía 210–250 archivos (medido el 19/12 con
+  // scripts/v3/medir-partida.mjs), la mitad de menos de 2 KB: cada ícono de Lucide y cada utilidad pequeña era un
+  // archivo aparte, y con 0,5 s de latencia por ronda eso suma más que el peso. Los íconos van en un solo archivo y
+  // Rollup junta los trozos pequeños sin efectos secundarios; las páginas y las librerías grandes (editor de código,
+  // recorrido guiado) siguen cargándose solo cuando se usan. Nuxt compila con su propio Vite 7 (Rollup 4).
+  hooks: {
+    'vite:extendConfig'(config) {
+      // Nuxt ya trae `build.rollupOptions.output` (nombres de archivo); se le suman las dos opciones.
+      const opciones = config.build?.rollupOptions
+      if (!opciones || Array.isArray(opciones.output)) return
+      // Object.assign une la salida de Rollup con la que ya trae Nuxt sin exigir que los dos tipos coincidan (arriba).
+      opciones.output = Object.assign(opciones.output ?? {}, salidaRollup)
+    },
+  },
 })
 

@@ -153,3 +153,13 @@ describe('docente: la guía vuelve al editor de la lección (v3)', () => {
     expect(e).toContain('contenidos.cargarExplicaciones(props.leccion.id)');
   });
 });
+
+describe('P59: menos pedidos en la primera visita', () => {
+  it('los íconos van juntos y Rollup junta los trozos pequeños (Nuxt compila con Vite 7 y Rollup 4)', () => {
+    const c = leer('nuxt.config.ts');
+    expect(c).toContain("'vite:extendConfig'(config)");
+    expect(c).toContain('const salidaRollup: OutputOptions = {');
+    expect(c).toMatch(/manualChunks: \(id: string\) => \(.*lucide-vue-next.*'iconos'/);
+    expect(c).toContain('experimentalMinChunkSize: 10_000');
+  });
+});
