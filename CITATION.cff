@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "Si usas STIRE en un trabajo académico, cítalo con estos datos."
 title: "STIRE: sistema tutor inteligente con repetición espaciada para el aprendizaje de Fundamentos de Algoritmia"
 type: software
-version: 2.0.0
-date-released: 2026-10-17
+version: 3.0.0
+date-released: 2026-12-19
 url: "https://stire-soft.vercel.app"
 repository-code: "https://github.com/Jeider-Gomez/Stire-Soft"
 abstract: >-

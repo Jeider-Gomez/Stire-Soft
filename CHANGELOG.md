@@ -12,9 +12,31 @@ entry to the oldest.
 
 ---
 
-## v3 en construcción — rama `feat/v3-fase-a`, sin desplegar
+## v3.0.0 — cierre del semestre 2026-2 y proyecto listo para continuar · 19 de Diciembre de 2026
 
-El plan está en `docs/v3/`. Lo que se construye en la rama no se despliega hasta el visto bueno del equipo.
+Punto de retorno del proyecto: la etiqueta `v3.0.0` marca este estado. Quien continúe empieza por
+`docs/CONTINUAR_STIRE.md`.
+
+- **Para continuar:** `docs/CONTINUAR_STIRE.md` (estado, primer día, 12 preguntas de investigación abiertas) y
+  `docs/DESPLIEGUE.md` reescrito para Azure for Students + Vercel desde cero. `docs/` depurado: bitácoras, pitch,
+  informes de IA, archivo y planes ejecutados fuera (siguen en el commit `ce334e9`).
+- **Comprobación automática en GitHub** (`.github/workflows/ci.yml`): build, pruebas, tipos y sitio estático en cada
+  push y Pull Request.
+- **Docente:** subir y bajar los ejercicios de una lección (campo `order`, ya aceptado por el servidor); la guía
+  «Para que sea una buena lección» vuelve al editor v3 y lleva al ejercicio justo (copia ese ejercicio como parecido y
+  abre la copia para editarla); los avisos de pocos parecidos nombran y abren su ejercicio.
+- **Pendientes cerrados:** P38 (repaso sin rojo en «Mi progreso»), P32 (la cámara de la asistencia sigue al plegar el
+  panel), P24 (`/admin/usuarios` redirige con el router) y el hallazgo 2 de la simulación del novato (en el celular el
+  recorrido señala el formulario y el globo baja de 268 a 201 px).
+- **Prueba de la encuesta SUS:** ya no depende de la zona horaria de la máquina.
+- **Verificación:** `npm run build` sin errores, 3113 pruebas en verde (294 suites), `nuxi typecheck` sin errores,
+  `nuxt generate` correcto, y recorrido en local con el docente demo (reordenar y recargar, botón de la guía).
+- **Despliegue:** todo es del frontend (Vercel lo publica al llegar a `main`). El servidor no cambia; sigue
+  pendiente desplegar `746a82e` (juez al entregar), del 20/11.
+
+## v3 — construcción (noviembre de 2026)
+
+El plan está en `docs/v3/`. Se desplegó en Azure el 20/11 (`cccc18a`).
 
 ### Revisión antes de desplegar (Fases E y F) · 16 de Noviembre de 2026
 

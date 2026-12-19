@@ -28,7 +28,7 @@ Tecnología: NestJS 11 + TypeORM + MariaDB (backend), Nuxt 3 estático (frontend
 | Qué | Estado |
 |---|---|
 | Aplicación | En producción: https://stire-soft.vercel.app (frontend) y https://stire-unicor.duckdns.org (API), en la cuenta de Azure for Students de Jeider Gómez. **Esa máquina no se hereda**: quien continúe monta la suya (sección 4) |
-| Código | `main` compila y pasa ≈3000 pruebas automáticas (`npm run build && npm test`). El servidor quedó al día con `main` del 20/11, salvo el commit `746a82e` (mejora del juez al entregar), que falta desplegar |
+| Código | Versión **`v3.0.0`** (etiqueta en GitHub: el punto de retorno). `main` compila y pasa ≈3100 pruebas; GitHub lo comprueba solo en cada cambio (pestaña *Actions*). El servidor quedó al día con `main` del 20/11, salvo el commit `746a82e` (mejora del juez al entregar), que falta desplegar |
 | Contenido | Dos cursos completos como datos: Fundamentos de Algoritmia 203413 y Pensamiento algorítmico desde cero (`src/seeds/cursos/`, `docs/cursos/`) |
 | Evaluación con personas | 10 personas (familiares y conocidos de distintos lugares, **no** estudiantes del curso), 4 respuestas SUS, evaluación heurística humana del equipo, auditoría de accesibilidad, simulaciones de docente y estudiantes |
 | Artículos | Uno para *Acta Scientiæ Informaticæ* (6 páginas, completo salvo datos de autores) y un borrador para la revista RIED (implementación y evaluación) |
@@ -45,7 +45,7 @@ Tecnología: NestJS 11 + TypeORM + MariaDB (backend), Nuxt 3 estático (frontend
    cd frontend-nuxt && npm ci && npm run dev   # http://localhost:3000
    ```
    Cuentas de demostración (contraseña `Demo1234!`): `docente.demo@stire.local`, `estudiante1.demo@stire.local`.
-3. **Comprueba que todo está sano:** `npm run build && npm test`. Antes de cerrar un bloque grande de trabajo,
+3. **Comprueba que todo está sano:** `npm run build && npm test` (lo mismo corre GitHub en cada push: `.github/workflows/ci.yml`). Antes de cerrar un bloque grande de trabajo,
    `npm run verify:clean` (instala de cero, migra, siembra, compila, arranca y hace un login real).
 4. **Lee, en este orden:** [`../CLAUDE.md`](../CLAUDE.md) (reglas de ingeniería) → [`00_VISION_FUNCIONAL.md`](00_VISION_FUNCIONAL.md)
    → [`01_ARQUITECTURA_Y_DISENO.md`](01_ARQUITECTURA_Y_DISENO.md) → [`03_MOTOR_Y_TUTOR.md`](03_MOTOR_Y_TUTOR.md)
