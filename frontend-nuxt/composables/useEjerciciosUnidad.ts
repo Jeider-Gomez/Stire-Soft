@@ -1,7 +1,8 @@
 import { computed, ref, type InjectionKey } from 'vue'
 import { useAvisos } from '~/composables/useAvisos'
+import { grupoDeActividad } from '~/utils/estadoCurso'
 import {
-  casillasConPocosEjercicios, consultaBanco,
+  casillasConPocosEjercicios, consultaBanco, moverEjercicio,
   type EjercicioDeLaLeccion, type EjercicioDelBanco, type FiltrosBanco, type TipoDeActividad,
 } from '~/utils/ejerciciosUnidad'
 
@@ -26,6 +27,7 @@ export function useEjerciciosUnidad(unidadId: number, alContar: (n: number) => v
   /** Algo que conviene revisar aunque se guardó (p. ej. una variante igual al original). */
   const advertencia = ref<string | null>(null)
   const duplicando = ref(false)
+  const moviendo = ref(false)
   const deLaUnidadEnBanco = ref<EjercicioDelBanco[]>([])
 
   const visibles = computed(() => ejercicios.value.filter((a) => a.status !== 'archived'))
@@ -98,6 +100,27 @@ export function useEjerciciosUnidad(unidadId: number, alContar: (n: number) => v
       const msg = messageOf(err, 'No se pudo archivar el ejercicio.')
       notificarPantalla({ tipo: 'error', texto: msg })
       return msg
+    }
+  }
+
+  /** Sube o baja un ejercicio dentro de su grupo. Se ve al instante y, si el servidor falla, vuelve como estaba. */
+  async function mover(id: number, direccion: -1 | 1) {
+    if (moviendo.value) return
+    const mismoGrupo = (a: EjercicioDeLaLeccion, b: EjercicioDeLaLeccion) => grupoDeActividad(a.activityType) === grupoDeActividad(b.activityType)
+    const { lista, cambios } = moverEjercicio(visibles.value, id, direccion, mismoGrupo)
+    if (!cambios.length) return
+    const antes = ejercicios.value
+    ejercicios.value = [...lista, ...antes.filter((a) => a.status === 'archived')]
+    moviendo.value = true
+    try {
+      await Promise.all(cambios.map((c) => api.patch(`/activities/${c.id}`, { order: c.order })))
+    } catch (err) {
+      ejercicios.value = antes
+      // En «advertencia» y no en «error»: el error de carga ocultaría la lista entera.
+      advertencia.value = messageOf(err, 'No se pudo cambiar el orden. Inténtalo de nuevo.')
+      notificarPantalla({ tipo: 'error', texto: advertencia.value })
+    } finally {
+      moviendo.value = false
     }
   }
 
@@ -178,8 +201,8 @@ export function useEjerciciosUnidad(unidadId: number, alContar: (n: number) => v
   }
 
   return {
-    unidadId, ejercicios, visibles, tipos, cargando, error, aviso, advertencia, duplicando, casillasSolas, deLaUnidadEnBanco,
-    cargar, publicar, despublicar, archivar, duplicarVariante, respuestasDe, guardar, buscarEnBanco, copiarDelBanco,
+    unidadId, ejercicios, visibles, tipos, cargando, error, aviso, advertencia, duplicando, moviendo, casillasSolas, deLaUnidadEnBanco,
+    cargar, mover, publicar, despublicar, archivar, duplicarVariante, respuestasDe, guardar, buscarEnBanco, copiarDelBanco,
   }
 }
 

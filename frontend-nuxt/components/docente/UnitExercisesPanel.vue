@@ -24,33 +24,16 @@
     </div>
 
     <!-- Qué conviene que tenga la lección (09/10): opcional, no bloquea nada. -->
-    <DocenteGuiaLeccion v-if="explicaciones" :explicaciones="explicaciones" :ejercicios="deLaUnidadEnBanco" />
+    <DocenteGuiaLeccion v-if="explicaciones" :explicaciones="explicaciones" :ejercicios="deLaUnidadEnBanco" :ocupado="isDuplicating" @accion="alAccionDeLaGuia" />
 
     <!-- Texto de ayuda variantes (T5) -->
     <p class="text-[11px] text-base-texto-secundario">
       Las variantes son otro ejercicio del mismo tipo y nivel. STIRE las usa para reintentos y repasos, para que el estudiante no repita la misma respuesta.
     </p>
 
-    <!-- Avisos de casillas con 1 solo ejercicio (T6) -->
-    <div v-if="singleExerciseSlots.length > 0" class="space-y-1.5 pt-1">
-      <div
-        v-for="slot in singleExerciseSlots"
-        :key="slot.activityId"
-        class="p-2.5 rounded-md bg-acento-ambar/10 border border-acento-ambar/30 text-[11px] flex items-center justify-between gap-3 text-base-texto-primario">
-        <span>
-          {{ slot.typeName }}, nivel {{ slot.level }}: {{ slot.tiene === 1 ? 'tiene 1 ejercicio' : `tiene ${slot.tiene} ejercicios` }}; se recomiendan {{ slot.recomendados }}.
-          {{ slot.recomendados === 3 ? 'Con un solo intento, los parecidos son la forma de volver a intentarlo sin repetir la misma pregunta.' : 'Una variante ayuda en los reintentos y repasos.' }}
-        </span>
-        <button
-          type="button"
-          @click="duplicateVariant(slot.activityId)"
-          :disabled="isDuplicating"
-          class="min-h-[44px] sm:min-h-0 shrink-0 font-bold text-acento-ambar-fuerte hover:underline flex items-center gap-1 disabled:opacity-50">
-          <Copy :size="12" aria-hidden="true" />
-          <span>Crear variante</span>
-        </button>
-      </div>
-    </div>
+    <!-- Avisos de casillas con pocos parecidos (T6): cada uno lleva a su ejercicio. -->
+    <DocenteEjerciciosAvisosParecidos :casillas="singleExerciseSlots" :ocupado="isDuplicating" :abrible="(id) => !!porId(id)"
+      @abrir="openEdit(porId($event)!)" @variante="duplicateVariant" />
 
     <p v-if="loading" class="text-[11px] text-base-texto-secundario animate-pulse">Cargando ejercicios…</p>
     <MensajeError v-else-if="loadError" class="text-[11px]" :reintentar="cargarYAbrir">{{ loadError }}</MensajeError>
@@ -64,7 +47,7 @@
       <p class="flex items-baseline gap-2 text-xs"><span class="font-semibold text-base-texto-primario">{{ g.titulo }} ({{ g.actividades.length }})</span>
         <span class="text-[11px] text-base-texto-secundario">{{ g.ayuda }}</span></p>
     <ul class="divide-y divide-base-borde-sutil rounded-lg border border-base-borde-sutil bg-base-blanco">
-      <li v-for="act in g.actividades" :key="act.id" class="flex items-center justify-between gap-3 px-3 py-2 text-xs">
+      <li v-for="(act, i) in g.actividades" :key="act.id" class="flex items-center justify-between gap-3 px-3 py-2 text-xs">
         <div class="min-w-0">
           <p class="font-semibold text-base-texto-primario truncate">{{ act.title }}</p>
           <p class="text-[10px] text-base-texto-secundario">
@@ -72,6 +55,7 @@
           </p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
+          <DocenteEjerciciosOrdenEjercicio :titulo="act.title" :primero="i === 0" :ultimo="i === g.actividades.length - 1" :ocupado="moviendo" @mover="estado.mover(act.id, $event)" />
           <span
             class="px-2 py-0.5 rounded-full text-[10px] font-bold"
             :class="act.status === 'published' ? 'bg-semantico-pasa/10 text-semantico-pasa' : 'bg-acento-ambar/15 text-acento-ambar-fuerte'">
@@ -140,7 +124,7 @@ import { computed, nextTick, onMounted, provide, ref } from 'vue'
 import { Archive, Copy, Library, Pencil, Plus } from 'lucide-vue-next'
 import { CLAVE_EJERCICIOS_UNIDAD, useEjerciciosUnidad } from '~/composables/useEjerciciosUnidad'
 import { nombreNivel, type EjercicioDeLaLeccion } from '~/utils/ejerciciosUnidad'
-import type { ExplicacionParaGuia } from '~/utils/guiaLeccion'
+import type { AccionGuia, ExplicacionParaGuia } from '~/utils/guiaLeccion'
 import { agruparActividades } from '~/utils/estadoCurso'
 
 const props = defineProps<{ unitId: number; classId: number; explicaciones?: ExplicacionParaGuia[] }>()
@@ -149,7 +133,7 @@ const emit = defineEmits<{ (e: 'count', n: number): void }>()
 const estado = useEjerciciosUnidad(props.unitId, (n) => emit('count', n))
 provide(CLAVE_EJERCICIOS_UNIDAD, estado)
 const { ejercicios: activities, visibles: visibleActivities, cargando: loading, error: loadError, aviso: feedback, advertencia: feedbackAviso,
-  duplicando: isDuplicating, casillasSolas: singleExerciseSlots, cargar: load, publicar: publish, despublicar, deLaUnidadEnBanco } = estado
+  duplicando: isDuplicating, moviendo, casillasSolas: singleExerciseSlots, cargar: load, publicar: publish, despublicar, deLaUnidadEnBanco } = estado
 const grupos = computed(() => agruparActividades(visibleActivities.value))
 
 type Ventana =
@@ -159,9 +143,15 @@ type Ventana =
 const ventana = ref<Ventana | null>(null)
 const titulo = ref<HTMLElement | null>(null)
 
+const porId = (id: number) => activities.value.find((a) => a.id === id) ?? null
 function openEdit(ejercicio: EjercicioDeLaLeccion) {
   feedbackAviso.value = null
   ventana.value = { tipo: 'editar', ejercicio, variante: false }
+}
+/** Desde la guía: copiar el ejercicio que señala y abrir la copia para editarla, o ir a crear uno nuevo. */
+function alAccionDeLaGuia(a: AccionGuia) {
+  if (a.tipo === 'parecido') duplicar(a.ejercicioId)
+  else navigateTo(`/docente/ejercicios/crear?classId=${props.classId}&unitId=${props.unitId}`)
 }
 const askArchive = (ejercicio: EjercicioDeLaLeccion) => { ventana.value = { tipo: 'archivar', ejercicio } }
 const openBankModal = () => { ventana.value = { tipo: 'banco' } }
