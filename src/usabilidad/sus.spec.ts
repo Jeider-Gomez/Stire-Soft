@@ -131,7 +131,7 @@ describe('UsabilidadService', () => {
     save: jest.fn((x: Record<string, unknown>) => { guardadas.push(x); return Promise.resolve(x); }),
     find: jest.fn(() => Promise.resolve([
       { userId: 1, rol: 'estudiante', respuestas: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3], puntaje: 50, comentario: null, createdAt: new Date(2026, 9, 10) },
-      { userId: 1, rol: 'estudiante', respuestas: [5, 1, 5, 1, 5, 1, 5, 1, 5, 1], puntaje: 100, comentario: null, createdAt: new Date(2026, 6, 1) },
+      { userId: 1, rol: 'estudiante', respuestas: [5, 1, 5, 1, 5, 1, 5, 1, 5, 1], puntaje: 100, comentario: null, createdAt: new Date(2026, 6, 1, 12) },
     ])),
   };
   const service = new UsabilidadService(repo as unknown as Repo, fuente as unknown as Fuente);
