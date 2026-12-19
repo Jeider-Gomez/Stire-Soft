@@ -41,7 +41,7 @@
           </p>
         </div>
 
-        <form @submit.prevent="handleJoinClass" class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+        <form data-recorrido="unirse-formulario" @submit.prevent="handleJoinClass" class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           <label for="codigo-clase" class="sr-only">Código de clase</label>
           <input
             id="codigo-clase"

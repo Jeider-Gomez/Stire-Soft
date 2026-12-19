@@ -29,7 +29,6 @@
           :class="escaneando ? 'borde-afordancia text-base-texto-primario' : 'bg-semantico-info text-base-blanco'" @click="escaneando = !escaneando">
           <ScanLine :size="14" aria-hidden="true" /> {{ escaneando ? 'Apagar la cámara' : 'Escanear aquí' }}
         </button>
-        <div v-if="escaneando" class="max-w-[12rem] mx-auto"><CamaraQr @leido="alLeer" @fallo="escaneando = false" /></div>
         <div aria-live="polite">
           <p v-if="store.procesando" class="text-base-texto-secundario">Marcando…</p>
           <p v-else-if="store.ultimo?.ok" class="font-semibold" :class="store.ultimo.alerta ? 'text-acento-ambar-fuerte' : 'text-semantico-pasa'">
@@ -73,11 +72,21 @@
         <button type="button" class="min-h-[36px] px-2 rounded-md borde-afordancia font-semibold inline-flex items-center gap-1" @click="cerrar">
           <Lock :size="14" aria-hidden="true" /> Cerrar asistencia
         </button>
-        <button type="button" class="min-h-[36px] px-1 font-semibold text-base-texto-secundario hover:text-base-texto-primario" @click="store.desactivar()">
+        <button type="button" class="min-h-[36px] px-1 font-semibold text-base-texto-secundario hover:text-base-texto-primario" @click="escaneando = false; store.desactivar()">
           Quitar de la vista
         </button>
       </div>
     </section>
+
+    <!-- P32: la cámara vive fuera del panel, así sigue leyendo aunque el docente lo pliegue y navegue (p. ej. una cámara web
+         girada hacia la puerta). Solo se apaga cuando él lo pide, cierra la asistencia o la quita de la vista. -->
+    <div v-if="escaneando" class="w-44 bg-base-blanco rounded-xl border border-base-borde-fuerte shadow-xl p-2 space-y-1.5 text-xs">
+      <CamaraQr @leido="alLeer" @fallo="escaneando = false" />
+      <p v-if="!abierto && store.ultimo" class="truncate font-semibold" :class="store.ultimo.ok ? 'text-semantico-pasa' : 'text-acento-ambar-fuerte'" aria-live="polite">
+        {{ store.ultimo.ok ? `${store.ultimo.nombre}: presente` : store.ultimo.mensaje }}
+      </p>
+      <button type="button" class="w-full min-h-[36px] rounded-md borde-afordancia font-semibold" @click="escaneando = false">Apagar la cámara</button>
+    </div>
 
     <button type="button" :aria-expanded="abierto" aria-controls="panel-asistencia"
       class="min-h-[44px] pl-3 pr-4 rounded-full bg-acento-ambar-fuerte text-base-blanco font-bold text-xs shadow-lg inline-flex items-center gap-2"
@@ -116,7 +125,6 @@ async function abrir() {
 }
 function plegar() {
   abierto.value = false
-  escaneando.value = false
 }
 
 // La cámara ve el mismo código muchas veces por segundo: se ignora si se leyó hace menos de 5 s (como EscanerAsistencia).
@@ -138,6 +146,7 @@ async function marcar(id: number, estado: EstadoAsistencia) {
 async function cerrar() {
   if (!(await confirmar({ titulo: '¿Cerrar la asistencia de hoy?', mensaje: 'Quien no marcó queda ausente. Puedes corregirlo después en la lista.', accion: 'Cerrar la asistencia' }))) return
   plegar()
+  escaneando.value = false
   await store.cerrarAsistencia()
 }
 

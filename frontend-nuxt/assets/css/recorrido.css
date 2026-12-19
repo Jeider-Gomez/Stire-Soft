@@ -75,3 +75,34 @@
   border: 0;
   cursor: pointer;
 }
+/* Celular (simulación del novato, 20/11, hallazgo 2): el globo medía ~330 px y tapaba lo que explicaba. Más estrecho,
+   con menos aire y las dos opciones en un solo renglón; los toques siguen en 44 px. */
+@media (max-width: 639px) {
+  .recorrido-stire {
+    max-width: calc(100vw - 24px);
+    padding: 12px 14px;
+  }
+  .recorrido-stire .driver-popover-title {
+    font-size: 15px;
+  }
+  .recorrido-stire .driver-popover-description {
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+  .recorrido-stire .recorrido-manual {
+    margin-top: 2px;
+  }
+  .recorrido-stire .recorrido-opciones {
+    flex-wrap: nowrap;
+    margin-top: 6px;
+    padding-top: 2px;
+    font-size: 12px;
+  }
+  .recorrido-stire .recorrido-opciones label,
+  .recorrido-stire .recorrido-saltar {
+    white-space: nowrap;
+  }
+  .recorrido-stire .driver-popover-footer button {
+    padding: 6px 12px;
+  }
+}

@@ -2,7 +2,7 @@ import { driver, type DriveStep } from 'driver.js'
 import 'driver.js/dist/driver.css'
 import '~/assets/css/recorrido.css'
 import { useAuthStore } from '~/stores/auth'
-import { claveVisto, recorridoDeRuta, type Recorrido } from '~/utils/recorridos'
+import { claveVisto, elementoDelPaso, recorridoDeRuta, type Recorrido } from '~/utils/recorridos'
 
 /** Espera a que la pantalla cargue sus datos antes de señalar sus partes. */
 const ESPERA_PRIMERA_VEZ_MS = 1500
@@ -91,6 +91,7 @@ export function useRecorrido() {
   /** Dibuja el recorrido con los pasos cuyo elemento se ve. Devuelve false si no había nada que señalar. */
   function dibujar(r: Recorrido): boolean {
     const pasos: DriveStep[] = r.pasos
+      .map((p) => ({ ...p, elemento: elementoDelPaso(p, window.innerWidth, (sel) => seVe(sel)) }))
       .filter((p) => seVe(p.elemento))
       // «Hazlo tú»: tocar el elemento lleva al paso siguiente (Driver.js deja tocar lo señalado).
       .map((p) => ({ element: p.elemento, advanceOnClick: p.hazloTu ?? false, popover: { title: p.titulo, description: p.texto } }))
