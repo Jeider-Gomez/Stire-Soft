@@ -18,6 +18,15 @@ export interface PasoRecorrido {
   texto: string
   /** «Hazlo tú»: el recorrido sigue cuando la persona toca el elemento (también puede tocar «Siguiente»). */
   hazloTu?: boolean
+  /** En el celular (menos de 640 px) se señala este elemento, más pequeño, si se ve: alrededor de una tarjeta alta el
+   *  globo no cabe ni arriba ni abajo y la tapa (simulación del novato, 20/11, hallazgo 2). */
+  elementoCelular?: string
+}
+
+/** El elemento que se señala en esta pantalla: el de celular si es estrecha y existe. */
+export function elementoDelPaso(paso: PasoRecorrido, anchoPantalla: number, seVe: (selector: string) => boolean): string | undefined {
+  if (anchoPantalla < 640 && paso.elementoCelular && seVe(paso.elementoCelular)) return paso.elementoCelular
+  return paso.elemento
 }
 
 export interface Recorrido {
@@ -110,7 +119,7 @@ export const RECORRIDOS: Recorrido[] = [
     pantalla: 'tus clases',
     manual: 'unirme-a-una-clase',
     pasos: [
-      { elemento: '[data-recorrido="unirse-clase"]', titulo: 'Unirte a una clase', texto: 'Escribe el código que te dio tu docente y toca «Unirse». También puedes escanear su QR.' },
+      { elemento: '[data-recorrido="unirse-clase"]', elementoCelular: '[data-recorrido="unirse-formulario"]', titulo: 'Unirte a una clase', texto: 'Escribe el código que te dio tu docente y toca «Unirse». También puedes escanear su QR.' },
       { elemento: '[data-recorrido="lista-clases"]', titulo: 'Tus clases', texto: 'Las clases en las que estás. Cada una tiene su plan del curso.' },
     ],
   },

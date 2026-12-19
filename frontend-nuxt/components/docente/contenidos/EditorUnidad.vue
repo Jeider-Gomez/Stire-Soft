@@ -46,7 +46,8 @@
     </div>
     <div v-if="!comoEstudiante && pestana === 'actividades'" id="panel-actividades" role="tabpanel" aria-labelledby="pestana-actividades" class="space-y-2">
       <p class="text-xs text-base-texto-secundario">Lo que está en borrador no lo ve el estudiante.</p>
-      <DocenteUnitExercisesPanel :unit-id="leccion.id" :class-id="classId" @count="$emit('ejercicios', $event)" />
+      <!-- La guía «Para que sea una buena lección» necesita las explicaciones; en el editor v3 se habían quedado fuera. -->
+      <DocenteUnitExercisesPanel :unit-id="leccion.id" :class-id="classId" :explicaciones="explicaciones" @count="$emit('ejercicios', $event)" />
     </div>
     <div v-if="!comoEstudiante && pestana === 'ajustes'" id="panel-ajustes" role="tabpanel" aria-labelledby="pestana-ajustes" class="space-y-3 text-sm">
       <dl class="grid grid-cols-[auto,1fr] gap-x-4 gap-y-1.5 text-xs">
@@ -81,6 +82,7 @@ import { Archive, Eye, FolderInput, Pencil, Sparkles } from 'lucide-vue-next'
 import UnitLessonsModal from '~/components/docente/UnitLessonsModal.vue'
 import { TEXTO_ESTADO, estadoDeLeccion, faltasDeLeccion, type EstadoLeccion, type LeccionConConteos, type PestanaLeccion } from '~/utils/estadoCurso'
 import type { LeccionDelArbol } from '~/utils/contenidosCurso'
+import { CLAVE_CONTENIDOS } from '~/composables/useContenidosCurso'
 
 type Leccion = LeccionDelArbol & LeccionConConteos
 const props = defineProps<{
@@ -95,6 +97,9 @@ const emit = defineEmits<{
 
 const PESTANAS: ReadonlyArray<{ id: PestanaLeccion; texto: string }> = [{ id: 'leccion', texto: 'Lección' }, { id: 'actividades', texto: 'Actividades' }, { id: 'ajustes', texto: 'Ajustes' }]
 const comoEstudiante = ref(false)
+const contenidos = inject(CLAVE_CONTENIDOS, null)
+const explicaciones = computed(() => contenidos?.explicaciones[props.leccion.id])
+onMounted(() => { if (contenidos && !contenidos.explicaciones[props.leccion.id]) contenidos.cargarExplicaciones(props.leccion.id) })
 const temaDestino = ref<number | null>(null)
 const nombre = ref(props.leccion.title)
 watch(() => props.leccion.title, (t) => { nombre.value = t })

@@ -13,8 +13,19 @@ export interface ExplicacionParaGuia {
   metadata?: Record<string, unknown> | null
   isVisible?: boolean
 }
-export interface EjercicioParaGuia { questionType: string | null; difficulty: string | null }
-export interface PuntoGuiaLeccion { ok: boolean; texto: string; porque: string }
+export interface EjercicioParaGuia { questionType: string | null; difficulty: string | null; activityId?: number; title?: string }
+/** Lo que se puede hacer desde un punto que falta: copiar un ejercicio concreto como parecido (y abrirlo para editarlo)
+ *  o crear uno nuevo. Pedido de Jeider: que la guía lleve al ejercicio justo, no solo diga qué falta. */
+export type AccionGuia =
+  | { tipo: 'parecido'; ejercicioId: number; etiqueta: string }
+  | { tipo: 'nuevo'; etiqueta: string }
+export interface PuntoGuiaLeccion { ok: boolean; texto: string; porque: string; accion?: AccionGuia }
+
+/** Un parecido del primer ejercicio que cumpla `filtro`, o un ejercicio nuevo si no hay ninguno. */
+function accionParecido(ejercicios: EjercicioParaGuia[], filtro: (e: EjercicioParaGuia) => boolean, etiqueta: (titulo: string) => string): AccionGuia {
+  const e = ejercicios.find((x) => filtro(x) && x.activityId != null)
+  return e ? { tipo: 'parecido', ejercicioId: e.activityId as number, etiqueta: etiqueta(e.title ?? 'este ejercicio') } : { tipo: 'nuevo', etiqueta: 'Crear un ejercicio' }
+}
 
 const CODIGO = /```[^\n]*\n([\s\S]*?)```/g
 
@@ -67,16 +78,23 @@ export function revisarLeccion(e: { explicaciones: ExplicacionParaGuia[]; ejerci
     },
     {
       ok: tipos.size >= 2,
+      accion: { tipo: 'nuevo', etiqueta: 'Crear un ejercicio de otro tipo' },
       texto: 'Ejercicios de al menos dos tipos',
       porque: 'Reconocer (opción múltiple), ordenar o relacionar y crear (completar o programar) piden cosas distintas: son otras formas de practicar la misma idea.',
     },
     {
       ok: niveles.size >= 2,
+      accion: accionParecido(e.ejercicios, () => true, (t) => `Hacer un parecido de «${t}» en otro nivel`),
       texto: 'Ejercicios de más de un nivel',
       porque: 'Permite subir de nivel o tomar un reto a quien va bien, y afianzar con uno más sencillo a quien le cuesta.',
     },
     {
       ok: [...opcionMultiple.values()].every((n) => n >= PARECIDOS_RECOMENDADOS('mcq')),
+      accion: accionParecido(
+        e.ejercicios,
+        (x) => x.questionType === 'mcq' && (opcionMultiple.get(x.difficulty ?? 'basico') ?? 0) < PARECIDOS_RECOMENDADOS('mcq'),
+        (t) => `Crear un parecido de «${t}»`,
+      ),
       texto: `En opción múltiple, ${PARECIDOS_RECOMENDADOS('mcq')} parecidos por nivel`,
       porque: 'Tiene un solo intento: para volver a intentarlo, STIRE le da un parecido (mismo tipo y nivel) en vez de repetir la misma pregunta.',
     },

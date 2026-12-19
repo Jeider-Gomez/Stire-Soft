@@ -11,6 +11,15 @@ de investigación abiertas) y `docs/DESPLIEGUE.md` (Azure for Students + Vercel 
 `MONITOREO_SEMANAL.md`, `docs/seguimiento/`, `docs/pitch/`, `docs/agentes-ia/`, `docs/_archivo/` ni los planes ejecutados;
 siguen en el commit `ce334e9`.
 
+Además, en `v3.0.0` (la etiqueta es el punto de retorno): comprobación automática en GitHub (`.github/workflows/ci.yml`),
+reordenar ejercicios y guía que lleva al ejercicio justo en el panel del docente, y P24, P32 y P38 cerrados. Todo
+frontend: no hay nada nuevo que desplegar en Azure; sigue pendiente `746a82e` (juez), del 20/11.
+
+**Para probar en local desde la nube:** `sudo dockerd &`, `docker run -d --name stire_db -e MARIADB_ROOT_PASSWORD=root
+-e MARIADB_DATABASE=basestire -p 3306:3306 mariadb:11.4`, un `.env` local (no se sube), `npm run migration:run`,
+`npm run db:seed:demo`, `node dist/main.js` y `NUXT_PUBLIC_API_BASE=http://localhost:3001 npx nuxi dev`. Cuentas demo:
+`docente.demo@stire.local` / `Demo1234!` (la primera vez pide aceptar los términos).
+
 ## 0. Lo más reciente (16–20/11/2026)
 
 **Rama de trabajo:** `feat/v3-fase-a`. Tras build y pruebas en verde, cada commit se sube a la rama **y** a `main` sin

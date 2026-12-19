@@ -15,7 +15,7 @@ tutor que te orienta sin darte la respuesta.
 ![Nuxt 3](https://img.shields.io/badge/Nuxt_3-Vue_3-00DC82?logo=nuxt.js&logoColor=white)
 ![NestJS 11](https://img.shields.io/badge/NestJS_11-TypeScript-E0234E?logo=nestjs&logoColor=white)
 ![MariaDB](https://img.shields.io/badge/MariaDB-TypeORM-003545?logo=mariadb&logoColor=white)
-![Pruebas](https://img.shields.io/badge/pruebas-2258_en_verde-2EA043)
+![Pruebas](https://img.shields.io/badge/pruebas-3114_en_verde-2EA043)
 ![Desplegado](https://img.shields.io/badge/desplegado-Vercel_+_Azure-0078D4)
 
 Universidad de Córdoba · Departamento de Informática Educativa · Diseño y Desarrollo de Software Educativo III · 2026-2
@@ -94,7 +94,7 @@ investigación que siguen abiertas.
 ## Calidad
 
 ```bash
-npm run build && npm test   # compila y corre las 2258 pruebas (217 suites)
+npm run build && npm test   # compila y corre las 3114 pruebas (294 suites)
 npm run verify:clean        # de cero: npm ci → migraciones → seed → build → arranque → login real
 ```
 

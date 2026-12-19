@@ -63,7 +63,7 @@ describe('guía para armar una buena lección (docente)', () => {
   });
 
   it('está en el panel de cada lección en «Contenidos», con lo que ya se carga', () => {
-    expect(leer('components', 'docente', 'UnitExercisesPanel.vue')).toContain('<DocenteGuiaLeccion v-if="explicaciones" :explicaciones="explicaciones" :ejercicios="deLaUnidadEnBanco" />');
+    expect(leer('components', 'docente', 'UnitExercisesPanel.vue')).toContain('<DocenteGuiaLeccion v-if="explicaciones" :explicaciones="explicaciones" :ejercicios="deLaUnidadEnBanco" :ocupado="isDuplicating" @accion="alAccionDeLaGuia" />');
     expect(leer('components', 'docente', 'ArbolContenidos.vue')).toContain(':explicaciones="lessonsByUnit[unit.id]"');
   });
 });

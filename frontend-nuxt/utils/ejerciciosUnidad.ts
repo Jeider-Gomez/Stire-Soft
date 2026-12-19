@@ -13,6 +13,31 @@ export interface EjercicioDeLaLeccion {
   status: 'draft' | 'published' | 'archived'
   activityTypeId?: number
   activityType?: TipoDeActividad
+  /** Posición en la lección; el servidor lista por `order` y luego por `id`. */
+  order?: number | null
+}
+
+/**
+ * Sube o baja un ejercicio un lugar dentro de su grupo (Práctica, Talleres o Evaluación), cambiándolo de sitio con el
+ * vecino del mismo grupo, y numera de nuevo toda la lección (1, 2, 3…) para que no queden empates entre grupos.
+ * Devuelve la lista nueva y solo los ejercicios cuyo número cambió, que son los que hay que guardar.
+ */
+export function moverEjercicio<T extends { id: number; order?: number | null }>(
+  lista: ReadonlyArray<T>, id: number, direccion: -1 | 1, mismoGrupo: (a: T, b: T) => boolean,
+): { lista: T[]; cambios: Array<{ id: number; order: number }> } {
+  const copia = lista.map((e) => ({ ...e }))
+  const i = copia.findIndex((e) => e.id === id)
+  if (i < 0) return { lista: copia, cambios: [] }
+  let j = i + direccion
+  while (j >= 0 && j < copia.length && !mismoGrupo(copia[i], copia[j])) j += direccion
+  if (j < 0 || j >= copia.length) return { lista: copia, cambios: [] }
+  ;[copia[i], copia[j]] = [copia[j], copia[i]]
+  const cambios: Array<{ id: number; order: number }> = []
+  copia.forEach((e, k) => {
+    if (e.order !== k + 1) cambios.push({ id: e.id, order: k + 1 })
+    e.order = k + 1
+  })
+  return { lista: copia, cambios }
 }
 
 export interface EjercicioDelBanco {

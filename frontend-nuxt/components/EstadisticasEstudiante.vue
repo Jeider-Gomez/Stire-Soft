@@ -69,7 +69,8 @@
           <div class="rounded-lg border border-base-borde-sutil p-3 space-y-2">
             <div class="flex items-baseline justify-between gap-2">
               <h3 class="font-bold text-base-texto-primario">Próximos repasos</h3>
-              <span v-if="e.vencidos" class="text-[11px] text-semantico-falla font-semibold">{{ e.vencidos }} {{ e.vencidos === 1 ? 'vencido' : 'vencidos' }}, sumados a hoy</span>
+              <!-- P38 (Toscano): el repaso pendiente no va en rojo; el rojo queda para errores reales. -->
+              <span v-if="e.vencidos" class="text-[11px] text-acento-ambar-fuerte font-semibold">{{ e.vencidos }} de días anteriores, sumados a hoy</span>
             </div>
             <p v-if="totalPronostico === 0" class="text-[11px] text-base-texto-secundario">
               {{ docente ? 'No tiene repasos en las próximas dos semanas.' : 'No tienes repasos en las próximas dos semanas. Aparecen cuando dominas una lección.' }}

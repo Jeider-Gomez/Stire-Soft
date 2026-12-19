@@ -47,3 +47,33 @@ rol. Datos completos en [`partida.json`](partida.json); se rehace con [`scripts/
 
 axe revisa solo lo que se puede comprobar solo (más o menos un tercio de WCAG): 0 problemas no reemplaza la revisión
 con teclado y lector de pantalla ni la prueba con personas.
+
+## Medición de cierre (19/12/2026): agrupar los trozos de JavaScript (P59)
+
+Mismo script y mismas condiciones, en la misma máquina y el mismo día, antes y después de agrupar los trozos en
+`nuxt.config.ts` (los íconos de Lucide en un solo archivo y `experimentalMinChunkSize` de Rollup, que junta los trozos
+pequeños sin efectos secundarios). Datos: [`cierre-antes.json`](cierre-antes.json) y [`cierre-despues.json`](cierre-despues.json).
+Backend local con los datos de `db:seed:demo`.
+
+| Rol | Ruta | Celular lento, antes | Celular lento, después | Pedidos (antes → después) | JS (KB) |
+|---|---|---|---|---|---|
+| Estudiante | `/estudiante` | 16,3 s | 10,5 s | 251 → 125 | 338 → 415 |
+| Estudiante | `/estudiante/unidad/1` | 17,9 s | 10,7 s | 251 → 129 | 347 → 461 |
+| Estudiante | `/estudiante/repasos` | 16,4 s | 10,1 s | 251 → 118 | 345 → 415 |
+| Estudiante | `/estudiante/progreso` | 17,9 s | 10,9 s | 251 → 125 | 362 → 447 |
+| Docente | `/docente` | 16,8 s | 9,6 s | 251 → 115 | 342 → 415 |
+| Docente | `/docente/clase/1` | 19,4 s | 10,8 s | 251 → 129 | 397 → 513 |
+| Docente | `/docente/entregas` | 18,2 s | 10,6 s | 251 → 119 | 344 → 443 |
+| Docente | `/docente/contenidos` | 19,0 s | 11,1 s | 251 → 121 | 393 → 513 |
+| Admin | `/admin` | 14,2 s | 8,8 s | 211 → 90 | 308 → 384 |
+| Admin | `/admin/dashboard` | 14,6 s | 9,0 s | 215 → 90 | 314 → 388 |
+| Admin | `/admin/catalogo` | 14,5 s | 8,8 s | 212 → 90 | 311 → 386 |
+| Admin | `/admin/sistema` | 14,0 s | 8,8 s | 209 → 90 | 308 → 384 |
+
+**Qué dice:** la primera visita en un celular lento baja **cerca de 40 %** (de 14–19 s a 9–11 s) con la mitad de
+pedidos. El JavaScript pesa ~75 KB más porque los 192 íconos llegan juntos la primera vez (52 KB comprimidos) y luego
+quedan en caché. En computador no cambia (0,8–1,1 s). axe sigue en 0. Recorrido de humo después del cambio: 17
+pantallas de los tres roles en 390 px sin errores en la consola.
+
+**Lo que sigue en P59:** separar los íconos por rol (el estudiante no necesita los del administrador), revisar los tres
+trozos de más de 130 KB y medir en el sitio real, no en local.

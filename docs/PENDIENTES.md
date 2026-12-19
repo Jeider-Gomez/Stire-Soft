@@ -2,7 +2,7 @@
 
 Lista viva y **numerada** de lo que falta. El número no cambia aunque el punto se mueva de fase; lo hecho se borra de
 aquí (queda en `CHANGELOG.md` y en los commits) y su número no se reutiliza. En qué orden se hace y por qué:
-`docs/PLAN_REMODELACION.md`. Qué hace cada pantalla: `docs/INVENTARIO_STIRE.md`. Última actualización: 12/11/2026.
+`docs/PLAN_REMODELACION.md`. Qué hace cada pantalla: `docs/INVENTARIO_STIRE.md`. Última actualización: 19/12/2026 (se cerraron P24, P32 y P38; ver `CHANGELOG.md`, v3.0.0).
 
 **Cómo se despliega:** el frontend sale solo a Vercel al subir a `main`. El backend solo cuando Jeider pega los comandos
 (backend antes que el frontend que lo usa; las migraciones no se corren solas). Ver `docs/DESPLIEGUE.md` §8.
@@ -43,7 +43,6 @@ aquí (queda en `CHANGELOG.md` y en los commits) y su número no se reutiliza. E
 | P35 | **Desagregar los ejercicios de programar** (Toscano, 28/10): una línea como `const a = Number(lineas[0])` junta cuatro conceptos, y los arreglos se usan desde la Unidad 1 pero se enseñan en la Unidad 3. Leer con `leerNumero()`/`leerTexto()` en las Unidades 1 y 2, y escalera de asignación → tipos → arreglos → entrada (P14). `docs/PROPUESTA_PARTE_FORMATIVA.md` §2 | 2–3 **Hecho en el código el 31/10** (juez con `leerTexto()`, `leerNumero()` y `leerLineas()`; los ejercicios básicos de las unidades 1 y 2 del curso 203413 ya los usan; `lineas` queda solo donde se recorre la entrada con un ciclo). **Falta:** desplegar y recargar el curso con `--actualizar` (los ejercicios con entregas no se actualizan: el servidor lo impide a propósito). |
 | P36 | **Si se bloquea, remitir al concepto** (Toscano): por cada operación del ejercicio, un enlace a una explicación clara del concepto que falta, en lugar de la respuesta | 2–3 |
 | P37 | **El código se explica en el editor** (Toscano): palabras resaltadas (`const`, `=`, `Number`, `lineas[0]`) que al tocarlas o seleccionarlas abren una explicación corta del Tutor ahí mismo | 2–3 |
-| P38 | **El repaso pendiente no va en rojo** (Toscano): el rojo genera rechazo; rojo solo para alertas reales, el repaso en un color amable | 1 (corrección rápida) |
 | P39 | **Competencias** (Toscano y Jeider; decidido el 12/11): las competencias se relacionan con los ejercicios **mediante una ecuación**, como la del dominio que ya está en el backend (`src/common/utils/motor-dominio.ts`). **La confianza del estudiante no entra en el cálculo de la competencia** (la calibración, BT-30, sigue aparte). Ejercicios etiquetados por competencia, niveles en desarrollo → lograda → afianzada, «Mis competencias» y vista del docente; opcional y ajustable por el docente. Se construye por partes. `docs/PROPUESTA_PARTE_FORMATIVA.md` §5 | 2–3 |
 | P40 | **Los dos asistentes** (28/10): política pedagógica común, contexto justo por pantalla, streaming, ficha guiada con preguntas obligatorias y opcionales, crear una clase desde cero por partes, los 7 tipos de ejercicio en el Asistente y el Asistente presente en todo el panel del docente. `docs/PLAN_TUTOR_Y_ASISTENTE.md` | 2–3 |
 | P41 | **Laboratorio de prompts**: prompts versionados en el código, casos de oro, `npm run prompts:evaluar` (esquema, juez, molde, conceptos futuros, no dar la solución, tiempo) y comparación de versiones con rúbrica en el panel del administrador | 1–2 **Empezado 31/10:** el registro de versiones y las instantáneas del prompt del Tutor están en [`prompts/`](prompts/README.md); faltan los casos de oro, `prompts:evaluar` y la comparación en el panel. |
@@ -62,7 +61,7 @@ aquí (queda en `CHANGELOG.md` y en los commits) y su número no se reutiliza. E
 | P56 | **Condiciones más flexibles que comparar la salida entera** (Jeider, 31/10): además de «lo que muestra debe ser igual», comprobaciones por requisito (el texto contiene, tiene N líneas, usa tal valor), sin obligar a leer arreglos. Se apoya en P54. `docs/calidad/PRUEBA_PLATAFORMAS_JEIDER_2026-10-31.md` | 3 |
 | P57 | **Cómo se lee la entrada en los ejercicios de programar** (Jeider, 31/10; **se decide después**, 12/11): buscar lo más útil para la experiencia del estudiante. Una opción son los ejercicios de función sin leer entrada (el ejercicio trae `function saludar(nombre) { }` y STIRE compara lo que devuelve, como LeetCode); hay que compararla con otras antes de elegir. Va con P49, P54 y P56. `docs/calidad/PRUEBA_PLATAFORMAS_JEIDER_2026-10-31.md` | 2–3 |
 | P58 | **Chat del Tutor por ejercicio** (01/11, probando como Santiago: en «¿Dónde vive?» aparecía «Tu código ya quedó perfecto» sobre otro ejercicio): los mensajes no guardan a qué ejercicio pertenecen. Guardarlo pide una migración y va con la memoria del Tutor (P43). | 3 **Paliado el 01/11:** una línea en el chat marca dónde empieza cada ejercicio; lo guardado sigue siendo un solo historial. |
-| P59 | **Medir y mejorar los tiempos de respuesta** (Jeider, 03/11, evaluación heurística, ítem 2): medido desde un computador y con caché, abrir páginas tarda menos de 1,8 s y «Probar código» 0,3 s; el Tutor empieza entre 1,8 y 3,5 s. «Entregar» tardó 0,65 s. **Medido el 12/11 (`docs/v3/medicion/`):** primera visita en computador 1,5–3 s; en celular con 3G rápida, 13–27 s por los 180–250 pedidos de cada página (unos 300 KB de JS). Falta agrupar el JavaScript para bajar los pedidos, mejorar el Tutor y volver a medir | 3 |
+| P59 | **Medir y mejorar los tiempos de respuesta** (Jeider, 03/11, evaluación heurística, ítem 2): medido desde un computador y con caché, abrir páginas tarda menos de 1,8 s y «Probar código» 0,3 s; el Tutor empieza entre 1,8 y 3,5 s. «Entregar» tardó 0,65 s. **Medido el 12/11 (`docs/v3/medicion/`):** primera visita en computador 1,5–3 s; en celular con 3G rápida, 13–27 s por los 180–250 pedidos de cada página (unos 300 KB de JS). **Hecho el 19/12:** JavaScript agrupado, 210–250 pedidos → 90–129 y celular lento de 14–19 s a 9–11 s (`docs/v3/medicion/README.md`, medición de cierre). Falta separar los íconos por rol, mejorar el Tutor y medir en el sitio real | 3 |
 | P62 | **«Te acompaño paso a paso»** (11/11, al revisar la v3): la app ya tiene el aviso (`tutor/AvisoAcompanado.vue`), pero no está definido del todo cuándo empieza, cómo sigue y cuándo termina el acompañamiento. El diseño v3 no lo dibuja; se define antes de construir el Tutor (va con P43 y P52) | 3 |
 | P63 | **Primeros pasos del estudiante, discretos** (11/11): en la v3 solo viven dentro de Ayuda, plegados («Primeros pasos en STIRE · 3 de 5»), no en el Inicio. Si en la prueba con personas hace falta más guía, se decide entonces | 3 |
 | P16 | Batería de perfiles simulados: tabla que explica cada perfil, 100 a 300 usuarios marcados de prueba, modo API y modo «agente que hace clic» | 5 |
@@ -78,14 +77,12 @@ aquí (queda en `CHANGELOG.md` y en los commits) y su número no se reutiliza. E
 |---|---|---|
 | P21 | Portada de la clase con imagen (el color ya está) | Guardar archivos |
 | P22 | Errores de concepto por tipo de ejercicio (hoy solo por semana) | Consulta y columna nuevas |
-| P32 | Asistencia flotante: la cámara (por ejemplo una cámara web girada hacia la puerta) sigue escaneando mientras el docente navega por el panel, toma notas o marca a mano, y él la apaga cuando quiera. Hoy el escáner vive dentro del panel abierto (`AsistenciaFlotante.vue:32`): **al plegarlo, la cámara se apaga** | Solo frontend, salvo que haga falta otro estado de la sesión |
 
 ## E. Documentación y orden del repositorio
 
 | # | Qué |
 |---|---|
 | P23 | Manual técnico (qué lleva: `docs/PLAN_REMODELACION.md` §6) |
-| P24 | `pages/admin/usuarios.vue`, que solo redirige. **Hecho el 19/12:** `docs/` depurado (bitácoras, pitch, informes de IA, archivo y planes ejecutados fuera; siguen en el commit `ce334e9`) y guía para continuar en `docs/CONTINUAR_STIRE.md` |
 | P25 | Capturas de cada versión en `docs/material-visual/vistas/` |
 
 ## F. Del equipo o de decisión de Jeider
