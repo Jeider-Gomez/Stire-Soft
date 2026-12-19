@@ -1,0 +1,49 @@
+# Comprobación automática de cada cambio (docs/CONTINUAR_STIRE.md §3).
+# Corre lo mismo que pide la Regla de Oro de CLAUDE.md: compilar el backend, las pruebas y los tipos del frontend.
+name: Comprobación
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (build y pruebas)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npx jest --silent
+        env:
+          TZ: America/Bogota
+
+  frontend:
+    name: Frontend (tipos y compilación estática)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: frontend-nuxt
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend-nuxt/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npx nuxi typecheck
+      - run: npm run generate
+        env:
+          NUXT_PUBLIC_API_BASE: https://example.invalid
