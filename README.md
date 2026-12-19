@@ -10,7 +10,7 @@ tutor que te orienta sin darte la respuesta.
 [**Abrir la aplicación →**](https://stire-soft.vercel.app) &nbsp;·&nbsp;
 [Documentación](docs/README.md) &nbsp;·&nbsp;
 [Entregas del curso DDSE3](docs/curso-ddse3/README.md) &nbsp;·&nbsp;
-[Bitácora de la semana](MONITOREO_SEMANAL.md)
+[**Continuar el proyecto**](docs/CONTINUAR_STIRE.md)
 
 ![Nuxt 3](https://img.shields.io/badge/Nuxt_3-Vue_3-00DC82?logo=nuxt.js&logoColor=white)
 ![NestJS 11](https://img.shields.io/badge/NestJS_11-TypeScript-E0234E?logo=nestjs&logoColor=white)
@@ -64,7 +64,7 @@ flowchart LR
 | Aprendizaje | Dominio por unidad, repetición espaciada SM-2, recomendación del siguiente paso |
 | Tutor IA | Google Gemini con la clave de cada estudiante (ADR 10), sin entregar la solución |
 | Seguridad | Autenticación global por defecto, roles, saneado HTML con DOMPurify, límites de peticiones, CORS estricto |
-| Despliegue | Docker Compose + Caddy en Azure; frontend estático en Vercel ([guía](docs/DESPLIEGUE.md)) |
+| Despliegue | Docker Compose + Caddy en Azure for Students; frontend estático en Vercel ([guía paso a paso](docs/DESPLIEGUE.md)) |
 
 ## Probarlo en tu computador
 
@@ -84,6 +84,12 @@ npm run dev                 # aplicación en http://localhost:3000
 
 Cuentas de demostración que crea `db:seed:demo` (contraseña `Demo1234!`): `docente.demo@stire.local`
 y `estudiante1.demo@stire.local` a `estudiante3.demo@stire.local`.
+
+## Continuar el proyecto
+
+STIRE queda abierto para que otra persona lo continúe: [`docs/CONTINUAR_STIRE.md`](docs/CONTINUAR_STIRE.md)
+cuenta su estado, cómo montarlo con tus propias cuentas (Azure for Students + Vercel, costo $0) y las preguntas de
+investigación que siguen abiertas.
 
 ## Calidad
 
@@ -106,12 +112,11 @@ cada ola) están en [`CLAUDE.md`](CLAUDE.md). El historial de cambios, con su ev
 │   ├── curso-ddse3/     Entregas del curso: qué pidió el docente y dónde está cada cosa
 │   ├── modesec/         Diseño educativo y multimedial (MODESEC Fase I y II)
 │   ├── investigacion/   Tesis de pregrado: matriz bibliográfica, fichas y entregables
-│   ├── seguimiento/     Bitácoras semanales cerradas y evidencias
+│   ├── calidad/         Pruebas con personas, evaluaciones, auditorías y simulaciones
 │   └── …                Arquitectura, ADR, despliegue, calidad, material visual
 ├── deploy/              Caddy, copia de seguridad y configuración del correo del servidor
 ├── scripts/             verify-clean, datos de demostración y comprobaciones
 ├── test/                Pruebas de punta a punta
-├── MONITOREO_SEMANAL.md Bitácora de la semana en curso (exigida en la raíz por el curso)
 ├── CHANGELOG.md         Historial de cambios con evidencia
 └── CLAUDE.md            Reglas de trabajo del proyecto
 ```

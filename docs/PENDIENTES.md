@@ -85,7 +85,7 @@ aquí (queda en `CHANGELOG.md` y en los commits) y su número no se reutiliza. E
 | # | Qué |
 |---|---|
 | P23 | Manual técnico (qué lleva: `docs/PLAN_REMODELACION.md` §6) |
-| P24 | Ordenar `docs/`: 44 archivos sueltos en la raíz, con planes ya ejecutados mezclados con los vigentes (`PLAN_MAESTRO`, `PLAN_MEJORAS`, `PLAN_DOCENTE_CON_IA`, `PLAN_REDISENO_DOCENTE`…); `pages/admin/usuarios.vue` que solo redirige |
+| P24 | `pages/admin/usuarios.vue`, que solo redirige. **Hecho el 19/12:** `docs/` depurado (bitácoras, pitch, informes de IA, archivo y planes ejecutados fuera; siguen en el commit `ce334e9`) y guía para continuar en `docs/CONTINUAR_STIRE.md` |
 | P25 | Capturas de cada versión en `docs/material-visual/vistas/` |
 
 ## F. Del equipo o de decisión de Jeider

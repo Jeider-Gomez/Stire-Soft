@@ -4,7 +4,14 @@
 > **Última actualización:** 2026-11-20 (ver primero §0). Lo privado (contraseñas, acceso al servidor) **no** va aquí: el repo es
 > público. Jeider lo pega en el primer mensaje.
 
-## 0. Lo más reciente (16–20/11/2026): empieza por aquí
+## 0 bis. Cierre del semestre (19/12/2026)
+
+Se depuró `docs/` y se escribió la guía para que otra persona continúe: `docs/CONTINUAR_STIRE.md` (estado y preguntas
+de investigación abiertas) y `docs/DESPLIEGUE.md` (Azure for Students + Vercel desde cero). Ya no existen
+`MONITOREO_SEMANAL.md`, `docs/seguimiento/`, `docs/pitch/`, `docs/agentes-ia/`, `docs/_archivo/` ni los planes ejecutados;
+siguen en el commit `ce334e9`.
+
+## 0. Lo más reciente (16–20/11/2026)
 
 **Rama de trabajo:** `feat/v3-fase-a`. Tras build y pruebas en verde, cada commit se sube a la rama **y** a `main` sin
 preguntar (pedido de Jeider, 16/11). Si toca el servidor, Jeider pega el comando de despliegue y Claude lo corre por
