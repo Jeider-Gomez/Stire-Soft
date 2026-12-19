@@ -11,7 +11,7 @@ Tutores Inteligentes **23 / 24** (José corrigió UX-04 a C). Lo que sigue abier
 | José | ~~Confirmar UX-01, MOB-01 y MOB-02~~ (confirmado el 17/10). Proponer cómo unificar UX-04 (nombres, mayúsculas y botón principal) con su identidad visual. | UX-04 es el único criterio de la interfaz que sigue en CP. |
 | Pedro | ~~Confirmar UI-04~~ (confirmado el 17/10). Responder la propuesta de MOD-02 (tarjeta «Errores que más se repiten esta semana» en «Hoy» del docente, [`S09-J08`](https://trello.com/c/uZe4F9nK)). | MOD-02 es el único criterio de Tutores Inteligentes que sigue abierto. |
 | Jeider | Consolidar: tabla «nota automática contra nota del equipo» en [`VERIFICACION_v2.0.0.md`](../VERIFICACION_v2.0.0.md) con el porqué de cada diferencia, el SUS del equipo, `npm run verify:clean`, la etiqueta `v2.0.0` y su entrada en `CHANGELOG.md`. | Es el cierre (`S09-J03`). |
-| Todos | El pitch grupal con las notas consolidadas ([`PITCH_LISTAS_CHEQUEO.md`](../../../pitch/PITCH_LISTAS_CHEQUEO.md)). | Las notas del guion salen de la consolidación. |
+| Todos | El pitch grupal con las notas consolidadas ([`PITCH_LISTAS_CHEQUEO.md`](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/docs/pitch/PITCH_LISTAS_CHEQUEO.md)). | Las notas del guion salen de la consolidación. |
 
 ## 2. Cómo van las notas
 

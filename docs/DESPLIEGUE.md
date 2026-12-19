@@ -1,202 +1,278 @@
-# Cómo desplegar STIRE (gratis y con todas sus funciones)
+# Cómo desplegar STIRE desde cero (Azure for Students + Vercel, costo $0)
 
-Decisiones y motivos: `docs/ADR_DECISIONES_ARQUITECTURA.md` (ADR 09 y ADR 12). Esta guía es solo el paso a paso.
+Guía para que **cualquier persona con correo universitario** monte su propia copia de STIRE. Es la forma en que
+está desplegado hoy (desde el 26/09/2026): frontend en **https://stire-soft.vercel.app** y backend en
+**https://stire-unicor.duckdns.org**. Por qué se eligió así: `docs/ADR_DECISIONES_ARQUITECTURA.md` (ADR 09, 12 y 13).
 
-**Arquitectura:** frontend estático en **Cloudflare Pages** (gratis; Vercel como alternativa) · backend + base de datos + HTTPS en **una máquina virtual** con Docker
-(`docker-compose.prod.yml`) · correo de recuperación por **SMTP** (Gmail) · Tutor con la clave de Gemini de cada estudiante
-(no cuesta nada al servidor).
+```
+Navegador ──► Vercel (frontend estático, gratis)
+                 │ HTTPS
+                 ▼
+          Máquina virtual de Azure ── Caddy (HTTPS automático) ─► API NestJS ─► MariaDB
+                                                                  └─► sandbox del código del estudiante
+          Tutor IA: Google Gemini con la clave gratuita de cada estudiante (no le cuesta nada al servidor)
+```
 
-> Lo que se verificó con Docker real (23/09): la imagen compila, arranca en `NODE_ENV=production` contra MariaDB 11.4 con las
-> 9 migraciones, `/health` responde, Swagger queda apagado, el sandbox de código funciona dentro del contenedor, los comandos
-> de migración y del primer admin funcionan desde la imagen, y la recuperación de contraseña completa (correo real por SMTP →
-> enlace → cambio → sesión anterior cerrada). **No** se ha probado en Oracle ni en Vercel: esos pasos los haces tú con tus cuentas.
+> **Regla del proyecto: cero cobros.** Todo lo de esta guía entra en el crédito de Azure for Students o es gratis.
+> Si algún paso te pide tarjeta de crédito, **detente**: te saliste del camino.
+> Los precios son los de septiembre de 2026; compruébalos en la [calculadora de Azure](https://azure.microsoft.com/pricing/calculator/)
+> antes de crear nada.
 
-> **Desplegado el 26/09/2026 — dónde está hoy:** página en **https://stire-soft.vercel.app** (Vercel) y backend en
-> **https://stire-unicor.duckdns.org**, en una VM de **Azure for Students** (Oracle no tuvo capacidad). Cómo se hizo, qué
-> cambia respecto a Oracle y cómo operarlo: **§8**. Las secciones 1 a 7 siguen valiendo para Oracle o cualquier VM.
+---
 
-> **Decisión cerrada (ADR 13):** frontend en Vercel, backend + MariaDB en la VM de Oracle, Gmail para el correo y DuckDNS para el dominio. Costo $0. La base **no** se migra.
-> **Sin probar:** la imagen se verificó en x86; la VM de Oracle es **arm64**, así que el primer `docker compose … up --build` la construye en arm64 (tarda ~10 min). Si algo falla ahí, avísame con el error.
-
-## 0. Qué necesitas (una sola vez)
+## 0. Cuentas que necesitas (una sola vez)
 
 | Cuenta | Para qué | Costo |
 |---|---|---|
-| GitHub (ya tienes el repo) | Vercel despliega desde ahí | $0 |
-| Cloudflare Pages (o Vercel Hobby) | Frontend estático | $0 |
-| Oracle Cloud (Always Free) | La máquina del backend y la base | $0 (pide tarjeta solo para verificar la identidad) |
-| Gmail dedicada (ej. `stire.notificaciones@gmail.com`) | Enviar correos de recuperación | $0 |
-| Un nombre de dominio para la API | HTTPS | $0: DuckDNS (`stire-api.duckdns.org`) o `nip.io` |
+| **GitHub** | Tener tu copia del repositorio (haz *fork* de `Jeider-Gomez/Stire-Soft`) | $0 |
+| **Azure for Students** (azure.microsoft.com/free/students) con el **correo institucional** | La máquina del backend y la base de datos | $0: **100 USD de crédito por 12 meses, sin tarjeta**. Se renueva cada año mientras seas estudiante (Microsoft avisa por correo unos 30 días antes; hay que volver a verificar que sigues estudiando) |
+| **Vercel** (plan *Hobby*), entrando con GitHub | Publicar el frontend | $0 |
+| **DuckDNS** (duckdns.org), entrando con GitHub o Google | Un nombre fijo para la API, p. ej. `mi-stire.duckdns.org` | $0 |
+| **Gmail dedicada** (p. ej. `stire.notificaciones@gmail.com`) | Enviar los correos de recuperación de contraseña | $0 |
+| Un **gestor de contraseñas** (Bitwarden gratis, por ejemplo) | Guardar los secretos del servidor fuera de la máquina | $0 |
 
-**Alternativas al servidor si Oracle no te da cupo o no quieres tarjeta:** Railway Hobby (~$5/mes, sin administrar servidor:
-usa el mismo `Dockerfile`), o Azure for Students ($100 de crédito sin tarjeta, con correo institucional verificado; una VM
-pequeña con el mismo `docker-compose.prod.yml`). El crédito de DigitalOcean del paquete de estudiantes **terminó el 1/ago/2026**.
-No uses Render gratis (se duerme a los 15 min y bloquea el correo por SMTP) ni Vercel para el backend (no corre el sandbox
-ni las tareas programadas).
+En tu computador: **Git**, una **llave SSH** (`ssh-keygen -t ed25519`) y, para probar en local, **Node 22 o 24**.
 
-## 1. La máquina del backend (Oracle Always Free)
+---
 
-1. Crea la cuenta en oracle.com/cloud/free y una instancia **Ampere A1** (Always Free; desde el 15/jun/2026 son 2 núcleos y
-   12 GB) con **Ubuntu 24.04**. Descarga la llave SSH. Si dice «Out of capacity», reintenta en otro momento o en otro dominio de disponibilidad.
-2. Abre los puertos **80 y 443** en dos sitios (si no, Caddy no puede sacar el certificado):
-   - Consola de Oracle → Redes → tu VCN → Lista de seguridad → *Ingress rule* TCP 80 y 443 desde `0.0.0.0/0`.
-   - Dentro de la máquina: `sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 80 -j ACCEPT`,
-     lo mismo con `--dport 443`, y `sudo netfilter-persistent save`.
-3. Instala Docker: `curl -fsSL https://get.docker.com | sudo sh && sudo usermod -aG docker $USER` (cierra y abre la sesión SSH).
-4. Reserva una IP pública fija (Oracle la da) y crea el nombre: en duckdns.org registra `stire-api` apuntando a esa IP
-   (o usa `IP-con-guiones.nip.io`, p. ej. `129-153-10-20.nip.io`).
-5. **Deja la cuenta en Always Free y NO la pases a *Pay As You Go* (decisión del dueño, 25/09/2026: el proyecto no puede generar ningún
-   cobro).** Con PAYG hay tarjeta y un presupuesto de Oracle que solo *avisa*, no frena el gasto; en Always Free puro no existe
-   ese riesgo. **Riesgo que se acepta a cambio:** Oracle puede reclamar una máquina gratuita cuyo uso (percentil 95 de CPU, red y
-   memoria) sea inferior al 20 % durante 7 días, y una aplicación de un curso pequeño puede quedar por debajo. No hay forma gratuita y
-   garantizada de evitarlo (el monitor del paso 6 avisa, pero sus peticiones son casi con seguridad demasiado pequeñas para cambiar la medición). Por eso:
-   - **La copia de seguridad fuera de la máquina es obligatoria** (sección 5), no opcional.
-   - Si la máquina se detiene, arráncala desde la consola de Oracle; si se pierde, crea otra y sigue la sección 7.
-   - Antes de cada corte de evaluación importante, comprueba que `/health` responde.
+## 1. Antes de crear la máquina: qué regiones te deja usar Azure
 
-## 2. Backend
+Azure for Students **solo deja crear recursos en unas 5 regiones, y son distintas para cada estudiante**. Fuera de
+ellas todo falla con «tamaño no disponible» o `RequestDisallowedByAzure`, y soporte no las amplía. Averígualo así
+(no crea nada que cobre):
+
+1. portal.azure.com → icono **Cloud Shell** (arriba, `>_`) → **Bash** → «No storage account required».
+2. Tus regiones permitidas:
+   ```bash
+   az policy assignment list -o json | grep -A15 -i "allowed resource deployment regions"
+   ```
+   La lista de regiones está en los parámetros de esa asignación («Allowed resource deployment regions»). En la cuenta con la que se desplegó STIRE eran:
+   `belgiumcentral`, `brazilsouth`, `canadacentral`, `chilecentral` y `northcentralus`.
+3. Si el tamaño de la sección 2 está disponible en una región (la fila **sin** `restrictions` es la que sirve):
+   ```bash
+   az vm list-skus -l northcentralus --size Standard_B2als_v2 -o table
+   ```
+
+**Qué región elegir:** desde Colombia, la de menor latencia entre las permitidas. Por orden: `brazilsouth`,
+`chilecentral`, `northcentralus` o `canadacentral` (Europa queda lejos). STIRE usa **northcentralus**. La diferencia
+real para un curso es pequeña (100–200 ms); lo importante es que el tamaño esté disponible ahí.
+
+**Zona de disponibilidad:** elige **«No infrastructure redundancy required»** (sin zonas). Las zonas y los conjuntos
+de disponibilidad sirven para alta disponibilidad con varias máquinas; con una sola no aportan nada y complican la IP.
+
+---
+
+## 2. Crear la máquina virtual (portal.azure.com → Virtual machines → Create)
+
+| Campo | Valor | Por qué |
+|---|---|---|
+| Suscripción | **Azure for Students** | La que tiene el crédito |
+| Grupo de recursos | Nuevo: `stire` | Así puedes borrar todo junto al final |
+| Nombre | `stire-servidor` | — |
+| Región | La de la sección 1 (p. ej. `(US) North Central US`) | Solo las permitidas funcionan |
+| Opciones de disponibilidad | **No infrastructure redundancy required** | Ver sección 1 |
+| Tipo de seguridad | Standard (o Trusted launch, da igual) | — |
+| Imagen | **Ubuntu Server 24.04 LTS – x64 Gen2** | Es la que se probó |
+| Arquitectura | **x64** | La imagen de Docker de STIRE se probó en x64. ARM (B2pls_v2) cuesta ~3 USD menos al mes, pero no está probado y Azure no deja pasar de ARM a x64 sin crear otra máquina |
+| **Instancia de Azure Spot** | **No** | Una máquina Spot se apaga cuando Azure necesita la capacidad |
+| **Tamaño** | **`Standard_B2als_v2`** (2 vCPU, 4 GB) | Lo mínimo que compila la imagen y corre el sandbox con holgura. ~27 USD/mes encendida 24/7 (mucho menos con el apagado automático). B1s y B1ms no estaban disponibles; los de 1 GB (B2ats_v2) no alcanzan |
+| Autenticación | **Clave pública SSH** → «Use existing public key» → pega el contenido de `~/.ssh/id_ed25519.pub` | La llave privada nunca sale de tu computador |
+| Usuario | `stire` | Los scripts del repo asumen `/home/stire/stire` |
+| Puertos de entrada | **SSH (22), HTTP (80), HTTPS (443)** | 80 y 443 los necesita Caddy para el certificado |
+
+**Pestaña Discos:**
+
+| Campo | Valor |
+|---|---|
+| Tipo de disco del SO | **Premium SSD (LRS)** |
+| Tamaño | **64 GiB (P6)** — es el que entra en los 12 meses gratis del crédito de estudiante. Otro tipo o tamaño se cobra |
+| Eliminar con la VM | Sí |
+
+**Pestaña Redes:** red virtual y subred nuevas (las que propone). **IP pública: nueva, SKU Standard, estática.**
+Cuesta ~3,65 USD/mes y se cobra **aunque la máquina esté apagada** (igual que el disco); la IP Basic gratuita ya no existe.
+
+**Pestaña Administración:**
+- **Apagado automático: activado**, a las **23:00**, zona horaria **(UTC-05:00) Bogotá**, con aviso a tu correo.
+  Es lo que más estira el crédito: una máquina que solo se enciende para clases y pruebas gasta una fracción de los 27 USD.
+- Copias de seguridad de Azure: **no** (se cobran; STIRE tiene su propia copia, sección 6).
+
+**Revisar y crear → Crear.** Anota la **IP pública**.
+
+**Presupuesto (obligatorio):** portal → **Cost Management** → **Budgets** → Add → alcance: la suscripción, 100 USD,
+alertas al **50 %, 80 % y 100 % (pronosticado)** a tu correo. Sin tarjeta no hay cobros: si el crédito se acaba,
+Azure apaga la máquina; las alertas son para que descargues la copia de la base antes.
+
+---
+
+## 3. El nombre de la API (DuckDNS)
+
+1. duckdns.org → entra → en *sub domain* escribe tu nombre (p. ej. `mi-stire`) → *add domain*.
+2. En *current ip* pon la **IP pública** de la máquina → *update ip*.
+3. Comprueba desde tu computador: `ping mi-stire.duckdns.org` debe responder con esa IP.
+
+---
+
+## 4. Preparar el servidor
 
 ```bash
-git clone https://github.com/Jeider-Gomez/Stire-Soft.git stire && cd stire
-cp deploy/prod.env.example .env.prod && nano .env.prod
+ssh -i ~/.ssh/id_ed25519 stire@<IP>
+
+# Docker
+curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker stire
+exit                       # sal y vuelve a entrar para que el grupo docker se aplique
+ssh -i ~/.ssh/id_ed25519 stire@<IP>
+
+# 2 GB de memoria de intercambio (la compilación de la imagen la necesita con 4 GB)
+sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+
+# Hora de Colombia (la copia diaria y el apagado se programan en hora local)
+sudo timedatectl set-timezone America/Bogota
 ```
 
-Completa `.env.prod` (cada secreto: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`, o
-`openssl rand -hex 32`): `API_DOMAIN`, `DB_ROOT_PASSWORD`, `DB_PASSWORD`, `JWT_SECRET`, `TUTOR_KEY_ENCRYPTION_SECRET`,
-`FRONTEND_URL` y `CORS_ORIGIN` (la URL de Vercel del paso 3; puedes dejarlas y corregirlas después) y el correo (paso 4).
+---
+
+## 5. Instalar STIRE en el servidor
 
 ```bash
-docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build      # la primera vez tarda ~10 min (ARM)
-docker compose -f docker-compose.prod.yml --env-file .env.prod exec backend node node_modules/typeorm/cli.js migration:run -d dist/data-source.js
-docker compose -f docker-compose.prod.yml --env-file .env.prod exec -e ADMIN_EMAIL=tu@correo.com -e ADMIN_PASSWORD='UnaClaveLarga1!' backend node dist/scripts/create-first-admin.js
-curl https://TU-DOMINIO/health        # {"status":"ok"}
+git clone https://github.com/<tu-usuario>/Stire-Soft.git ~/stire && cd ~/stire
+cp deploy/prod.env.example .env.prod && chmod 600 .env.prod
+nano .env.prod
 ```
 
-- **No** ejecutes los seeds de demo (`db:seed:demo`) en producción: crean cuentas con contraseña pública.
-- Actualizar más adelante: `git pull && docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build`, y si hay
-  migraciones nuevas, el comando `migration:run` de arriba.
+Completa `.env.prod`. **Cada secreto se genera en el servidor** con `openssl rand -hex 32` (uno distinto por línea):
 
-## 3. Frontend (sitio estático, gratis)
+| Variable | Valor |
+|---|---|
+| `API_DOMAIN` | `mi-stire.duckdns.org` (sin `https://`) |
+| `DB_ROOT_PASSWORD`, `DB_PASSWORD` | Dos secretos distintos |
+| `DB_DATABASE`, `DB_USERNAME` | `basestire` y `stire` (o los que quieras) |
+| `JWT_SECRET` | Secreto |
+| `TUTOR_KEY_ENCRYPTION_SECRET` | Secreto de **64 caracteres hexadecimales** (lo que da `openssl rand -hex 32`). **Si lo pierdes, las claves de Gemini guardadas por los estudiantes quedan ilegibles** |
+| `FRONTEND_URL`, `CORS_ORIGIN` | La URL de Vercel (sección 7), sin barra final. Puedes poner cualquier cosa ahora y corregirla después |
+| `SMTP_*`, `MAIL_FROM` | Sección 8 (o déjalas para después con `deploy/configurar-correo.sh`) |
+| `SANDBOX_MAX_CONCURRENT` | `2` (cuántos programas de estudiantes corren a la vez; con 2 vCPU no subir) |
 
-El frontend se publica como **archivos estáticos** (`nuxt generate`, ~1 MB): no hay servidor de Nuxt que mantener. Se verificó con una
-compilación real y un servidor con la regla de reescritura: recargas en rutas profundas (`/estudiante/unidad/5`), protección por rol, 404,
-`/auth/reset-password?token=…`, ejercicio de código y entrega.
+**Copia el `.env.prod` completo en tu gestor de contraseñas** (no en OneDrive, Drive ni un chat).
 
-**Recomendado: Cloudflare Pages** (ancho de banda ilimitado y sin cláusula de «solo uso no comercial» como la de Vercel Hobby):
-1. dash.cloudflare.com → *Workers & Pages* → *Create* → *Pages* → conecta el repositorio de GitHub.
-2. *Root directory:* `frontend-nuxt` · *Build command:* `npm run generate` · *Build output directory:* `.output/public`.
-3. *Environment variables (de **compilación**):* `NUXT_PUBLIC_API_BASE` = `https://TU-DOMINIO` (con https y sin barra final). **Importante:** en un sitio
-   estático esta variable se «hornea» al compilar; si cambias la URL del backend, vuelve a desplegar. No pongas `NUXT_PUBLIC_DEMO_MODE`.
-4. El archivo `frontend-nuxt/public/_redirects` ya hace que las rutas profundas funcionen. Copia la URL (`https://algo.pages.dev`) a `FRONTEND_URL` y
-   `CORS_ORIGIN` en `.env.prod` y reinicia el backend.
+```bash
+DC="docker compose -f docker-compose.prod.yml --env-file .env.prod"
+$DC build backend          # ~5 minutos con 2 vCPU
+$DC up -d
+$DC exec backend node node_modules/typeorm/cli.js migration:run -d dist/data-source.js
+$DC exec -e ADMIN_EMAIL=tu@correo.com -e ADMIN_PASSWORD='UnaClaveTemporalLarga1!' backend node dist/scripts/create-first-admin.js
+curl https://mi-stire.duckdns.org/health      # {"status":"ok"}
+```
 
-**Alternativa: Vercel Hobby** (mismos pasos: proyecto nuevo, *Root Directory* `frontend-nuxt`; `frontend-nuxt/vercel.json` ya trae el comando, la carpeta de
-salida y la reescritura). Límites: uso no comercial, ~100 GB/mes de transferencia como guía de uso justo.
+- Caddy saca el certificado HTTPS de Let's Encrypt solo, en segundos, si los puertos 80/443 están abiertos y DuckDNS
+  apunta bien.
+- Cambia la clave del administrador al entrar por primera vez.
+- **Nunca** corras `db:seed:demo` en producción: crea cuentas con contraseña pública.
+- Docker arranca solo con la máquina (`restart: unless-stopped`): al pulsar «Iniciar» en Azure, STIRE vuelve en 1–2 minutos.
 
-**Alternativa sin cuenta extra: servirlo desde la propia VM.** Compila con `npm run generate` y añade a `deploy/Caddyfile` un sitio que sirva
-`.output/public` con `try_files {path} /200.html`. Ventajas: un solo dominio y cero problemas de CORS. Desventajas: sin CDN y ocupa la VM.
+**Cargar los cursos de ejemplo** (opcional): los dos cursos (Fundamentos de Algoritmia 203413 y Pensamiento
+algorítmico desde cero) se crean por la API como lo haría un docente, con los scripts de `scripts/cursos/`
+(instrucciones en `docs/cursos/README.md`). Se corren desde tu computador con una cuenta de docente.
 
-No conviene: Netlify gratis (desde sep-2025 son 300 créditos/mes, ≈15 GB, y se pausa al agotarlos), Firebase Hosting Spark (360 MB/día de transferencia),
-ni GitHub Pages (límite blando de 100 GB y sin reescritura de rutas para una SPA).
+---
 
-**Con Claude por MCP (Vercel):** en Claude Code escribe `/mcp`, elige *claude.ai Vercel* y autoriza; solo sirve si eliges Vercel. Cloudflare Pages se
-configura una vez en su panel y luego despliega solo con cada `git push`.
+## 6. Copia de seguridad de la base (obligatoria)
 
-## 4. Correo de recuperación de contraseña (Gmail)
+```bash
+crontab -e
+# añade esta línea: copia diaria a las 22:30, antes del apagado de las 23:00
+30 22 * * * /home/stire/stire/deploy/backup-db.sh
+```
 
-1. En la cuenta Gmail dedicada activa la **verificación en dos pasos** (myaccount.google.com/security).
-2. Ve a myaccount.google.com/apppasswords, crea una contraseña de aplicación llamada «STIRE» y copia las 16 letras.
-3. En `.env.prod`: `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=587`, `SMTP_USER=<la cuenta>`, `SMTP_PASS=<las 16 letras>`,
-   `MAIL_FROM="STIRE <la cuenta>"`. Límite de Gmail ≈ 500 correos/día: sobra para un curso.
-4. Prueba: en la pantalla de login pulsa «¿Olvidaste tu clave?» con tu correo y revisa que llegue (mira también spam).
+`deploy/backup-db.sh` guarda `backups/stire-AAAA-MM-DD-HHMM.sql.gz` y conserva 14 días. **Descarga una copia a tu
+computador cada semana**: si la máquina se pierde, las copias que están en ella se pierden con ella.
 
-Cambiar de proveedor (Brevo, Resend…) es cambiar estas 5 variables, sin tocar código.
+```bash
+scp -i ~/.ssh/id_ed25519 stire@<IP>:stire/backups/stire-AAAA-MM-DD-HHMM.sql.gz .
+```
 
-## 5. Copias de seguridad
+Restaurar (en una máquina nueva, después de la sección 5):
+`gunzip -c stire-AAAA-MM-DD-HHMM.sql.gz | docker compose -f docker-compose.prod.yml --env-file .env.prod exec -T db mariadb -uroot -p"$DB_ROOT_PASSWORD" basestire`
 
-`deploy/backup-db.sh` guarda un `.sql.gz` con fecha y hora (una copia manual antes de desplegar no pisa la diaria) y conserva 14 días. Actívalo: `crontab -e` →
-`0 3 * * * /home/ubuntu/stire/deploy/backup-db.sh`. **Descarga una copia a tu computador cada semana**
-(`scp ubuntu@TU-IP:stire/backups/stire-AAAA-MM-DD-HHMM.sql.gz .`); si la máquina se pierde, las copias que están en ella se pierden con
-ella y solo sirve la que tengas fuera (deja una recurrente en tu calendario).
+---
 
-## 6. Comprobación final (10 minutos)
+## 7. Frontend en Vercel
 
-- [ ] `https://TU-DOMINIO/health` → `{"status":"ok"}` y `https://TU-DOMINIO/docs` → 404 (Swagger apagado).
-- [ ] La página de Vercel abre y `Iniciar sesión` funciona con el admin que creaste.
-- [ ] Sin errores de CORS en la consola del navegador (si los hay: `CORS_ORIGIN` no coincide con la URL exacta de Vercel).
-- [ ] Regístrate como estudiante con otro correo, únete a una clase y resuelve un ejercicio de código (prueba el sandbox).
-- [ ] Recuperación de contraseña: llega el correo, el enlace funciona y el enlace no se puede usar dos veces.
+1. vercel.com → **Add New → Project** → importa tu fork de `Stire-Soft`.
+2. **Application Preset: Other** · **Root Directory: `frontend-nuxt`** · Build Command: `npm run generate` ·
+   Output Directory: `.output/public` (`frontend-nuxt/vercel.json` ya trae la reescritura para las rutas profundas).
+3. **Variables de entorno: Vercel copia sola todos los nombres del `.env.example` del backend (`DB_PASSWORD`,
+   `JWT_SECRET`…). Bórralas todas**: el frontend lo descarga cualquiera. Deja **solo**
+   `NUXT_PUBLIC_API_BASE=https://mi-stire.duckdns.org` (con https, sin barra final). No pongas `NUXT_PUBLIC_DEMO_MODE`.
+4. Deploy. Copia la URL (`https://algo.vercel.app`) a `FRONTEND_URL` y `CORS_ORIGIN` en `.env.prod` y reinicia:
+   `docker compose -f docker-compose.prod.yml --env-file .env.prod up -d backend`.
+
+La variable se «hornea» al compilar: si cambias la URL del backend, vuelve a desplegar en Vercel. Desde entonces,
+**cada push a `main` publica el frontend solo**.
+
+Alternativa a Vercel con los mismos pasos: **Cloudflare Pages** (sin la cláusula de uso no comercial de Vercel
+Hobby; el archivo `frontend-nuxt/public/_redirects` ya hace la reescritura).
+
+---
+
+## 8. Correo de recuperación de contraseña (Gmail)
+
+1. En la Gmail dedicada activa la **verificación en dos pasos** (myaccount.google.com/security).
+2. Entra directo a **https://myaccount.google.com/apppasswords** (ya no aparece en el menú) y crea una contraseña de
+   aplicación «STIRE». Copia las 16 letras.
+3. En el servidor: `cd ~/stire && ./deploy/configurar-correo.sh` (la pide sin mostrarla y reinicia el backend).
+4. Prueba con «¿Olvidaste tu clave?» en el login. Los primeros correos de una cuenta nueva llegan a Spam: márcalos «No es spam».
+
+Límite de Gmail ≈ 500 correos/día. Cambiar de proveedor (Brevo, Resend…) es cambiar las 5 variables `SMTP_*`/`MAIL_FROM`.
+
+---
+
+## 9. Comprobación final (10 minutos)
+
+- [ ] `https://mi-stire.duckdns.org/health` → `{"status":"ok"}` y `/docs` → 404 (Swagger apagado en producción).
+- [ ] La página de Vercel abre y el administrador inicia sesión; sin errores de CORS en la consola del navegador
+      (si los hay, `CORS_ORIGIN` no coincide **exactamente** con la URL de Vercel).
+- [ ] Un estudiante se registra, se une a una clase con el código y entrega un ejercicio de código (prueba el sandbox).
+- [ ] La recuperación de contraseña llega y el enlace no sirve dos veces.
 - [ ] Un estudiante guarda su clave de Google AI Studio en el Tutor y recibe respuesta.
-- [ ] UptimeRobot (uptimerobot.com, gratis): monitor HTTPS a `/health` cada 5 min con aviso a tu correo.
+- [ ] (Opcional) UptimeRobot gratis: monitor HTTPS a `/health` cada 5 minutos. Ojo: con el apagado de las 23:00 te
+      avisará cada noche; ponle horario o ignóralo.
 
-## 7. Si la máquina se detiene o se pierde
+---
 
-1. **Se detuvo (reclamada por inactividad):** en la consola de Oracle → Instancias → *Iniciar*. Según la documentación de Oracle la instancia se detiene, no se borra (compruébalo en tu consola); espera un par de
-   minutos y comprueba `https://TU-DOMINIO/health`. Si la IP pública no es fija, cambió: actualiza el nombre en DuckDNS.
-2. **Se perdió o no arranca:** crea otra instancia con los pasos 1 a 3, clona el repositorio, vuelve a crear `.env.prod` (guárdalo también fuera
-   de la máquina, en un gestor de contraseñas: sin `TUTOR_KEY_ENCRYPTION_SECRET` las claves de los estudiantes no se pueden descifrar), levanta
-   el `docker compose` y las migraciones (sección 2) y restaura la copia que descargaste:
-   `gunzip -c stire-AAAA-MM-DD-HHMM.sql.gz | docker compose -f docker-compose.prod.yml --env-file .env.prod exec -T db mariadb -uroot -p"$DB_ROOT_PASSWORD" basestire`.
-3. Los datos posteriores a la última copia se pierden: por eso la copia semanal (sección 5).
+## 10. Operación diaria
 
-## 8. El despliegue real: Azure for Students + Vercel (26/09/2026)
+| Tarea | Cómo |
+|---|---|
+| Encender para una clase o prueba | Azure → `stire-servidor` → **Iniciar**. Apagar: **Detener** (o el apagado de las 23:00). Detenida no gasta CPU, pero el disco y la IP siguen cobrando (~4 USD/mes en total) |
+| **Actualizar** tras un cambio en `main` | `cd ~/stire && git pull && docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build` y **después siempre** `… exec backend node node_modules/typeorm/cli.js migration:run -d dist/data-source.js` (las migraciones no corren solas) |
+| Orden al desplegar | **Backend antes que el frontend** que lo usa: la API rechaza campos que no conoce. Si un cambio toca los dos, se sube primero el backend a `main`, se despliega, y luego el frontend |
+| Cambió `deploy/Caddyfile` | Validar: `docker run --rm -e API_DOMAIN=prueba.local -v ~/stire/deploy/Caddyfile:/etc/caddy/Caddyfile:ro caddy:2 caddy validate --config /etc/caddy/Caddyfile` y luego `docker compose … restart caddy` |
+| Ver errores | `docker compose -f docker-compose.prod.yml --env-file .env.prod logs --tail 200 backend` |
+| Revisar el crédito | portal → **Cost Management**, dos veces por semana mientras haya pruebas |
+| **Un secreto se filtró** | Cámbialo en `.env.prod` y reinicia. `JWT_SECRET` cierra todas las sesiones; las de MariaDB se cambian también con `ALTER USER`; `TUTOR_KEY_ENCRYPTION_SECRET` solo si no hay claves de Gemini guardadas; la de Gmail se revoca en su página y se crea otra |
+| Renovar Azure for Students | Al recibir el correo de Microsoft (~30 días antes de que venza), entra a la página de Azure for Students y vuelve a verificar. La suscripción y la máquina siguen; solo se recarga el crédito |
 
-Oracle no tuvo capacidad Ampere en Bogotá (la única región de la cuenta), así que se usó el plan B del ADR 13. Estos son los
-valores reales y las trampas que aparecieron; si hay que repetirlo (otra cuenta, otro semestre), sigue esto.
+## 11. Si la máquina se pierde o hay que mudarse a otra cuenta
 
-**Máquina (portal.azure.com → Virtual machines → Create):**
-- **Región: solo las que tu cuenta permite.** Azure for Students deja crear recursos en ~5 regiones, distintas para cada
-  estudiante; fuera de ellas todo falla con «tamaño no disponible» o `RequestDisallowedByAzure`, y soporte no las amplía. Para
-  saber cuáles son y qué tamaños admite cada una: Cloud Shell (Bash, «No storage account required», no crea nada que cobre) →
-  `az policy assignment list` (asignación «Allowed resource deployment regions») y `az vm list-skus -l <región>` (los que no
-  tienen `restrictions`). En esta cuenta: belgiumcentral, brazilsouth, canadacentral, chilecentral y **northcentralus**.
-- **Tamaño: `Standard_B2als_v2`** (x64, 2 vCPU, 4 GB; ~27,45 USD/mes encendida 24/7, precio oficial de la API
-  `prices.azure.com`). B1s/B1ms no estaban disponibles; los de 1 GB (B2ats/B2pts v2) no alcanzan para compilar y ejecutar código.
-  Se prefirió x64 frente a la B2pls_v2 (ARM, ~3 USD menos) porque es la arquitectura ya probada y Azure no permite cambiar de
-  ARM a x64 sin crear otra máquina.
-- Imagen **Ubuntu Server 24.04 LTS x64**; usuario `stire`; **llave SSH existente** (la pública; la privada se queda en el PC);
-  puertos 22, 80 y 443; **sin Spot**.
-- **Disco: Premium SSD de 64 GiB (P6)**, el que entra gratis los 12 primeros meses. Otro tipo o tamaño se cobra.
-- **IP pública: ~3,65 USD/mes** (la Basic gratuita se retiró); se cobra aunque la máquina esté apagada, igual que el disco.
-- **Apagado automático 23:00 (Bogotá)** y **presupuesto de 100 USD** con alertas al 50 %, 80 % y 100 % pronosticado. Sin
-  tarjeta no hay cobros: si el crédito se acaba, la máquina se apaga (antes, descarga la copia de la base).
+1. Crea la máquina nueva (secciones 1 y 2) en la nueva cuenta, prepara el servidor (4) e instala STIRE (5) con el
+   **mismo** `.env.prod` del gestor de contraseñas (sobre todo el mismo `TUTOR_KEY_ENCRYPTION_SECRET`).
+2. Restaura la última copia descargada (sección 6).
+3. Actualiza la IP en DuckDNS. Vercel no cambia si el dominio es el mismo.
+4. Lo que pasó después de la última copia se pierde: por eso la copia semanal.
 
-**Servidor (por SSH: `ssh -i ~/.ssh/<llave> stire@<IP>`):**
-1. Docker con `curl -fsSL https://get.docker.com | sudo sh`, `sudo usermod -aG docker stire` y 2 GB de swap
-   (`fallocate -l 2G /swapfile`, `mkswap`, `swapon` y línea en `/etc/fstab`).
-2. `git clone` en `~/stire` y `.env.prod` con los secretos **generados en el servidor** (`openssl rand -hex 32`), permisos
-   600 y `SANDBOX_MAX_CONCURRENT=2`. **Guarda una copia en un gestor de contraseñas** (no en OneDrive ni en un chat): sin
-   `TUTOR_KEY_ENCRYPTION_SECRET` las claves de Gemini de los estudiantes quedan ilegibles.
-3. `docker compose -f docker-compose.prod.yml --env-file .env.prod build backend` (unos 5 minutos con 2 vCPU), luego
-   `up -d`, las migraciones (§2) y el primer admin con una clave temporal que se cambia al entrar.
-4. **Zona horaria:** `sudo timedatectl set-timezone America/Bogota`. La copia diaria va a las **22:30**
-   (`30 22 * * * /home/stire/stire/deploy/backup-db.sh`), **antes** del apagado de las 23:00: a las 3 a. m. de la §5 la
-   máquina está apagada.
-5. Docker arranca solo con la máquina (`restart: unless-stopped`): al pulsar «Iniciar» en Azure, STIRE vuelve en 1–2 minutos.
+**Al terminar el proyecto:** borra el grupo de recursos `stire` completo (portal → Resource groups → `stire` → Delete):
+así no queda nada cobrando contra el crédito.
 
-**Dominio:** DuckDNS (`stire-unicor`) apuntando a la IP; Caddy sacó el certificado de Let's Encrypt en segundos.
+## Riesgos conocidos
 
-**Frontend en Vercel (Add New → Project → importar el repositorio):** Vercel detecta Nuxt y además **copia como variables
-de entorno todos los nombres del `.env.example` del backend** (`DB_PASSWORD`, `JWT_SECRET`…): **bórralos todos**, el
-frontend se publica para que cualquiera lo descargue. Deja solo `NUXT_PUBLIC_API_BASE=https://<dominio-del-backend>`.
-Application Preset **Other**, Root Directory `frontend-nuxt`, Build `npm run generate`, Output `.output/public`. Después pon
-la URL de Vercel en `FRONTEND_URL` y `CORS_ORIGIN` de `.env.prod` y `docker compose … up -d backend`.
-
-**Correo:** la contraseña de aplicación de Gmail ya no aparece en el menú de «Verificación en 2 pasos»; se entra directo en
-https://myaccount.google.com/apppasswords (con la verificación en 2 pasos activada y una cuenta `@gmail.com`). En el servidor,
-`deploy/configurar-correo.sh` la pide sin mostrarla y reinicia el backend. Los primeros correos de una cuenta nueva llegan a Spam:
-márcalos «No es spam».
-
-**Operación diaria:** para las pruebas, Azure → `stire-servidor` → **Iniciar**; al terminar, **Detener** (o el apagado de
-las 23:00). **Actualizar:** `cd ~/stire && git pull && docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build`
-y las migraciones si hay nuevas. Si cambió `deploy/Caddyfile`, Caddy no lo ve hasta reiniciarlo (está montado como archivo):
-primero `docker run --rm -e API_DOMAIN=prueba.local -v ~/stire/deploy/Caddyfile:/etc/caddy/Caddyfile:ro caddy:2 caddy validate --config /etc/caddy/Caddyfile`
-(debe decir «Valid configuration») y luego `docker compose -f docker-compose.prod.yml --env-file .env.prod restart caddy`. **Si un secreto se filtra** (se pegó en un chat, un documento…): se cambia en el servidor
-(`ALTER USER` para las dos de MariaDB, `JWT_SECRET` cierra todas las sesiones y `TUTOR_KEY_ENCRYPTION_SECRET` solo mientras
-no haya claves de Gemini guardadas) y la de Gmail se revoca en su página y se crea otra.
-
-## Riesgos que conviene conocer
-
-- **Una sola máquina:** si cae, cae todo. Para una sustentación o un curso de un semestre es aceptable; las copias diarias son tu red de seguridad.
-- **Oracle:** la capa gratuita se recortó a la mitad en junio de 2026 sin aviso y puede reclamar la máquina por inactividad (paso 5 de la sección 1). Si cambia de nuevo, el plan B (Railway Hobby o Azure) usa los mismos archivos, pero **cuesta dinero**: solo se toma si el dueño lo decide.
-- **Tutor:** cada estudiante usa su propia cuota gratuita de Gemini; la interfaz ya explica el límite y la privacidad.
+- **Una sola máquina:** si cae, cae todo. Para un curso es aceptable; la copia diaria y la semanal son la red de seguridad.
+- **El crédito es de 100 USD al año:** encendida 24/7 se gastaría en unos 3 meses. Con el apagado de las 23:00 y
+  encendiéndola solo para clases y pruebas, alcanza el año.
+- **Tutor:** cada estudiante usa su propia cuota gratuita de Gemini. Si Google cambia esa cuota, el Tutor de cada uno
+  se limita, pero el resto de STIRE sigue funcionando.
+- **Otras opciones de servidor** (si un día Azure for Students deja de servir): Oracle Cloud Always Free (no tuvo
+  capacidad en 2026), Railway (~5 USD/mes, **cuesta**). No sirven Render gratis (se duerme y bloquea SMTP) ni Vercel
+  para el backend (no corre el sandbox ni las tareas programadas). El mismo `docker-compose.prod.yml` funciona en
+  cualquier máquina Linux con Docker.

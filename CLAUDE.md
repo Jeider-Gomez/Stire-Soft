@@ -1,8 +1,8 @@
 # CLAUDE.md — reglas de trabajo de este proyecto
 
 Este archivo es la fuente de verdad de las reglas de ingeniería del proyecto STIRE.
-`docs/ESTADO_STIRE_HANDOFF.md` es el documento de traspaso (dónde estamos, qué se cerró,
-qué queda abierto); este archivo es el que dice **cómo** se trabaja aquí, y se lee siempre.
+`docs/CONTINUAR_STIRE.md` es el documento de traspaso (estado, cómo continuar, preguntas abiertas);
+este archivo es el que dice **cómo** se trabaja aquí, y se lee siempre.
 
 **Al empezar una sesión nueva, leer también `docs/TRASPASO_SESION.md`:** con quién se trabaja, las reglas
 que no están en el código y lo pendiente. Lo esencial: **responder siempre en español**; cero cobros;
@@ -113,7 +113,7 @@ código.
   despliega en un servidor accesible, cerrar antes los hallazgos de autorización abiertos.
 - Repositorio Personalizado obligatorio solo con complejidad real de consulta (`QueryBuilder`,
   agregaciones, índices); `Repository<Entity>` directo permitido en CRUD simple (regla vigente
-  desde el cierre de Ola 2 — ver `docs/ESTADO_STIRE_HANDOFF.md` §4).
+  desde el cierre de Ola 2).
 
 ## Dónde está cada cosa
 
@@ -125,7 +125,9 @@ código.
   Cuando llegue una guía nueva, se guarda en `guias/` y se agregan sus requisitos a la tabla.
 - `docs/cursos/` y `scripts/cursos/` — los dos cursos pedagógicos (contenido como datos, prueba que los
   califica con el motor real, y scripts que los crean y simulan por la API como un docente y sus estudiantes).
-- `docs/ESTADO_STIRE_HANDOFF.md` — estado del proyecto, qué se cerró, qué queda abierto.
+- `docs/CONTINUAR_STIRE.md` — estado del proyecto, cómo continuarlo y preguntas de investigación abiertas.
+- `docs/DESPLIEGUE.md` — desplegar desde cero en Azure for Students + Vercel.
+- `docs/PENDIENTES.md` — lo que falta, numerado.
 - `CHANGELOG.md` — historial de olas de remediación, punto por punto, con commits.
 - `docs/PENDIENTES.md` — lista viva de lo que falta (frontend, servidor y equipo); se actualiza al cerrar cada bloque.
 - `docs/identidad-visual/logo/` — el logo en SVG y PNG; se regenera con `scripts/identidad/`.

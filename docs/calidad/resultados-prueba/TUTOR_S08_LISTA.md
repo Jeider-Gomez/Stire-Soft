@@ -71,7 +71,7 @@ Estados: ✅ hecho · 🔧 hecho hoy, falta verlo en el celular · ⏳ espera a 
 
 - Trello, Semana 8: comentarios de José en `S08-JO02` (09/10) y `S08-V-JOSE` (09/10), `S08-E01` (05/10); de Jeider en
   `S08-J01`, `S08-J02` y `S08-J03`.
-- [`MONITOREO_SEMANAL_08.md`](../../seguimiento/MONITOREO_SEMANAL_08.md) y [`MONITOREO_SEMANAL.md`](../../../MONITOREO_SEMANAL.md) (N.º 9).
+- [`MONITOREO_SEMANAL_08.md`](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/docs/seguimiento/MONITOREO_SEMANAL_08.md) y [`MONITOREO_SEMANAL.md`](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/MONITOREO_SEMANAL.md) (N.º 9).
 - [`HALLAZGOS_JOSE_S08_2026-10-07.md`](./HALLAZGOS_JOSE_S08_2026-10-07.md), [`HALLAZGOS_JEIDER_S08_2026-10-07.md`](./HALLAZGOS_JEIDER_S08_2026-10-07.md).
 - [`VERIFICACION_v2.0.0.md`](../listas-chequeo/VERIFICACION_v2.0.0.md).
 - Panel de sugerencias (11) y registros del servidor, consultados el 12/10 con la cuenta de administrador de prueba.

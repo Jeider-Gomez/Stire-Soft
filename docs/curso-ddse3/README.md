@@ -6,9 +6,13 @@ Informática Educativa · Docente: Dr. Raúl Emiro Toscano Miranda
 **Proyecto:** STIRE-Soft — Sistema Tutor Inteligente con Repetición Espaciada para Fundamentos de Algoritmia
 **Equipo:** Jeider Gómez (líder técnico) · Pedro Romero · José López · Julio Galvis · Jorge Cervantes
 
+> **19/12/2026, cierre del curso:** las bitácoras semanales, el pitch y los informes de las sesiones con IA se retiraron
+> del repositorio para dejar solo lo que sirve a quien continúe STIRE. Los enlaces de esta página llevan a esos archivos
+> tal como estaban en el commit `ce334e9`, el último antes de la limpieza.
+
 | Aplicación en vivo | Bitácora de la semana | Tablero Kanban | Guías originales |
 |---|---|---|---|
-| https://stire-soft.vercel.app | [`MONITOREO_SEMANAL.md`](../../MONITOREO_SEMANAL.md) | [Trello — Semana 7](https://trello.com/b/C7WLINGc/stire-kanban-desarrollo-semana-07-28-sep-2-oct-2026) | [`guias/`](guias/) |
+| https://stire-soft.vercel.app | [`MONITOREO_SEMANAL.md`](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/MONITOREO_SEMANAL.md) | [Trello — Semana 7](https://trello.com/b/C7WLINGc/stire-kanban-desarrollo-semana-07-28-sep-2-oct-2026) | [`guias/`](guias/) |
 
 Esta página reúne **cada cosa que pidió el docente** en sus guías y en el cronograma, con el archivo
 que la cumple y su estado. Leyenda: ✅ entregado · 🔄 en curso · 📅 según cronograma.
@@ -19,8 +23,8 @@ que la cumple y su estado. Leyenda: ✅ entregado · 🔄 en curso · 📅 segú
 
 | Reto | Sustentación | Qué pide | Evidencia | Estado |
 |---|---|---|---|---|
-| **1 · Concepción y necesidad educativa** | Semana 3 (25/27 ago) | Diagnóstico pedagógico y objetivos del software | [`00_VISION_FUNCIONAL.md`](../00_VISION_FUNCIONAL.md) · [Sistema de competencias (MODESEC Fase I)](../modesec/fase1/2.4_SISTEMA_COMPETENCIAS.md) · [Pitch Reto 1](../pitch/PITCH_RETO_01_EN.md) | ✅ |
-| **2 · Diseño de arquitectura y guion** | Semana 6 (15/17 sep) | Guion educativo, UI/UX y modelo pedagógico | [MODESEC Fase II completa](../modesec/README.md) · [Marco UX-pedagógico](../modesec/MARCO_UX_PEDAGOGICO_STIRE.md) · [Presentación](../modesec/entregables/) · [Pitch Reto 2](../pitch/PITCH_RETO_02.md) | ✅ |
+| **1 · Concepción y necesidad educativa** | Semana 3 (25/27 ago) | Diagnóstico pedagógico y objetivos del software | [`00_VISION_FUNCIONAL.md`](../00_VISION_FUNCIONAL.md) · [Sistema de competencias (MODESEC Fase I)](../modesec/fase1/2.4_SISTEMA_COMPETENCIAS.md) · [Pitch Reto 1](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/docs/pitch/PITCH_RETO_01_EN.md) | ✅ |
+| **2 · Diseño de arquitectura y guion** | Semana 6 (15/17 sep) | Guion educativo, UI/UX y modelo pedagógico | [MODESEC Fase II completa](../modesec/README.md) · [Marco UX-pedagógico](../modesec/MARCO_UX_PEDAGOGICO_STIRE.md) · [Presentación](../modesec/entregables/) · [Pitch Reto 2](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/docs/pitch/PITCH_RETO_02.md) | ✅ |
 | **3 · Prototipado e interacción base** | Semana 9 (6/8 oct) | Prototipo interactivo funcional y componentes principales | **Aplicación desplegada** con los 3 roles y 7 tipos de ejercicio · [capturas de la versión 1](../material-visual/05-primera-version-desplegada/README.md) · [recorridos verificados](../../CHANGELOG.md) · pitch del Reto 3 (S07-P03) | 🔄 prototipo listo; falta el pitch |
 | **4 · Integración de medios y evaluación** | Semana 11 (20/22 oct) | Módulos interactivos, multimedia y mecanismos de evaluación | Los mecanismos de evaluación ya funcionan (7 evaluadores); falta la producción multimedia (MODESEC §3.2.3) | 📅 |
 | **5 · Pruebas piloto y correcciones** | Semana 13 (3/5 nov) | Pruebas con usuarios y reporte de validación | Plan: dos cursos reales cargados desde la aplicación y prueba con estudiantes | 📅 |
@@ -30,8 +34,8 @@ que la cumple y su estado. Leyenda: ✅ entregado · 🔄 en curso · 📅 segú
 
 | Lo que pide la guía | Dónde está | Estado |
 |---|---|---|
-| Bitácora `MONITOREO_SEMANAL.md` en la **raíz** del repositorio, con la plantilla oficial | [`MONITOREO_SEMANAL.md`](../../MONITOREO_SEMANAL.md) (semana en curso) y las semanas cerradas en §5 de esta página | ✅ cada semana |
-| Evidencia de ingeniería de prompts (ROCAS + MOCAVI / MODESEC) | [Bitácora N.º 1 §2.2](../seguimiento/MONITOREO_SEMANAL_01.md#22-evidencia-de-ingeniería-de-prompts-rocas--mocavi--modesec): prompt ROCAS del pitch con sus iteraciones · [prompts completos enviados a las IA](../agentes-ia/prompts/README.md) | ✅ |
+| Bitácora `MONITOREO_SEMANAL.md` en la **raíz** del repositorio, con la plantilla oficial | [`MONITOREO_SEMANAL.md`](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/MONITOREO_SEMANAL.md) (semana en curso) y las semanas cerradas en §5 de esta página | ✅ cada semana |
+| Evidencia de ingeniería de prompts (ROCAS + MOCAVI / MODESEC) | [Bitácora N.º 1 §2.2](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/docs/seguimiento/MONITOREO_SEMANAL_01.md#22-evidencia-de-ingeniería-de-prompts-rocas--mocavi--modesec): prompt ROCAS del pitch con sus iteraciones · [prompts completos enviados a las IA](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/docs/agentes-ia/prompts/README.md) | ✅ |
 | Avance MODESEC Fase II: diagrama de contenidos | [`3.1_DIAGRAMA_CONTENIDOS.md`](../modesec/contenidos/3.1_DIAGRAMA_CONTENIDOS.md) | ✅ |
 | Guion técnico multimedial | [`3.2_GUION_TECNICO_MULTIMEDIAL.md`](../modesec/guiones/3.2_GUION_TECNICO_MULTIMEDIAL.md) | ✅ |
 | Ventana estándar por secciones | [`3.3_VENTANA_ESTANDAR.md`](../modesec/ventanas/3.3_VENTANA_ESTANDAR.md) | ✅ |
@@ -39,9 +43,9 @@ que la cumple y su estado. Leyenda: ✅ entregado · 🔄 en curso · 📅 segú
 | Guía de metáforas | [`3.3.2_GUIA_METAFORAS.md`](../modesec/contenidos/3.3.2_GUIA_METAFORAS.md) | ✅ |
 | Mapa de navegación | [`3.3.3_MAPA_NAVEGACION.md`](../modesec/contenidos/3.3.3_MAPA_NAVEGACION.md) | ✅ |
 | Documento consolidado de la Fase II | [`FASE_II_DISENO_MULTIMEDIAL.md`](../modesec/FASE_II_DISENO_MULTIMEDIAL.md) · [presentación .pptx / .pdf](../modesec/entregables/) | ✅ |
-| Pitch en inglés de 1 minuto: guion (Hook · Problem · Solution · Tech Stack & CTA) | [`PITCH_RETO_01_EN.md`](../pitch/PITCH_RETO_01_EN.md) · [guía de pronunciación](../pitch/GUIA_PRONUNCIACION.md) | ✅ |
-| Pitch: prompt ROCAS utilizado | [Bitácora N.º 1 §2.2](../seguimiento/MONITOREO_SEMANAL_01.md) · versión entregada con su sección de evidencia ROCAS: [`_archivo/pitch/`](../_archivo/pitch/README.md) | ✅ |
-| Pitch progresivo (+30 s por reto) | Reto 1: 60 s · [Reto 2](../pitch/PITCH_RETO_02.md) · Reto 3: pendiente (Pedro, S07-P03) | 🔄 |
+| Pitch en inglés de 1 minuto: guion (Hook · Problem · Solution · Tech Stack & CTA) | [`PITCH_RETO_01_EN.md`](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/docs/pitch/PITCH_RETO_01_EN.md) · [guía de pronunciación](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/docs/pitch/GUIA_PRONUNCIACION.md) | ✅ |
+| Pitch: prompt ROCAS utilizado | [Bitácora N.º 1 §2.2](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/docs/seguimiento/MONITOREO_SEMANAL_01.md) · versión entregada con su sección de evidencia ROCAS: [`_archivo/pitch/`](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/docs/_archivo/pitch/README.md) | ✅ |
+| Pitch progresivo (+30 s por reto) | Reto 1: 60 s · [Reto 2](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/docs/pitch/PITCH_RETO_02.md) · Reto 3: pendiente (Pedro, S07-P03) | 🔄 |
 
 ## 3. Guía de la Semana 03 — Interfaces, frontend en Nuxt y respaldo científico
 
@@ -53,7 +57,7 @@ que la cumple y su estado. Leyenda: ✅ entregado · 🔄 en curso · 📅 segú
 | Pruebas con usuarios (Sommerville §8.4) | [`GUI_MOCKUPS_Y_NAVEGACION.md`](semana-03/GUI_MOCKUPS_Y_NAVEGACION.md) §4 · [reportes de QA](../calidad/README.md) | 🔄 falta la prueba con estudiantes reales (Reto 5) |
 | **15 artículos científicos (5 pedagógicos + 5 de arquitectura/frontend + 5 de GUI/UX)** | [`semana-03/15_ARTICULOS_CIENTIFICOS.md`](semana-03/15_ARTICULOS_CIENTIFICOS.md): los 15 con DOI verificado y la decisión de STIRE que respalda cada uno | ✅ |
 | Sección de la GUI para el artículo (IMRyD, figura compuesta) | [`semana-03/SECCION_GUI_ARTICULO.md`](semana-03/SECCION_GUI_ARTICULO.md): Figura 2 (a)(b)(c) y texto en inglés | ✅ |
-| Frontend en Nuxt (Vue 3) con Google Antigravity | [`frontend-nuxt/`](../../frontend-nuxt/) · [planes e informes de Antigravity](../agentes-ia/antigravity/README.md) · desplegado en https://stire-soft.vercel.app | ✅ |
+| Frontend en Nuxt (Vue 3) con Google Antigravity | [`frontend-nuxt/`](../../frontend-nuxt/) · [planes e informes de Antigravity](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/docs/agentes-ia/antigravity/README.md) · desplegado en https://stire-soft.vercel.app | ✅ |
 
 ## 4. Listas de chequeo del frontend (correo del docente, 04/10/2026)
 
@@ -92,7 +96,7 @@ Tres unidades: **herramientas para el frontend** (5 semanas), **implementación 
 
 El profesor dejó dos documentos en la carpeta de la semana 12 y pidió, para esta semana: el Resumen y los Resultados
 sobre implementación y evaluación, con tres pruebas; elegir 3 revistas; bajar artículos de ejemplo; y hacer los ajustes
-que salgan de la evaluación. El plan de la semana está en la [bitácora N.º 13](../../MONITOREO_SEMANAL.md).
+que salgan de la evaluación. El plan de la semana está en la [bitácora N.º 13](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/MONITOREO_SEMANAL.md).
 
 | Lo que pide | Dónde va | Estado |
 |---|---|---|
@@ -119,15 +123,15 @@ Informaticæ, máximo 200: con 150 a 200 se cumplen las dos.
 
 | Semana del curso | Fechas | Bitácora |
 |---|---|---|
-| 2 | 17 – 21 ago | [N.º 1](../seguimiento/MONITOREO_SEMANAL_01.md) |
-| 3 | 24 – 28 ago | [N.º 2](../seguimiento/MONITOREO_SEMANAL_02.md) |
-| 4 | 31 ago – 4 sep | [N.º 3](../seguimiento/MONITOREO_SEMANAL_03.md) |
-| 5 | 7 – 11 sep | [N.º 4](../seguimiento/MONITOREO_SEMANAL_04.md) |
-| 6 | 14 – 18 sep | [N.º 5](../seguimiento/MONITOREO_SEMANAL_05.md) |
-| 7 | 21 – 25 sep | [N.º 6](../seguimiento/MONITOREO_SEMANAL_06.md) |
-| 8 | 28 sep – 2 oct | [N.º 7 — en curso](../../MONITOREO_SEMANAL.md) |
+| 2 | 17 – 21 ago | [N.º 1](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/docs/seguimiento/MONITOREO_SEMANAL_01.md) |
+| 3 | 24 – 28 ago | [N.º 2](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/docs/seguimiento/MONITOREO_SEMANAL_02.md) |
+| 4 | 31 ago – 4 sep | [N.º 3](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/docs/seguimiento/MONITOREO_SEMANAL_03.md) |
+| 5 | 7 – 11 sep | [N.º 4](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/docs/seguimiento/MONITOREO_SEMANAL_04.md) |
+| 6 | 14 – 18 sep | [N.º 5](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/docs/seguimiento/MONITOREO_SEMANAL_05.md) |
+| 7 | 21 – 25 sep | [N.º 6](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/docs/seguimiento/MONITOREO_SEMANAL_06.md) |
+| 8 | 28 sep – 2 oct | [N.º 7 — en curso](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/MONITOREO_SEMANAL.md) |
 
-Evidencias de las reuniones (capturas con fecha): [`seguimiento/evidencias/`](../seguimiento/evidencias/).
+Evidencias de las reuniones (capturas con fecha): [`seguimiento/evidencias/`](https://github.com/Jeider-Gomez/Stire-Soft/tree/ce334e9/docs/seguimiento/evidencias).
 
 ## 6. Guías originales del docente
 
