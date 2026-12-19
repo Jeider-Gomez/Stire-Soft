@@ -14,8 +14,11 @@ entry to the oldest.
 
 ## v3.0.0 — cierre del semestre 2026-2 y proyecto listo para continuar · 19 de Diciembre de 2026
 
-Punto de retorno del proyecto: la etiqueta `v3.0.0` marca este estado. Quien continúe empieza por
-`docs/CONTINUAR_STIRE.md`.
+Punto de retorno del proyecto: el commit `d8b25a8` de `main` (la fusión del Pull Request n.º 8), que lleva la etiqueta
+`v3.0.0`. Quien continúe empieza por `docs/CONTINUAR_STIRE.md`.
+
+> La etiqueta y la publicación (*release*) en GitHub las crea Jeider desde su PC: la sesión en la nube no tiene permiso.
+> Los comandos están en `docs/TRASPASO_SESION.md` §0 bis.
 
 - **Para continuar:** `docs/CONTINUAR_STIRE.md` (estado, primer día, 12 preguntas de investigación abiertas) y
   `docs/DESPLIEGUE.md` reescrito para Azure for Students + Vercel desde cero. `docs/` depurado: bitácoras, pitch,

@@ -11,9 +11,18 @@ de investigación abiertas) y `docs/DESPLIEGUE.md` (Azure for Students + Vercel 
 `MONITOREO_SEMANAL.md`, `docs/seguimiento/`, `docs/pitch/`, `docs/agentes-ia/`, `docs/_archivo/` ni los planes ejecutados;
 siguen en el commit `ce334e9`.
 
-Además, en `v3.0.0` (la etiqueta es el punto de retorno): comprobación automática en GitHub (`.github/workflows/ci.yml`),
+Además, en `v3.0.0` (punto de retorno: commit `d8b25a8` de `main`): comprobación automática en GitHub (`.github/workflows/ci.yml`),
 reordenar ejercicios y guía que lleva al ejercicio justo en el panel del docente, y P24, P32 y P38 cerrados. Todo
 frontend: no hay nada nuevo que desplegar en Azure; sigue pendiente `746a82e` (juez), del 20/11.
+
+**Pendiente de Jeider (desde su PC; la sesión en la nube no puede crear etiquetas ni publicaciones):**
+
+```bash
+git fetch origin && git tag -a v3.0.0 d8b25a8 -m "v3.0.0 — cierre del semestre 2026-2" && git push origin v3.0.0
+```
+
+Luego, en GitHub → *Releases* → *Draft a new release* → etiqueta `v3.0.0`, título «v3.0.0 — cierre del semestre 2026-2» y
+como texto la entrada v3.0.0 de `CHANGELOG.md`.
 
 **Para probar en local desde la nube:** `sudo dockerd &`, `docker run -d --name stire_db -e MARIADB_ROOT_PASSWORD=root
 -e MARIADB_DATABASE=basestire -p 3306:3306 mariadb:11.4`, un `.env` local (no se sube), `npm run migration:run`,
