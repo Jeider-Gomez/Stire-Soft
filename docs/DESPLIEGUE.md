@@ -220,6 +220,20 @@ cambia. Anota la zona elegida: la máquina no se puede mover de zona después; h
 
 ## 2. Crear la máquina virtual (portal.azure.com → Virtual machines → Create)
 
+> **Copia exactamente la configuración de STIRE, que funciona** (leída dentro del servidor el 20/12/2026):
+>
+> | Campo del portal | Valor de STIRE |
+> |---|---|
+> | Region | **(US) North Central US** |
+> | Availability options | **No infrastructure redundancy required** → la máquina queda **sin número de zona** (`zone = ''`) |
+> | Size | **Standard_B2als_v2** (2 vCPU, 4 GiB) |
+> | Azure Spot | **No** |
+> | Image | **Ubuntu Server 24.04 LTS – x64 Gen2** |
+> | OS disk | **Premium SSD (LRS), 64 GiB (P6)** |
+>
+> No elijas «Availability zone» con la zona 1, 2 o 3: STIRE no usa ninguna. Si con esta combinación el portal dice
+> que el tamaño no está disponible, **solo entonces** sigue la sección 1.6 (otra zona) o la 1.3 (otra región).
+
 | Campo | Valor | Por qué |
 |---|---|---|
 | Suscripción | **Azure for Students** | La que tiene el crédito |
