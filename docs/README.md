@@ -15,7 +15,9 @@ imprimirla, está junto con el despliegue en **[`GUIA_CONTINUAR_STIRE.pdf`](GUIA
 | Qué hace cada pantalla | [`INVENTARIO_STIRE.md`](INVENTARIO_STIRE.md) |
 | Por qué STIRE está diseñado así (base teórica, BT-xx) | [`investigacion/BASE_TEORICA.md`](investigacion/BASE_TEORICA.md) |
 | Las pruebas con personas, evaluaciones y simulaciones | [`calidad/README.md`](calidad/README.md) |
-| Los artículos científicos | [`curso-ddse3/articulo/`](curso-ddse3/articulo/PENDIENTES.md) · [`curso-ddse3/articulo-ried/`](curso-ddse3/articulo-ried/GUIA_PUBLICAR_EN_RIED.md) |
+| Los artículos científicos | [`curso-ddse3/articulo/`](curso-ddse3/articulo/PENDIENTES.md) · [`curso-ddse3/articulo-ried/`](curso-ddse3/articulo-ried/GUIA_PUBLICAR_EN_RIED.md) · [`curso-ddse3/articulo-rita/`](curso-ddse3/articulo-rita/CUMPLIMIENTO_FORMATO.md) (IEEE-RITA, en inglés, el que se envía) |
+| La presentación final de 15 minutos (diapositivas, reparto y guion) | [`presentacion/`](presentacion/) |
+| Ver el código como grafo en Obsidian (opcional) | [`OBSIDIAN_GRAPHIFY.md`](OBSIDIAN_GRAPHIFY.md) |
 | Las entregas del curso DDSE3 | [`curso-ddse3/`](curso-ddse3/README.md) |
 | Los prompts del Tutor y su historia | [`prompts/README.md`](prompts/README.md) |
 | Subir cambios sin pisarse (ramas, Pull Requests, versiones) | [`FLUJO_GIT.md`](FLUJO_GIT.md) |

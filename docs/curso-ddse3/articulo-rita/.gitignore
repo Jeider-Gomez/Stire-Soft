@@ -1,0 +1,9 @@
+# El repositorio es público: lo que lleva teléfonos de los autores no se sube.
+envio/
+ENVIO_RITA/
+crear_envio.py
+
+# Versiones intermedias del borrador en español; la vigente es STIRE_RITA_es_v7.
+STIRE_RITA_es.docx
+STIRE_RITA_es_v[1-6].docx
+STIRE_RITA_es_v6_anonimo.docx

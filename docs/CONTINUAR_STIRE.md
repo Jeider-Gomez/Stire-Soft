@@ -34,7 +34,7 @@ Tecnología: NestJS 11 + TypeORM + MariaDB (backend), Nuxt 3 estático (frontend
 | Código | Versión **`v3.0.0`**: el commit `d8b25a8` de `main` es el punto de retorno (`git checkout v3.0.0`, o ese commit si la etiqueta aún no está). `main` compila y pasa ≈3100 pruebas; GitHub lo comprueba solo en cada cambio (pestaña *Actions*). El servidor quedó al día con `main` del 20/11, salvo el commit `746a82e` (mejora del juez al entregar), que falta desplegar. Después de `v3.0.0` solo hubo cambios de frontend y documentación (P11, 20/12) |
 | Contenido | Dos cursos completos como datos: Fundamentos de Algoritmia 203413 y Pensamiento algorítmico desde cero (`src/seeds/cursos/`, `docs/cursos/`) |
 | Evaluación con personas | 10 personas (familiares y conocidos de distintos lugares, **no** estudiantes del curso), 4 respuestas SUS, evaluación heurística humana del equipo, auditoría de accesibilidad, simulaciones de docente y estudiantes |
-| Artículos | Uno para *Acta Scientiæ Informaticæ* (6 páginas, completo salvo datos de autores) y un borrador para la revista RIED (implementación y evaluación) |
+| Artículos | Uno para *Acta Scientiæ Informaticæ* (6 páginas, completo salvo datos de autores); el de implementación y evaluación quedó **listo para enviar a IEEE-RITA** (en inglés, anónimo, con su versión en español), y antes hubo un borrador para RIED |
 | Lo que falta | Lista numerada en [`PENDIENTES.md`](PENDIENTES.md) (P01…P63) y la sección 6 de esta guía |
 
 ## 3. Primer día
@@ -115,7 +115,10 @@ Es lo más valioso para continuar. Cada fila dice lo que ya se sabe (con su fuen
 
 **Artículos:** el de *Acta Scientiæ Informaticæ* está en `curso-ddse3/articulo/` (lo que falta: `PENDIENTES.md` de esa
 carpeta, sobre todo datos y ORCID de los autores). El de RIED, en `curso-ddse3/articulo-ried/` (borrador en la plantilla
-de la revista y guía para publicar). Ambos se regeneran con `scripts/articulo/`.
+de la revista y guía para publicar). Ambos se regeneran con `scripts/articulo/`. El de **IEEE-RITA** está en
+`curso-ddse3/articulo-rita/`: se genera con `python generar.py en|es [sufijo] [anonimo]`, y `CUMPLIMIENTO_FORMATO.md`
+revisa punto por punto las normas de la revista. Lo que lleva teléfonos de los autores (carta de presentación, ficha de
+autores y el paquete para subir) **no está en el repositorio**: lo tiene Jeider.
 
 ## 7. Reglas que conviene conservar
 

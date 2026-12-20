@@ -8,14 +8,15 @@
  *   3. docs/TRASPASO_SESION.md   (solo §3, cómo verificar; §1 y §2 son acuerdos internos de las sesiones de trabajo)
  *
  * Los Markdown siguen siendo la fuente: si cambias uno, vuelve a correr `npm run docs:guia-pdf`.
- * Usa `marked` (ya es dependencia) y el Chromium de Playwright; los enlaces relativos se vuelven enlaces a GitHub para
+ * Usa `marked` (ya es dependencia) y el Chromium de Playwright (o, si no está, Edge o Chrome del equipo); los enlaces relativos se vuelven enlaces a GitHub para
  * que funcionen dentro del PDF.
  */
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
+import os from 'node:os'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { execSync } from 'node:child_process'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { execFileSync, execSync } from 'node:child_process'
 import { Marked } from 'marked'
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
@@ -121,12 +122,34 @@ ${partes.map((p) => `<section class="parte" id="${p.id}"><h1>${p.titulo}</h1>${p
 
 // Playwright: el del proyecto si existe; si no, el instalado globalmente (como en la nube).
 const require = createRequire(import.meta.url)
-let playwright
+let playwright = null
 try { playwright = require('playwright') } catch {
-  const global = execSync('npm root -g').toString().trim()
-  playwright = require(path.join(global, 'playwright'))
+  try { playwright = require(path.join(execSync('npm root -g').toString().trim(), 'playwright')) } catch { playwright = null }
 }
 const salida = path.join(raiz, 'docs', 'GUIA_CONTINUAR_STIRE.pdf')
+
+// Sin Playwright (un PC con Windows): Chrome o Edge en modo sin ventana. El PDF sale igual, sin el pie con el número de página.
+if (!playwright) {
+  const candidatos = [
+    process.env.NAVEGADOR_PDF,
+    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+    'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+  ].filter(Boolean)
+  const navegadorLocal = candidatos.find((c) => existsSync(c))
+  if (!navegadorLocal) {
+    console.error('No hay Playwright ni Chrome/Edge. Instala Playwright (npx playwright install chromium) o pon la ruta del navegador en NAVEGADOR_PDF.')
+    process.exit(1)
+  }
+  const temporal = path.join(os.tmpdir(), `guia-stire-${process.pid}.html`)
+  writeFileSync(temporal, html)
+  execFileSync(navegadorLocal, ['--headless=new', '--disable-gpu', '--no-pdf-header-footer', `--print-to-pdf=${salida}`, pathToFileURL(temporal).href], { stdio: 'ignore' })
+  rmSync(temporal, { force: true })
+  if (process.env.GUIA_HTML) writeFileSync(process.env.GUIA_HTML, html)
+  console.log(`Listo (con ${path.basename(navegadorLocal)}): ${path.relative(raiz, salida)}`)
+  process.exit(0)
+}
+
 const navegador = await playwright.chromium.launch()
 const pagina = await navegador.newPage()
 await pagina.setContent(html, { waitUntil: 'load' })

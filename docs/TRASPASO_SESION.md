@@ -15,6 +15,9 @@
   alguno de esos tres archivos, regenera el PDF:** `npm run docs:guia-pdf` (usa el Chromium de Playwright).
 - **Cómo trabaja la sesión en la nube ahora:** no puede hacer push a `main` ni crear etiquetas; trabaja en una rama
   `claude/…`, abre un PR en borrador y Jeider o José lo fusionan. GitHub corre `.github/workflows/ci.yml` en cada PR.
+- **P-15 cerrado** (20/12, desde el PC de Jeider): «Este mes recordaste…» en Repasos. Solo frontend.
+- **Artículo para IEEE-RITA** listo para enviar (`docs/curso-ddse3/articulo-rita/`), y la **presentación final** de 15
+  minutos con su reparto y guion (`docs/presentacion/`). La carta y la ficha de autores llevan teléfonos y no se suben.
 - **Siguen pendientes de Jeider:** la etiqueta `v3.0.0` (§0 bis) y desplegar `746a82e` en Azure.
 
 ## 0 bis. Cierre del semestre (19/12/2026)
