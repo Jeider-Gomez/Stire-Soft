@@ -23,6 +23,11 @@ entry to the oldest.
 - **Documentación recuperada de la limpieza:** las capturas de cómo era STIRE (primeras vistas del 15/09, variantes de
   la fase 28, encuesta UX-08) en `docs/material-visual/07-historial/`, las fotos de las reuniones en
   `docs/curso-ddse3/evidencias-reuniones/` y el pitch en PDF en `docs/material-visual/presentacion/`.
+- **Guía en PDF para quien continúe** (`docs/GUIA_CONTINUAR_STIRE.pdf`, 13 páginas, enlazada al inicio del `README.md`):
+  portada, `CONTINUAR_STIRE.md`, `DESPLIEGUE.md` (Azure for Students y Vercel) y cómo verificar. Se arma desde los
+  Markdown con `npm run docs:guia-pdf` (`scripts/docs/generar-guia-pdf.mjs`, con `marked` y el Chromium de Playwright);
+  una prueba comprueba que el PDF exista y que el README lo ponga antes de «Qué hace». `TRASPASO_SESION.md` §0 ter
+  resume el estado al 20/12.
 
 ---
 

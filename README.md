@@ -15,12 +15,18 @@ tutor que te orienta sin darte la respuesta.
 ![Nuxt 3](https://img.shields.io/badge/Nuxt_3-Vue_3-00DC82?logo=nuxt.js&logoColor=white)
 ![NestJS 11](https://img.shields.io/badge/NestJS_11-TypeScript-E0234E?logo=nestjs&logoColor=white)
 ![MariaDB](https://img.shields.io/badge/MariaDB-TypeORM-003545?logo=mariadb&logoColor=white)
-![Pruebas](https://img.shields.io/badge/pruebas-3114_en_verde-2EA043)
+![Pruebas](https://img.shields.io/badge/pruebas-3118_en_verde-2EA043)
 ![Desplegado](https://img.shields.io/badge/desplegado-Vercel_+_Azure-0078D4)
 
 Universidad de Córdoba · Departamento de Informática Educativa · Diseño y Desarrollo de Software Educativo III · 2026-2
 
 </div>
+
+> [!TIP]
+> **¿Vas a continuar STIRE?** Empieza por la **[Guía para continuar el proyecto (PDF, 13 páginas)](docs/GUIA_CONTINUAR_STIRE.pdf)**:
+> qué es, en qué estado queda, cómo ponerlo en línea con tus propias cuentas (Azure for Students y Vercel, sin costo,
+> con región, máquina y disco) y qué preguntas de investigación quedaron abiertas. La misma guía en texto:
+> [`docs/CONTINUAR_STIRE.md`](docs/CONTINUAR_STIRE.md) y [`docs/DESPLIEGUE.md`](docs/DESPLIEGUE.md).
 
 ---
 

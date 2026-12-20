@@ -1,8 +1,21 @@
 # Traspaso de sesión: dónde quedamos y cómo se trabaja
 
 > Para una sesión nueva de Claude Code (en la nube o local). Se lee después de `CLAUDE.md`.
-> **Última actualización:** 2026-11-20 (ver primero §0). Lo privado (contraseñas, acceso al servidor) **no** va aquí: el repo es
+> **Última actualización:** 2026-12-20 (ver primero §0 ter, luego §0 bis). Las secciones §0 y §4 son historia de noviembre y octubre. Lo privado (contraseñas, acceso al servidor) **no** va aquí: el repo es
 > público. Jeider lo pega en el primer mensaje.
+
+## 0 ter. Lo último (20/12/2026)
+
+- **P11 cerrado** (PR #10): «Escribir / Editar la explicación» del árbol del docente llevan a la pestaña «Lección»
+  con `?explicacion=nueva|<id>`; ya no existe la ventana vieja de `UnitLessonsModal`. Solo frontend.
+- **Documentación recuperada de la limpieza:** capturas de cómo era STIRE (`docs/material-visual/07-historial/`), fotos
+  de las reuniones (`docs/curso-ddse3/evidencias-reuniones/`) y el pitch en PDF (`docs/material-visual/presentacion/`).
+- **Guía en PDF para quien continúe:** [`GUIA_CONTINUAR_STIRE.pdf`](GUIA_CONTINUAR_STIRE.pdf), enlazada al inicio del
+  `README.md`. Junta `CONTINUAR_STIRE.md`, `DESPLIEGUE.md` y cómo verificar (§3 de este archivo). **Si cambias
+  alguno de esos tres archivos, regenera el PDF:** `npm run docs:guia-pdf` (usa el Chromium de Playwright).
+- **Cómo trabaja la sesión en la nube ahora:** no puede hacer push a `main` ni crear etiquetas; trabaja en una rama
+  `claude/…`, abre un PR en borrador y Jeider o José lo fusionan. GitHub corre `.github/workflows/ci.yml` en cada PR.
+- **Siguen pendientes de Jeider:** la etiqueta `v3.0.0` (§0 bis) y desplegar `746a82e` en Azure.
 
 ## 0 bis. Cierre del semestre (19/12/2026)
 
@@ -123,7 +136,7 @@ chats trabajan a la vez, anotarse en `docs/v3/BITACORA.md`.
 
 ## 3. Cómo verificar
 
-- `npm run build` (backend) y `npm test` en la raíz (≈3080 pruebas, SQLite en memoria). Frontend: `cd frontend-nuxt &&
+- `npm run build` (backend) y `npm test` en la raíz (≈3100 pruebas, SQLite en memoria). Frontend: `cd frontend-nuxt &&
   npm run build` (si falla por un `.nuxt/nuxt.lock` viejo, borrarlo).
 - Las pruebas del frontend están en `src/content-rendering/__tests__/*.frontend.spec.ts`: leen los `.vue` como texto y
   cargan `utils/` con `ts.transpileModule`. El trinquete `pat04-componentes-grandes` limita las líneas por archivo.
