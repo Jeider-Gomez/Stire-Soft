@@ -58,7 +58,10 @@ Tecnología: NestJS 11 + TypeORM + MariaDB (backend), Nuxt 3 estático (frontend
 ## 4. Ponerlo en línea con tus cuentas
 
 Paso a paso, con región, tamaño de máquina, disco, IP y presupuesto: **[`DESPLIEGUE.md`](DESPLIEGUE.md)**
-(Azure for Students + Vercel + DuckDNS + Gmail, costo $0). En resumen:
+(Azure for Students + Vercel + DuckDNS + Gmail, costo $0). Si lo haces con ayuda de una IA gratuita (ChatGPT,
+Gemini, Antigravity…), sigue [`DESPLIEGUE_CON_IA.md`](DESPLIEGUE_CON_IA.md). **Lo más importante: la región.** Azure
+for Students solo deja usar 5 regiones, distintas para cada persona, y la misma máquina cuesta de 27 a 44 USD al mes
+según la región; la sección 1 de `DESPLIEGUE.md` explica cómo elegirla. En resumen:
 
 | Pieza | Elección | Dónde en la guía |
 |---|---|---|

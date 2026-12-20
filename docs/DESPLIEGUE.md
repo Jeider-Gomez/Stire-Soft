@@ -13,9 +13,13 @@ Navegador ──► Vercel (frontend estático, gratis)
           Tutor IA: Google Gemini con la clave gratuita de cada estudiante (no le cuesta nada al servidor)
 ```
 
+> **¿Lo vas a hacer con ayuda de ChatGPT, Gemini, Antigravity u otra IA?** Lee también
+> [`DESPLIEGUE_CON_IA.md`](DESPLIEGUE_CON_IA.md): el texto para empezar, qué hace la IA y qué haces tú, y lo que nunca
+> se le pega a una IA.
+
 > **Regla del proyecto: cero cobros.** Todo lo de esta guía entra en el crédito de Azure for Students o es gratis.
 > Si algún paso te pide tarjeta de crédito, **detente**: te saliste del camino.
-> Los precios son los de septiembre de 2026; compruébalos en la [calculadora de Azure](https://azure.microsoft.com/pricing/calculator/)
+> Los precios de la máquina se revisaron el 20/12/2026 (sección 1.3) y los demás son de septiembre de 2026; compruébalos en la [calculadora de Azure](https://azure.microsoft.com/pricing/calculator/)
 > antes de crear nada.
 
 ---
@@ -24,38 +28,160 @@ Navegador ──► Vercel (frontend estático, gratis)
 
 | Cuenta | Para qué | Costo |
 |---|---|---|
-| **GitHub** | Tener tu copia del repositorio (haz *fork* de `Jeider-Gomez/Stire-Soft`) | $0 |
+| **GitHub** | Tener tu copia del repositorio: abre https://github.com/Jeider-Gomez/Stire-Soft → botón **Fork** → deja la copia **pública** (así el servidor la descarga sin contraseña) | $0 |
 | **Azure for Students** (azure.microsoft.com/free/students) con el **correo institucional** | La máquina del backend y la base de datos | $0: **100 USD de crédito por 12 meses, sin tarjeta**. Se renueva cada año mientras seas estudiante (Microsoft avisa por correo unos 30 días antes; hay que volver a verificar que sigues estudiando) |
 | **Vercel** (plan *Hobby*), entrando con GitHub | Publicar el frontend | $0 |
 | **DuckDNS** (duckdns.org), entrando con GitHub o Google | Un nombre fijo para la API, p. ej. `mi-stire.duckdns.org` | $0 |
 | **Gmail dedicada** (p. ej. `stire.notificaciones@gmail.com`) | Enviar los correos de recuperación de contraseña | $0 |
 | Un **gestor de contraseñas** (Bitwarden gratis, por ejemplo) | Guardar los secretos del servidor fuera de la máquina | $0 |
 
-En tu computador: **Git**, una **llave SSH** (`ssh-keygen -t ed25519`) y, para probar en local, **Node 22 o 24**.
+En tu computador: **Git**, una **llave SSH** y, para probar en local, **Node 22 o 24**.
+
+**Crear la llave SSH** (una sola vez). Funciona igual en Windows 10/11 (en **PowerShell**, que ya trae `ssh`), Mac y
+Linux (en la Terminal):
+
+```bash
+ssh-keygen -t ed25519          # Enter a las tres preguntas (o pon una frase de paso si quieres)
+```
+
+Quedan dos archivos en la carpeta `.ssh` de tu usuario (en Windows: `C:\Users\<tu-usuario>\.ssh\`):
+
+- `id_ed25519` → la **privada**. No sale nunca de tu computador: ni a Azure, ni a un chat, ni a una IA.
+- `id_ed25519.pub` → la **pública**. Es la que pegas en Azure. Para verla y copiarla:
+  Windows `Get-Content $HOME\.ssh\id_ed25519.pub` · Mac/Linux `cat ~/.ssh/id_ed25519.pub`. Es una sola línea que
+  empieza por `ssh-ed25519`.
 
 ---
 
 ## 1. Antes de crear la máquina: qué regiones te deja usar Azure
 
-Azure for Students **solo deja crear recursos en unas 5 regiones, y son distintas para cada estudiante**. Fuera de
-ellas todo falla con «tamaño no disponible» o `RequestDisallowedByAzure`, y soporte no las amplía. Averígualo así
-(no crea nada que cobre):
+Este es **el paso donde más se equivoca la gente**. Azure for Students **solo deja crear recursos en unas 5
+regiones, y son distintas para cada estudiante**. Fuera de ellas todo falla con «tamaño no disponible», «This size is
+currently unavailable» o `RequestDisallowedByAzure`, y soporte no las amplía. Y dentro de esas 5, **la misma máquina
+cuesta muy distinto**: elegir mal la región puede gastarte el crédito en la mitad del tiempo.
 
-1. portal.azure.com → icono **Cloud Shell** (arriba, `>_`) → **Bash** → «No storage account required».
-2. Tus regiones permitidas:
-   ```bash
-   az policy assignment list -o json | grep -A15 -i "allowed resource deployment regions"
-   ```
-   La lista de regiones está en los parámetros de esa asignación («Allowed resource deployment regions»). En la cuenta con la que se desplegó STIRE eran:
-   `belgiumcentral`, `brazilsouth`, `canadacentral`, `chilecentral` y `northcentralus`.
-3. Si el tamaño de la sección 2 está disponible en una región (la fila **sin** `restrictions` es la que sirve):
-   ```bash
-   az vm list-skus -l northcentralus --size Standard_B2als_v2 -o table
-   ```
+### 1.1 Averigua tus 5 regiones (2 minutos, no crea nada ni cobra)
 
-**Qué región elegir:** desde Colombia, la de menor latencia entre las permitidas. Por orden: `brazilsouth`,
-`chilecentral`, `northcentralus` o `canadacentral` (Europa queda lejos). STIRE usa **northcentralus**. La diferencia
-real para un curso es pequeña (100–200 ms); lo importante es que el tamaño esté disponible ahí.
+1. Entra a https://portal.azure.com con tu cuenta de Azure for Students.
+2. Arriba a la derecha pulsa el icono **Cloud Shell** (`>_`). Elige **Bash** y luego **«No storage account
+   required»** → *Apply*. Se abre una terminal abajo, dentro del navegador. No hay que instalar nada.
+3. Pega esto y pulsa Enter:
+   ```bash
+   az policy assignment list --query "[].parameters.listOfAllowedLocations.value" -o tsv
+   ```
+   Te muestra tus regiones permitidas, una por línea (por ejemplo `northcentralus`). Si sale vacío, usa esta otra
+   forma:
+   ```bash
+   az policy assignment list -o json | grep -A12 '"listOfAllowedLocations"'
+   ```
+   Tus regiones son las palabras entre comillas que aparecen debajo de `"value": [`, por ejemplo
+   `"northcentralus",`. Si tampoco sale nada, en el portal busca **Policy** → *Assignments* → la que se llama
+   «Allowed resource deployment regions» → pestaña *Parameters*.
+   En la cuenta con la que se desplegó STIRE eran: `belgiumcentral`, `brazilsouth`, `canadacentral`,
+   `chilecentral` y `northcentralus`. **Las tuyas pueden ser otras.**
+
+### 1.2 Comprueba en cuáles está la máquina de 4 GB (1 minuto)
+
+En la misma terminal, pega esto. Toma tus regiones solo (no hay que escribirlas); si el primer comando de 1.1 salió
+vacío, cambia `$(…)` por tus regiones separadas por espacios, p. ej. `for r in eastus2 canadacentral chilecentral; do`:
+
+```bash
+for r in $(az policy assignment list --query "[].parameters.listOfAllowedLocations.value[]" -o tsv); do
+  echo "== $r"; az vm list-skus -l $r --size Standard_B2als_v2 --query "[].{tam:name, limites:restrictions[].reasonCode}" -o tsv
+done
+```
+
+Ejemplo de lo que puede salir:
+
+```text
+== northcentralus
+Standard_B2als_v2
+== chilecentral
+Standard_B2als_v2    NotAvailableForSubscription
+== belgiumcentral
+```
+
+- Si debajo de una región sale `Standard_B2als_v2` **solo, sin otra palabra en la línea** (como `northcentralus`
+  arriba), la máquina está disponible ahí.
+- Si sale con `NotAvailableForSubscription`, en esa región **no** te la dejan crear.
+- Si no sale nada, ese tamaño no existe en esa región.
+
+### 1.3 Elige la región por precio, no por cercanía
+
+Precio de lista de **`Standard_B2als_v2` con Linux, encendida todo el mes**, consultado el **20/12/2026** en la API
+pública de precios de Azure:
+
+| Región | USD por hora | USD al mes (24/7) | Comentario |
+|---|---|---|---|
+| **`northcentralus`** (Illinois, EE. UU.) | 0,0376 | **~27** | **La que usa STIRE.** La más barata de las 5 y la que más estira el crédito |
+| `canadacentral` (Toronto) | 0,0418 | ~30 | Buena segunda opción |
+| `belgiumcentral` | 0,0432 | ~31 | Lejos de Colombia (más lenta) |
+| `chilecentral` | 0,0526 | ~38 | Cerca, pero cuesta 40 % más |
+| `brazilsouth` | 0,0605 | ~44 | Cerca, pero cuesta 60 % más: el crédito dura casi la mitad |
+
+Otras regiones que suelen aparecer en las cuentas de estudiante (misma consulta, mismo día). El nombre de la izquierda
+es el que da el comando; el de la derecha, el que ves en la lista *Region* del portal:
+
+| Código | En el portal | USD al mes (24/7) |
+|---|---|---|
+| `eastus`, `eastus2`, `westus2`, `westus3` | (US) East US, East US 2, West US 2, West US 3 | ~27 |
+| `northcentralus` | (US) North Central US | ~27 |
+| `mexicocentral` | (Mexico) Mexico Central | ~30 |
+| `canadacentral`, `canadaeast` | (Canada) Canada Central, Canada East | ~30 |
+| `centralus` | (US) Central US | ~31 |
+| `belgiumcentral` | (Europe) Belgium Central | ~31 |
+| `westeurope`, `northeurope` | (Europe) West Europe, North Europe | ~31 y ~30 |
+| `westus`, `southcentralus` | (US) West US, South Central US | ~33 |
+| `chilecentral` | (South America) Chile Central | ~38 |
+| `brazilsouth` | (South America) Brazil South | ~44 |
+
+Para consultar el precio de cualquier región que no esté aquí, sin cuenta, abre en el navegador (cambia
+`northcentralus` por la tuya):
+`https://prices.azure.com/api/retail/prices?$filter=armSkuName%20eq%20'Standard_B2als_v2'%20and%20armRegionName%20eq%20'northcentralus'`
+
+Sale un texto en JSON: busca el bloque cuyo `"productName"` es `"Virtual Machines Basv2 Series"` (**sin** la palabra
+Windows) y mira su `"retailPrice"`: es el precio por hora en dólares. Multiplícalo por 730 para el mes.
+
+La cercanía casi no importa: desde Colombia, Illinois responde en unos 100–150 ms y Brasil en 80–120 ms. En un
+curso no se nota. **Regla: la región más barata de tus 5 donde la sección 1.2 diga que la máquina está disponible.**
+Primero se cambia de **región** (manteniendo `Standard_B2als_v2`); solo si no está disponible en **ninguna** de tus
+regiones se pasa a otro **tamaño** (sección 1.4).
+
+### 1.4 Si `Standard_B2als_v2` no está en ninguna de tus regiones
+
+Repite la sección 1.2 cambiando `Standard_B2als_v2` por uno de estos, en este orden, y usa el que salga disponible
+en el campo **Tamaño** de la sección 2. Todos tienen **4 GB**, que es lo mínimo. Precios de la misma API pública,
+consultados el 20/12/2026 en `northcentralus`, con Linux y encendida todo el mes:
+
+| Tamaño | vCPU / RAM | USD/mes en EE. UU. | Nota |
+|---|---|---|---|
+| `Standard_B2ls_v2` | 2 / 4 GB (Intel) | ~30 | Igual que la principal, procesador Intel |
+| `Standard_B2s` | 2 / 4 GB | ~30 | Generación anterior; funciona igual |
+
+**No uses** `Standard_B2pls_v2` aunque cueste ~25 USD: es **ARM**, la sección 2 exige x64, STIRE no se probó en ARM y
+Azure no deja pasar de ARM a x64 sin crear otra máquina.
+
+**No sirven:** `Standard_B2ats_v2` y los de 1 GB (no alcanza la memoria para compilar ni para el sandbox); `B1s` y
+`B1ms` (1–2 GB). `Standard_B2as_v2` (8 GB) funciona, pero cuesta ~55 USD/mes: el doble, sin necesidad.
+
+### 1.5 Lo que se comprobó en la máquina real (20/12/2026)
+
+Consultado dentro del servidor de STIRE, con el servicio de metadatos de Azure (`169.254.169.254`):
+
+| Dato | Valor real |
+|---|---|
+| Región | `northcentralus` |
+| Zona de disponibilidad | ninguna |
+| Tamaño | `Standard_B2als_v2`, 2 vCPU, x86_64, 3,8 GB de RAM visibles |
+| Sistema | Ubuntu Server 24.04 LTS |
+| Disco | 64 GB, `Premium_LRS` |
+| Intercambio | `/swapfile` de 2 GB |
+| Uso de memoria con STIRE andando | 1,3 GB usados, 2,5 GB disponibles (backend, MariaDB y Caddy) |
+| Contenedores | `stire-backend-1` y `stire-db-1` (sanos), `stire-caddy-1` |
+| Zona horaria | `America/Bogota` |
+
+Costo real medido: unos **13–15 USD al mes** con el apagado automático de las 23:00 (septiembre de 2026). El disco
+P6 salió en 0 USD por el beneficio de 12 meses del crédito de estudiante.
 
 **Zona de disponibilidad:** elige **«No infrastructure redundancy required»** (sin zonas). Las zonas y los conjuntos
 de disponibilidad sirven para alta disponibilidad con varias máquinas; con una sola no aportan nada y complican la IP.
@@ -78,7 +204,7 @@ de disponibilidad sirven para alta disponibilidad con varias máquinas; con una 
 | **Tamaño** | **`Standard_B2als_v2`** (2 vCPU, 4 GB) | Lo mínimo que compila la imagen y corre el sandbox con holgura. ~27 USD/mes encendida 24/7 (mucho menos con el apagado automático). B1s y B1ms no estaban disponibles; los de 1 GB (B2ats_v2) no alcanzan |
 | Autenticación | **Clave pública SSH** → «Use existing public key» → pega el contenido de `~/.ssh/id_ed25519.pub` | La llave privada nunca sale de tu computador |
 | Usuario | `stire` | Los scripts del repo asumen `/home/stire/stire` |
-| Puertos de entrada | **SSH (22), HTTP (80), HTTPS (443)** | 80 y 443 los necesita Caddy para el certificado |
+| Puertos de entrada | **SSH (22), HTTP (80), HTTPS (443)** | 80 y 443 los necesita Caddy para el certificado. El 22 solo acepta tu llave SSH (sin contraseña), así que abierto es seguro; si quieres más, después de crear la máquina ve a *Networking* → la regla de SSH → *Source*: **My IP address** (si tu IP cambia, tendrás que actualizarla) |
 
 **Pestaña Discos:**
 
@@ -114,21 +240,39 @@ Azure apaga la máquina; las alertas son para que descargues la copia de la base
 
 ## 4. Preparar el servidor
 
+Desde tu computador (PowerShell en Windows, Terminal en Mac/Linux), cambiando `<IP>` por la IP pública:
+
 ```bash
 ssh -i ~/.ssh/id_ed25519 stire@<IP>
+```
 
-# Docker
+La primera vez pregunta *«Are you sure you want to continue connecting (yes/no)?»*: escribe `yes` y Enter. Es normal:
+tu computador aún no conoce esta máquina. Cuando el renglón empiece por `stire@stire-servidor:~$` ya estás **dentro
+del servidor**, y todo lo que sigue se escribe ahí.
+
+```bash
+# Docker (el instalador oficial de Docker; si prefieres revisarlo antes: curl -fsSL https://get.docker.com | less)
 curl -fsSL https://get.docker.com | sudo sh
 sudo usermod -aG docker stire
 exit                       # sal y vuelve a entrar para que el grupo docker se aplique
-ssh -i ~/.ssh/id_ed25519 stire@<IP>
+```
 
-# 2 GB de memoria de intercambio (la compilación de la imagen la necesita con 4 GB)
-sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
-echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+```bash
+ssh -i ~/.ssh/id_ed25519 stire@<IP>
+docker --version           # debe responder «Docker version …»
+
+# 2 GB de memoria de intercambio (la compilación de la imagen la necesita con 4 GB).
+# Si ya existe, no hace nada: se puede pegar dos veces sin romper.
+[ -f /swapfile ] || { sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile; }
+sudo swapon /swapfile 2>/dev/null || true
+grep -q '^/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+swapon --show              # debe mostrar /swapfile 2G
 
 # Hora de Colombia (la copia diaria y el apagado se programan en hora local)
 sudo timedatectl set-timezone America/Bogota
+
+# git y openssl (la imagen de Ubuntu de Azure ya los trae; si no, esto los instala)
+sudo apt-get update -qq && sudo apt-get install -y -qq git openssl
 ```
 
 ---
@@ -137,11 +281,24 @@ sudo timedatectl set-timezone America/Bogota
 
 ```bash
 git clone https://github.com/<tu-usuario>/Stire-Soft.git ~/stire && cd ~/stire
-cp deploy/prod.env.example .env.prod && chmod 600 .env.prod
-nano .env.prod
+bash deploy/crear-env-prod.sh
 ```
 
-Completa `.env.prod`. **Cada secreto se genera en el servidor** con `openssl rand -hex 32` (uno distinto por línea):
+`deploy/crear-env-prod.sh` te pregunta solo dos cosas, el dominio de DuckDNS y la URL de Vercel (si aún no la tienes,
+Enter), y crea `.env.prod` con **los cuatro secretos generados en el servidor, sin mostrarlos nunca en pantalla**.
+Si `.env.prod` ya existe, no lo toca.
+
+Luego **guarda una copia de `.env.prod` en tu gestor de contraseñas**. Desde tu computador, en una carpeta que
+**no** se sincronice con OneDrive ni Drive (en Windows, por ejemplo, `cd $HOME\Downloads`):
+`scp -i ~/.ssh/id_ed25519 stire@<IP>:stire/.env.prod .`. Ábrelo con el Bloc de notas, pega todo en una nota segura de
+Bitwarden y **borra el archivo**. Repite esta copia cada vez que cambies `.env.prod` (al poner la URL de Vercel en la
+sección 7 y la de Gmail en la 8). Sin esa copia, si la máquina se pierde, las claves de Gemini que guardaron los estudiantes
+quedan ilegibles. No la guardes en OneDrive, Drive, un chat ni una IA.
+
+Si más adelante necesitas cambiar un valor a mano (la URL de Vercel, por ejemplo): `nano .env.prod`, mueve el cursor
+con las flechas, cambia el valor, y guarda con **Ctrl+O**, **Enter** y sal con **Ctrl+X**.
+
+Qué contiene `.env.prod` (para entenderlo; el script ya lo llenó):
 
 | Variable | Valor |
 |---|---|
@@ -154,15 +311,28 @@ Completa `.env.prod`. **Cada secreto se genera en el servidor** con `openssl ran
 | `SMTP_*`, `MAIL_FROM` | Sección 8 (o déjalas para después con `deploy/configurar-correo.sh`) |
 | `SANDBOX_MAX_CONCURRENT` | `2` (cuántos programas de estudiantes corren a la vez; con 2 vCPU no subir) |
 
-**Copia el `.env.prod` completo en tu gestor de contraseñas** (no en OneDrive, Drive ni un chat).
+Ahora compila y arranca. Cada comando va completo, para que funcione aunque cierres la terminal y vuelvas a entrar:
 
 ```bash
-DC="docker compose -f docker-compose.prod.yml --env-file .env.prod"
-$DC build backend          # ~5 minutos con 2 vCPU
-$DC up -d
-$DC exec backend node node_modules/typeorm/cli.js migration:run -d dist/data-source.js
-$DC exec -e ADMIN_EMAIL=tu@correo.com -e ADMIN_PASSWORD='UnaClaveTemporalLarga1!' backend node dist/scripts/create-first-admin.js
-curl https://mi-stire.duckdns.org/health      # {"status":"ok"}
+cd ~/stire
+docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build    # ~5–10 minutos la primera vez
+docker compose -f docker-compose.prod.yml --env-file .env.prod ps               # repítelo hasta ver backend y db «(healthy)»
+```
+
+Cuando `backend` y `db` digan `(healthy)` (1–2 minutos después de terminar), crea las tablas:
+
+```bash
+docker compose -f docker-compose.prod.yml --env-file .env.prod exec -T backend node node_modules/typeorm/cli.js migration:run -d dist/data-source.js
+```
+
+Crea el primer administrador. La clave **la escribes tú** y no se ve mientras la escribes (al menos una mayúscula, una
+minúscula y un número o símbolo; usa 12 caracteres o más); cámbiala por otra al entrar la primera vez:
+
+```bash
+read -rp "Correo del administrador: " ADMIN_EMAIL; read -rsp "Clave temporal: " ADMIN_PASSWORD; echo
+docker compose -f docker-compose.prod.yml --env-file .env.prod exec -T -e ADMIN_EMAIL="$ADMIN_EMAIL" -e ADMIN_PASSWORD="$ADMIN_PASSWORD" backend node dist/scripts/create-first-admin.js
+unset ADMIN_PASSWORD
+curl https://mi-stire.duckdns.org/health      # debe responder {"status":"ok"}
 ```
 
 - Caddy saca el certificado HTTPS de Let's Encrypt solo, en segundos, si los puertos 80/443 están abiertos y DuckDNS
@@ -179,21 +349,48 @@ algorítmico desde cero) se crean por la API como lo haría un docente, con los 
 
 ## 6. Copia de seguridad de la base (obligatoria)
 
+Primero pruébala a mano (en el servidor):
+
+```bash
+bash ~/stire/deploy/backup-db.sh  # debe decir «Copia lista: backups/stire-…sql.gz»
+ls -lh ~/stire/backups/           # la lista de copias, con su nombre exacto
+```
+
+Luego prográmala. `crontab -e` la primera vez pregunta qué editor usar: elige **1 (nano)**. Ve al final con las
+flechas, pega la línea y guarda con **Ctrl+O**, **Enter**, **Ctrl+X**:
+
 ```bash
 crontab -e
 # añade esta línea: copia diaria a las 22:30, antes del apagado de las 23:00
-30 22 * * * /home/stire/stire/deploy/backup-db.sh
+30 22 * * * /home/stire/stire/deploy/backup-db.sh >> /home/stire/backup.log 2>&1
 ```
 
-`deploy/backup-db.sh` guarda `backups/stire-AAAA-MM-DD-HHMM.sql.gz` y conserva 14 días. **Descarga una copia a tu
-computador cada semana**: si la máquina se pierde, las copias que están en ella se pierden con ella.
+(Es la línea exacta del servidor de STIRE; `backup.log` guarda si cada copia salió bien.)
+
+`deploy/backup-db.sh` guarda `backups/stire-AAAA-MM-DD-HHMM.sql.gz` (por ejemplo `stire-2026-12-20-2230.sql.gz`) y
+conserva 14 días. **Descarga una copia a tu computador cada semana**: si la máquina se pierde, las copias que están en
+ella se pierden con ella. Mira el nombre con `ls ~/stire/backups/` y, desde tu computador:
 
 ```bash
-scp -i ~/.ssh/id_ed25519 stire@<IP>:stire/backups/stire-AAAA-MM-DD-HHMM.sql.gz .
+scp -i ~/.ssh/id_ed25519 stire@<IP>:stire/backups/stire-2026-12-20-2230.sql.gz .
 ```
 
-Restaurar (en una máquina nueva, después de la sección 5):
-`gunzip -c stire-AAAA-MM-DD-HHMM.sql.gz | docker compose -f docker-compose.prod.yml --env-file .env.prod exec -T db mariadb -uroot -p"$DB_ROOT_PASSWORD" basestire`
+La copia tiene datos de personas (nombres, correos, entregas): guárdala en una carpeta **que no se sincronice**
+con OneDrive, Drive ni Dropbox, o en un disco externo.
+
+Restaurar (en una máquina nueva, después de la sección 5). Primero sube la copia desde tu computador:
+
+```bash
+scp -i ~/.ssh/id_ed25519 stire-2026-12-20-2230.sql.gz stire@<IP>:stire/
+```
+
+y luego, en el servidor (la clave la toma de dentro del contenedor, así que no aparece en el comando):
+
+```bash
+cd ~/stire
+gunzip -c stire-2026-12-20-2230.sql.gz | docker compose -f docker-compose.prod.yml --env-file .env.prod exec -T db \
+  sh -c 'exec mariadb -uroot -p"$MARIADB_ROOT_PASSWORD" "$MARIADB_DATABASE"'
+```
 
 ---
 
@@ -202,8 +399,9 @@ Restaurar (en una máquina nueva, después de la sección 5):
 1. vercel.com → **Add New → Project** → importa tu fork de `Stire-Soft`.
 2. **Application Preset: Other** · **Root Directory: `frontend-nuxt`** · Build Command: `npm run generate` ·
    Output Directory: `.output/public` (`frontend-nuxt/vercel.json` ya trae la reescritura para las rutas profundas).
-3. **Variables de entorno: Vercel copia sola todos los nombres del `.env.example` del backend (`DB_PASSWORD`,
-   `JWT_SECRET`…). Bórralas todas**: el frontend lo descarga cualquiera. Deja **solo**
+3. **Variables de entorno (*Environment Variables*).** Al desplegar STIRE en 2026, Vercel propuso sola los nombres
+   del `.env.example` del backend (`DB_PASSWORD`, `JWT_SECRET`…). **Si ves alguna, bórrala** (icono de basura): el
+   frontend lo descarga cualquiera. Deja **solo**
    `NUXT_PUBLIC_API_BASE=https://mi-stire.duckdns.org` (con https, sin barra final). No pongas `NUXT_PUBLIC_DEMO_MODE`.
 4. Deploy. Copia la URL (`https://algo.vercel.app`) a `FRONTEND_URL` y `CORS_ORIGIN` en `.env.prod` y reinicia:
    `docker compose -f docker-compose.prod.yml --env-file .env.prod up -d backend`.
@@ -221,7 +419,9 @@ Hobby; el archivo `frontend-nuxt/public/_redirects` ya hace la reescritura).
 1. En la Gmail dedicada activa la **verificación en dos pasos** (myaccount.google.com/security).
 2. Entra directo a **https://myaccount.google.com/apppasswords** (ya no aparece en el menú) y crea una contraseña de
    aplicación «STIRE». Copia las 16 letras.
-3. En el servidor: `cd ~/stire && ./deploy/configurar-correo.sh` (la pide sin mostrarla y reinicia el backend).
+3. En el servidor: `cd ~/stire && bash deploy/configurar-correo.sh` (deja una copia del archivo anterior en
+   `.env.prod.bak`, solo legible por tu usuario; bórrala con `rm .env.prod.bak` cuando compruebes que el correo
+   funciona). Después guarda otra vez `.env.prod` en el gestor de contraseñas (sección 5) (la pide sin mostrarla y reinicia el backend).
 4. Prueba con «¿Olvidaste tu clave?» en el login. Los primeros correos de una cuenta nueva llegan a Spam: márcalos «No es spam».
 
 Límite de Gmail ≈ 500 correos/día. Cambiar de proveedor (Brevo, Resend…) es cambiar las 5 variables `SMTP_*`/`MAIL_FROM`.
@@ -233,10 +433,17 @@ Límite de Gmail ≈ 500 correos/día. Cambiar de proveedor (Brevo, Resend…) e
 - [ ] `https://mi-stire.duckdns.org/health` → `{"status":"ok"}` y `/docs` → 404 (Swagger apagado en producción).
 - [ ] La página de Vercel abre y el administrador inicia sesión; sin errores de CORS en la consola del navegador
       (si los hay, `CORS_ORIGIN` no coincide **exactamente** con la URL de Vercel).
-- [ ] Un estudiante se registra, se une a una clase con el código y entrega un ejercicio de código (prueba el sandbox).
+- [ ] Un docente se registra y el administrador lo aprueba (menú del administrador → **Usuarios y roles**, donde
+      un número marca las solicitudes); el docente entra a **Mis clases**, pulsa **Nueva clase** y copia su
+      **código**. Si quieres los cursos de ejemplo, cárgalos
+      con `docs/cursos/README.md`.
+- [ ] Un estudiante se registra, se une a la clase con ese código y entrega un ejercicio de código (prueba el sandbox).
 - [ ] La recuperación de contraseña llega y el enlace no sirve dos veces.
-- [ ] Un estudiante guarda su clave de Google AI Studio en el Tutor y recibe respuesta.
-- [ ] (Opcional) UptimeRobot gratis: monitor HTTPS a `/health` cada 5 minutos. Ojo: con el apagado de las 23:00 te
+- [ ] STIRE es **solo para mayores de 18 años** (el registro pide la edad y aceptar los términos): Google no
+      permite que menores usen la API de Gemini, de la que depende el Tutor.
+- [ ] Un estudiante crea su clave gratuita en https://aistudio.google.com/apikey, la guarda en el Tutor y recibe
+      respuesta.
+- [ ] (Opcional) UptimeRobot gratis (https://uptimerobot.com): monitor HTTPS a `/health` cada 5 minutos. Ojo: con el apagado de las 23:00 te
       avisará cada noche; ponle horario o ignóralo.
 
 ---
@@ -245,8 +452,8 @@ Límite de Gmail ≈ 500 correos/día. Cambiar de proveedor (Brevo, Resend…) e
 
 | Tarea | Cómo |
 |---|---|
-| Encender para una clase o prueba | Azure → `stire-servidor` → **Iniciar**. Apagar: **Detener** (o el apagado de las 23:00). Detenida no gasta CPU, pero el disco y la IP siguen cobrando (~4 USD/mes en total) |
-| **Actualizar** tras un cambio en `main` | `cd ~/stire && git pull && docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build` y **después siempre** `… exec backend node node_modules/typeorm/cli.js migration:run -d dist/data-source.js` (las migraciones no corren solas) |
+| Encender para una clase o prueba | Azure → `stire-servidor` → **Iniciar**. Apagar: **Detener** (o el apagado de las 23:00). Detenida no gasta CPU, pero el disco y la IP siguen cobrando (~4 USD/mes en total). Comprueba que el estado diga **«Stopped (deallocated)» / «Detenida (desasignada)»**: si solo dice «Stopped», sigue cobrando la máquina |
+| **Actualizar** tras un cambio en `main` | Un solo comando, que primero saca una copia y al final **siempre** corre las migraciones (no corren solas): `cd ~/stire && ./deploy/backup-db.sh && git pull && docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build && docker compose -f docker-compose.prod.yml --env-file .env.prod exec -T backend node node_modules/typeorm/cli.js migration:run -d dist/data-source.js`. Si la conexión se corta a mitad, revisa con `docker ps` antes de repetir: casi siempre terminó solo |
 | Orden al desplegar | **Backend antes que el frontend** que lo usa: la API rechaza campos que no conoce. Si un cambio toca los dos, se sube primero el backend a `main`, se despliega, y luego el frontend |
 | Cambió `deploy/Caddyfile` | Validar: `docker run --rm -e API_DOMAIN=prueba.local -v ~/stire/deploy/Caddyfile:/etc/caddy/Caddyfile:ro caddy:2 caddy validate --config /etc/caddy/Caddyfile` y luego `docker compose … restart caddy` |
 | Ver errores | `docker compose -f docker-compose.prod.yml --env-file .env.prod logs --tail 200 backend` |

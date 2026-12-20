@@ -11,6 +11,7 @@ imprimirla, está junto con el despliegue en **[`GUIA_CONTINUAR_STIRE.pdf`](GUIA
 | **Continuar el proyecto** (estado, primer día, preguntas abiertas) | [`CONTINUAR_STIRE.md`](CONTINUAR_STIRE.md) |
 | Todo lo anterior y el despliegue **en un PDF** para leer o imprimir (`npm run docs:guia-pdf` lo regenera) | [`GUIA_CONTINUAR_STIRE.pdf`](GUIA_CONTINUAR_STIRE.pdf) |
 | **Desplegarlo** en Azure for Students + Vercel, paso a paso y gratis | [`DESPLIEGUE.md`](DESPLIEGUE.md) |
+| Desplegarlo **con ayuda de una IA gratuita** (ChatGPT, Gemini, Antigravity…) | [`DESPLIEGUE_CON_IA.md`](DESPLIEGUE_CON_IA.md) |
 | Lo que falta, numerado (P01, P02…) | [`PENDIENTES.md`](PENDIENTES.md) |
 | Qué hace cada pantalla | [`INVENTARIO_STIRE.md`](INVENTARIO_STIRE.md) |
 | Por qué STIRE está diseñado así (base teórica, BT-xx) | [`investigacion/BASE_TEORICA.md`](investigacion/BASE_TEORICA.md) |

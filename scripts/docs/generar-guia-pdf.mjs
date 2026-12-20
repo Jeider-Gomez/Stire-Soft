@@ -5,6 +5,7 @@
  * Junta, en este orden:
  *   1. docs/CONTINUAR_STIRE.md  (qué es, estado, primer día, mapa, preguntas de investigación)
  *   2. docs/DESPLIEGUE.md        (Azure for Students + Vercel desde cero)
+ *   2b. docs/DESPLIEGUE_CON_IA.md (cómo hacerlo con una IA gratuita, sin darle secretos)
  *   3. docs/TRASPASO_SESION.md   (solo §3, cómo verificar; §1 y §2 son acuerdos internos de las sesiones de trabajo)
  *
  * Los Markdown siguen siendo la fuente: si cambias uno, vuelve a correr `npm run docs:guia-pdf`.
@@ -58,6 +59,7 @@ const hoy = new Date().toLocaleDateString('es-CO', { day: 'numeric', month: 'lon
 const partes = [
   { id: 'continuar', titulo: 'Cómo continuar STIRE', html: aHtml(sinTitulo(leer('docs', 'CONTINUAR_STIRE.md')), 'docs') },
   { id: 'despliegue', titulo: 'Ponerlo en línea: Azure for Students y Vercel', html: aHtml(sinTitulo(leer('docs', 'DESPLIEGUE.md')), 'docs') },
+  { id: 'despliegue-ia', titulo: 'Desplegar con ayuda de una IA gratuita', html: aHtml(sinTitulo(leer('docs', 'DESPLIEGUE_CON_IA.md')), 'docs') },
   {
     id: 'trabajar', titulo: 'Cómo se trabaja en STIRE',
     html: `<p>Las reglas de ingeniería completas están en <a href="${REPO}/blob/main/CLAUDE.md">CLAUDE.md</a> y la forma de usar ramas y Pull Requests en <a href="${REPO}/blob/main/docs/FLUJO_GIT.md">FLUJO_GIT.md</a>. Si trabajas con una IA de programación, que lea primero esos dos archivos y <a href="${REPO}/blob/main/docs/TRASPASO_SESION.md">TRASPASO_SESION.md</a> (el estado día a día).</p>`
@@ -114,7 +116,7 @@ const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>
 <section class="parte indice">
   <h1>Contenido</h1>
   <ol>${partes.map((p) => `<li><a href="#${p.id}">${p.titulo}</a></li>`).join('')}</ol>
-  <p class="nota">Cada parte es un archivo del repositorio: <code>docs/CONTINUAR_STIRE.md</code>, <code>docs/DESPLIEGUE.md</code>
+  <p class="nota">Cada parte es un archivo del repositorio: <code>docs/CONTINUAR_STIRE.md</code>, <code>docs/DESPLIEGUE.md</code>, <code>docs/DESPLIEGUE_CON_IA.md</code>
   y la sección 3 de <code>docs/TRASPASO_SESION.md</code>. Los enlaces llevan a GitHub.</p>
 </section>
 ${partes.map((p) => `<section class="parte" id="${p.id}"><h1>${p.titulo}</h1>${p.html}</section>`).join('\n')}
