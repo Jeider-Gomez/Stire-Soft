@@ -18,7 +18,10 @@
 - **P-15 cerrado** (20/12, desde el PC de Jeider): «Este mes recordaste…» en Repasos. Solo frontend.
 - **Artículo para IEEE-RITA** listo para enviar (`docs/curso-ddse3/articulo-rita/`), y la **presentación final** de 15
   minutos con su reparto y guion (`docs/presentacion/`). La carta y la ficha de autores llevan teléfonos y no se suben.
-- **Siguen pendientes de Jeider:** la etiqueta `v3.0.0` (§0 bis) y desplegar `746a82e` en Azure.
+- **Etiqueta `v3.0.0` creada y subida** (20/12, en `d8b25a8`). Las ramas viejas de septiembre se quitaron del PC de
+  Jeider y quedaron como etiquetas locales `archivo/<rama>`.
+- **Siguen pendientes de Jeider:** escribir la publicación (*Release*) de `v3.0.0` en GitHub (§0 bis) y desplegar
+  `746a82e` en Azure.
 
 ## 0 bis. Cierre del semestre (19/12/2026)
 
