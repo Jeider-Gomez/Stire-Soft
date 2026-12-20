@@ -140,6 +140,9 @@ Pega el error **completo** (sin contraseñas) y la sección de la guía en la qu
 | La compilación se corta o el servidor se queda sin memoria | Falta la memoria de intercambio | Repetir el paso del *swap* de la §4 |
 | Un despliegue por SSH se cortó a la mitad | La conexión se cayó, el servidor siguió | `docker ps` antes de repetir: casi siempre terminó solo |
 
+Si algo **no está disponible** (el tamaño, la región, la oferta de estudiante o el crédito), pídele a la IA que siga
+la tabla de la **sección 12** de `DESPLIEGUE.md`, en su orden.
+
 Si la IA propone algo que **no** está en `DESPLIEGUE.md` (otra nube, un plan de pago, desactivar la seguridad, abrir
 la base de datos a internet, correr `db:seed:demo`), no lo hagas: pídele que se ciña a la guía.
 

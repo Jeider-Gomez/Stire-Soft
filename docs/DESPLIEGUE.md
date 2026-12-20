@@ -35,6 +35,32 @@ Navegador ──► Vercel (frontend estático, gratis)
 | **Gmail dedicada** (p. ej. `stire.notificaciones@gmail.com`) | Enviar los correos de recuperación de contraseña | $0 |
 | Un **gestor de contraseñas** (Bitwarden gratis, por ejemplo) | Guardar los secretos del servidor fuera de la máquina | $0 |
 
+### 0.1 Qué te da Azure for Students y cómo aprovecharlo
+
+Datos de las páginas oficiales de Microsoft, leídas el 20/12/2026: https://azure.microsoft.com/free/students, los
+términos de la oferta (https://azure.microsoft.com/pricing/offers/ms-azr-0170p) y
+https://learn.microsoft.com/azure/education-hub/azure-dev-tools-teaching/azure-students-program.
+
+| Beneficio | Qué es | Cómo lo aprovecha STIRE |
+|---|---|---|
+| **100 USD de crédito por 12 meses, sin tarjeta** | Requisitos: 18 años o más, estudiante de una institución que da títulos, verificado con el **correo institucional**. Una sola suscripción por persona | Paga la máquina de 4 GB (~13–15 USD al mes con el apagado de las 23:00) y la IP (~3,65 USD al mes) |
+| **Se renueva cada año** con otros 100 USD mientras sigas siendo estudiante | Microsoft avisa por correo cerca de los 12 meses. Si no renuevas, **la suscripción se cancela** | Renueva apenas llegue el correo. Si quien tiene la cuenta se gradúa, **muda STIRE antes** a la cuenta de otro estudiante (sección 11) |
+| **Servicios gratis 12 meses** (solo si nunca tuviste otra cuenta de Azure) | 750 horas al mes de las máquinas `B1s`, `B2ats_v2` y `B2pts_v2`; MySQL Flexible Server B1MS con 32 GB; y otros | Esas máquinas tienen **1 GB de memoria**: STIRE no compila ni corre el sandbox con 1 GB, por eso usa la de 4 GB, que se paga del crédito. El disco **P6 de 64 GiB** sí salió en **0 USD** en la factura real de STIRE («P6 LRS Disk – Free»), por eso la guía pide exactamente ese |
+| **65+ servicios siempre gratis** | Functions, Static Web Apps, Container Apps, etc. | STIRE no los necesita: el frontend va en Vercel, que también es gratis |
+
+**Reglas para que el crédito dure el año entero:**
+
+1. **Apagado automático a las 23:00** (sección 2). Encendida 24/7, la máquina cuesta ~27 USD al mes y el crédito se
+   acaba en ~3–4 meses; con el apagado, dura el año.
+2. **Detenerla desde el portal cuando no haya clases** («Stopped (deallocated)»): así solo cobran el disco (gratis
+   el primer año) y la IP.
+3. **Presupuesto con alertas al 50, 80 y 100 %** (sección 2): avisa antes de que se acabe.
+4. **Entra al portal al menos una vez cada 90 días.** Los términos de la oferta dicen que una suscripción inactiva más
+   de 90 días puede perder sus máquinas virtuales (Microsoft avisa antes).
+5. **Si el crédito se acaba, la suscripción se desactiva**: Azure apaga todo y **no** cobra (no hay tarjeta). Para
+   seguir habría que pasar a pago por uso, contra la regla de este proyecto. Por eso la copia semanal (sección 6).
+6. **Nada de Marketplace, soporte de pago ni licencias de terceros**: el crédito no los cubre.
+
 En tu computador: **Git**, una **llave SSH** y, para probar en local, **Node 22 o 24**.
 
 **Crear la llave SSH** (una sola vez). Funciona igual en Windows 10/11 (en **PowerShell**, que ya trae `ssh`), Mac y
@@ -516,10 +542,21 @@ Límite de Gmail ≈ 500 correos/día. Cambiar de proveedor (Brevo, Resend…) e
 **Al terminar el proyecto:** borra el grupo de recursos `stire` completo (portal → Resource groups → `stire` → Delete):
 así no queda nada cobrando contra el crédito.
 
+## 12. Si algo no está disponible: qué hacer, en orden
+
+| Problema | Haz esto, en este orden |
+|---|---|
+| **El portal dice que `Standard_B2als_v2` no está disponible** | 1) Deja *No infrastructure redundancy required* y prueba la **siguiente región más barata** de tus 5 (§1.3). 2) Si en ninguna región sale sin zona, usa una **zona libre** (§1.6). 3) Si tampoco, otro tamaño de **4 GB x64**: `Standard_B2ls_v2` y luego `Standard_B2s` (§1.4). 4) Si a la hora de crear sale «capacidad insuficiente» (*allocation failed*), espera unas horas e inténtalo otra vez: es falta momentánea de espacio, no un bloqueo |
+| **Ninguna de tus 5 regiones tiene una máquina de 4 GB x64** | Pide a otra persona del equipo que haga la sección 1 con **su** cuenta: las regiones permitidas cambian de un estudiante a otro. La máquina queda en la cuenta de quien la crea (anótalo en el traspaso) |
+| **No puedes activar Azure for Students** (correo institucional no aceptado, menor de 18 años, ya usaste la oferta) | 1) Que otra persona del equipo con correo institucional la active. 2) Pregunta en la universidad por una suscripción educativa de la institución (*Azure for Education*). La «cuenta gratis» normal de Azure pide **tarjeta de crédito** y pasa a pago por uso: va contra la regla de cero cobros |
+| **El crédito se está acabando antes del año** | Revisa en *Cost Management* qué gasta. Casi siempre es la máquina encendida de noche o los fines de semana: vuelve a activar el apagado de las 23:00 y detenla en vacaciones. Saca una copia de la base y descárgala (§6) |
+| **Se acerca el fin de los 12 meses** | Renueva desde el correo de Microsoft. Si ya no eres estudiante, muda STIRE a la cuenta de otro estudiante con la sección 11 **antes** de la fecha: después la suscripción se cancela |
+| **Te quedaste sin Azure del todo** | El mismo `docker-compose.prod.yml` corre en **cualquier** máquina Linux x64 con Docker y al menos 4 GB de memoria: secciones 4 a 9 iguales y DuckDNS apuntando a la IP nueva. Ver «Otras opciones de servidor» abajo; ninguna de ellas está probada con STIRE como Azure |
+
 ## Riesgos conocidos
 
 - **Una sola máquina:** si cae, cae todo. Para un curso es aceptable; la copia diaria y la semanal son la red de seguridad.
-- **El crédito es de 100 USD al año:** encendida 24/7 se gastaría en unos 3 meses. Con el apagado de las 23:00 y
+- **El crédito es de 100 USD al año:** encendida 24/7 se gastaría en unos 3–4 meses. Con el apagado de las 23:00 y
   encendiéndola solo para clases y pruebas, alcanza el año.
 - **Tutor:** cada estudiante usa su propia cuota gratuita de Gemini. Si Google cambia esa cuota, el Tutor de cada uno
   se limita, pero el resto de STIRE sigue funcionando.
