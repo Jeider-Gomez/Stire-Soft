@@ -61,6 +61,8 @@ Reglas obligatorias:
 4. Antes de crear la máquina (sección 2) es OBLIGATORIA la sección 1: averiguar mis regiones permitidas,
    comprobar dónde está disponible Standard_B2als_v2 (2 vCPU, 4 GB) y elegir la MÁS BARATA de esas. Si no está en
    ninguna, usa las alternativas de 4 GB de la sección 1.4, en su orden. Nunca una máquina de menos de 4 GB.
+   Revisa también la ZONA con el comando de la sección 1.6: dime qué opción de disponibilidad elegir y, si hace
+   falta una zona, cuál (1, 2 o 3).
    Uso Windows/Mac/Linux (te lo digo al empezar): dame los comandos para mi sistema.
 5. Después de cada `docker compose ... up -d --build` corre SIEMPRE las migraciones (sección 5 de la guía).
 6. Nunca corras `db:seed:demo` en el servidor.
@@ -110,7 +112,7 @@ Cada línea es una conversación corta con la IA. **No pases a la siguiente sin 
 | 2 | Hacer *fork* de https://github.com/Jeider-Gomez/Stire-Soft | Tú | Tienes `github.com/<tú>/Stire-Soft` | §0 |
 | 3 | Crear la llave SSH: `ssh-keygen -t ed25519` (Enter a todo; en Windows, en PowerShell) | Tú en tu terminal (la IA te dice el comando) | Existe `id_ed25519.pub` en tu carpeta `.ssh` (Windows: `C:\Users\<tú>\.ssh\`) | §0 |
 | 4 | **Regiones:** Cloud Shell en el portal, los dos comandos de la sección 1 | Tú pegas, la IA interpreta | Sabes **qué región y qué tamaño** usar: la región más barata donde `Standard_B2als_v2` sale sin restricciones (o, si no está en ninguna, la primera alternativa de 4 GB de la §1.4 que sí salga) | **§1** |
-| 5 | Crear la máquina en el portal, campo por campo según la tabla | Tú haces clic, la IA revisa | Antes de pulsar *Create*, la pantalla *Review* dice: tu región, `Standard_B2als_v2`, Ubuntu 24.04, x64, **sin Spot**, **sin zona**, disco Premium SSD **64 GiB**, puertos 22/80/443. **Anota la IP pública** | §2 |
+| 5 | Crear la máquina en el portal, campo por campo según la tabla | Tú haces clic, la IA revisa | Antes de pulsar *Create*, la pantalla *Review* dice: tu región, `Standard_B2als_v2`, Ubuntu 24.04, x64, **sin Spot**, **sin zona** (o solo la zona libre que dio la §1.6), disco Premium SSD **64 GiB**, puertos 22/80/443. **Anota la IP pública** | §2 |
 | 6 | Presupuesto de 100 USD con alertas | Tú | Aparece en *Cost Management → Budgets* | §2 |
 | 7 | DuckDNS: subdominio apuntando a la IP | Tú | `ping tu-nombre.duckdns.org` responde con la IP | §3 |
 | 8 | Entrar por SSH e instalar Docker, intercambio y hora | La IA (forma B) o tú pegando (forma A) | `docker --version` responde; `swapon --show` muestra 2G | §4 |
@@ -130,7 +132,7 @@ Pega el error **completo** (sin contraseñas) y la sección de la guía en la qu
 
 | Lo que ves | Qué es | Arreglo |
 |---|---|---|
-| «This size is currently unavailable», `SkuNotAvailable` o `RequestDisallowedByAzure` al crear la máquina | Región no permitida o sin ese tamaño | Volver a la §1: otra de tus 5 regiones u otro tamaño de la §1.4 |
+| «This size is currently unavailable», `SkuNotAvailable` o `RequestDisallowedByAzure` al crear la máquina | Región no permitida, o el tamaño bloqueado en esa región **o en esa zona** | §1.6: probar *No infrastructure redundancy required* o una zona libre; si no hay, otra región (§1.3) u otro tamaño (§1.4) |
 | La página de Vercel no deja entrar y en F12 sale `CORS` | `CORS_ORIGIN` no es **exactamente** la URL de Vercel | Sin barra final y con `https://`; reiniciar el backend |
 | `curl /health` no responde y el certificado falla | DuckDNS no apunta a la IP o faltan los puertos 80/443 | Revisar §3 y las reglas de red de la máquina |
 | Error 500 «Unknown column…» justo después de actualizar | Faltaron las migraciones | Correr el comando de migraciones de la §5 |

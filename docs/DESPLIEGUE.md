@@ -171,7 +171,7 @@ Consultado dentro del servidor de STIRE, con el servicio de metadatos de Azure (
 | Dato | Valor real |
 |---|---|
 | Región | `northcentralus` |
-| Zona de disponibilidad | ninguna |
+| Zona de disponibilidad | ninguna (`zone = ''`): creada con «No infrastructure redundancy required» |
 | Tamaño | `Standard_B2als_v2`, 2 vCPU, x86_64, 3,8 GB de RAM visibles |
 | Sistema | Ubuntu Server 24.04 LTS |
 | Disco | 64 GB, `Premium_LRS` |
@@ -183,8 +183,38 @@ Consultado dentro del servidor de STIRE, con el servicio de metadatos de Azure (
 Costo real medido: unos **13–15 USD al mes** con el apagado automático de las 23:00 (septiembre de 2026). El disco
 P6 salió en 0 USD por el beneficio de 12 meses del crédito de estudiante.
 
-**Zona de disponibilidad:** elige **«No infrastructure redundancy required»** (sin zonas). Las zonas y los conjuntos
-de disponibilidad sirven para alta disponibilidad con varias máquinas; con una sola no aportan nada y complican la IP.
+### 1.6 La zona: dentro de la región, la máquina puede estar en unas zonas y en otras no
+
+Cada región tiene varios edificios separados llamados **zonas de disponibilidad** (1, 2 y 3). Según la lista oficial
+de Microsoft (https://learn.microsoft.com/azure/reliability/regions-list, actualizada el 08/12/2026), **las 5 regiones
+de la cuenta de STIRE tienen 3 zonas cada una**: North Central US, Canada Central, Belgium Central, Chile Central y
+Brazil South. West US es de las pocas que no tiene zonas.
+
+**Azure puede dejarte crear la máquina de 4 GB en una zona y bloquearla en otra.** Por eso, en el portal, la misma
+región a veces dice «disponible» y a veces «This size is currently unavailable», según la opción de zona elegida.
+
+**Cómo quedó STIRE (comprobado dentro del servidor el 20/12/2026):** `zone = ''`. Es decir, se creó con
+**«No infrastructure redundancy required»** y **no** está en la zona 1, 2 ni 3: Azure la puso donde había espacio.
+Esa es la opción recomendada. Con una sola máquina, las zonas no aportan nada, no cuestan menos y complican la IP.
+
+**Antes de crear la máquina, mira zona por zona** en Cloud Shell (cambia la región por la que elegiste en 1.3):
+
+```bash
+az vm list-skus -l northcentralus --size Standard_B2als_v2 --zone \
+  --query "[].{tamano:name, zonas_que_existen:locationInfo[0].zones, bloqueada_en_la_region:restrictions[?type=='Location'].reasonCode, zonas_bloqueadas:restrictions[?type=='Zone'].restrictionInfo.zones}" -o json
+```
+
+Cómo leerlo:
+
+| Lo que sale | Qué significa | Qué eliges en el portal (sección 2, *Availability options*) |
+|---|---|---|
+| `bloqueada_en_la_region` vacío y `zonas_bloqueadas` vacío | Disponible en toda la región | **No infrastructure redundancy required** (como STIRE) |
+| `bloqueada_en_la_region` vacío y `zonas_bloqueadas` con, p. ej., `[["1","3"]]` | Solo se puede en las zonas que **no** aparecen ahí | Primero prueba **No infrastructure redundancy required**. Si el portal marca el tamaño como no disponible, elige **Availability zone** y marca **solo** una zona libre (en el ejemplo, la **2**) |
+| `bloqueada_en_la_region` con `NotAvailableForSubscription` | No se puede en ninguna zona de esa región | Vuelve a 1.3 y usa la siguiente región más barata |
+| Sale `[]` | Ese tamaño no existe en esa región | Igual: otra región |
+
+Si eliges una zona, la **IP pública Standard** que propone el portal ya sirve (es *zone-redundant*), y el precio no
+cambia. Anota la zona elegida: la máquina no se puede mover de zona después; habría que crear otra.
 
 ---
 
@@ -196,7 +226,7 @@ de disponibilidad sirven para alta disponibilidad con varias máquinas; con una 
 | Grupo de recursos | Nuevo: `stire` | Así puedes borrar todo junto al final |
 | Nombre | `stire-servidor` | — |
 | Región | La de la sección 1 (p. ej. `(US) North Central US`) | Solo las permitidas funcionan |
-| Opciones de disponibilidad | **No infrastructure redundancy required** | Ver sección 1 |
+| Opciones de disponibilidad | **No infrastructure redundancy required** (la de STIRE). Solo si el tamaño sale «no disponible»: *Availability zone* y **una** zona libre según la sección 1.6 | Ver sección 1.6 |
 | Tipo de seguridad | Standard (o Trusted launch, da igual) | — |
 | Imagen | **Ubuntu Server 24.04 LTS – x64 Gen2** | Es la que se probó |
 | Arquitectura | **x64** | La imagen de Docker de STIRE se probó en x64. ARM (B2pls_v2) cuesta ~3 USD menos al mes, pero no está probado y Azure no deja pasar de ARM a x64 sin crear otra máquina |
