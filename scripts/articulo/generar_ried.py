@@ -1,145 +1,267 @@
-"""Borrador del artículo de implementación y evaluación de STIRE para RIED, sobre su plantilla oficial.
+"""Artículo de implementación y evaluación de STIRE, en dos formatos a partir del mismo texto.
 
-Estructura: la plantilla IMRyD del profesor Toscano, con el formato de RIED (docs/curso-ddse3/articulo-ried/).
-Lo que pidió Toscano va completo: resumen y resultados de las tres pruebas (heurística, 10 usuarios finales y estrés).
-Las secciones que faltan quedan marcadas «[Por escribir: …]».
+- RIED: sobre su plantilla oficial (Times New Roman, apartados en MAYÚSCULAS, sin numerar).
+- Docente: la «Plantilla Guía V2 - Estructura Genérica de Artículo Científico (IMRyD)» de Toscano (secciones 1 a 7
+  numeradas, interlineado 1,15, agradecimientos, financiamiento y conflictos de interés).
+
+El análisis de qué está probado y qué no está en docs/curso-ddse3/articulo-ried/ANALISIS_PROCESO_Y_VERIFICACION.md.
+Las referencias son solo las ya verificadas en el artículo de Acta; lo que falta va marcado «[Por escribir: …]».
 
     python scripts/articulo/generar_ried.py
 """
-import copy
 from pathlib import Path
 
 import docx
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.shared import Pt, Cm
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Pt, Cm, RGBColor
 
 RAIZ = Path(__file__).resolve().parents[2] / 'docs' / 'curso-ddse3' / 'articulo-ried'
 PLANTILLA = RAIZ / 'plantilla_articulos_ried.docx'
-SALIDA = RAIZ / 'STIRE_RIED_borrador.docx'
+SALIDA_RIED = RAIZ / 'STIRE_RIED_borrador.docx'
+SALIDA_DOCENTE = RAIZ / 'STIRE_formato_docente_borrador.docx'
 
 TITULO = 'Un tutor inteligente para aprender a programar: implementación y evaluación de STIRE con usuarios principiantes'
 TITULO_EN = 'An intelligent tutor for learning to program: implementation and evaluation of STIRE with novice users'
 
 RESUMEN = (
-    'Aprender a programar exige retener conceptos que se acumulan de una semana a '
-    'otra y recibir ayuda cuando el estudiante se equivoca. Este trabajo presenta la implementación y la '
-    'evaluación de STIRE, un sistema tutor inteligente web para el curso Fundamentos de Algoritmia de una universidad '
-    'pública colombiana. STIRE combina ejercicios calificados automáticamente, un tutor conversacional basado en un '
-    'modelo de lenguaje que orienta con preguntas en lugar de dar la solución, repasos programados con una adaptación '
-    'del algoritmo SM-2 y un nivel por competencia que sugiere el siguiente ejercicio. La evaluación, de enfoque mixto, '
-    'tuvo tres pruebas: una evaluación heurística con un instrumento de 34 ítems, una prueba de observación con 10 '
-    'personas de 18 a 24 años, familiares y conocidos del equipo, y una prueba de estrés con ocho casos, de 10 a 100 estudiantes '
-    'simultáneos. La heurística dio un promedio de 4,21 sobre 5. Las 10 personas, 9 de ellas sin experiencia en '
-    'programación, completaron el recorrido, y la usabilidad percibida (SUS) fue de 63,1, por debajo de la que dio el '
-    'equipo (81,5). Las principales barreras fueron activar el tutor con una clave personal y entender para qué sirven los '
-    'repasos (6 de 10 personas cada una). El servidor no tuvo fallas con 100 estudiantes, aunque la ejecución de código '
-    'fue el cuello de botella. Se concluye que el sistema funciona para un curso, que sus barreras son de '
-    'entrada y que su efecto en el aprendizaje debe medirse en un grupo real.'
+    'Aprender a programar exige retener conceptos que se acumulan de una semana a otra y recibir ayuda cuando el '
+    'estudiante se equivoca. Este trabajo presenta la implementación y una evaluación exploratoria de STIRE, un sistema '
+    'tutor inteligente web diseñado para el curso Fundamentos de Algoritmia de una universidad pública colombiana. '
+    'STIRE combina ejercicios calificados automáticamente, un tutor conversacional basado en un modelo de lenguaje que '
+    'orienta con preguntas en lugar de dar la solución, repasos programados con una adaptación del algoritmo SM-2 y un '
+    'nivel por competencia que sugiere el siguiente ejercicio. La evaluación combinó una inspección heurística del '
+    'equipo con un instrumento de 34 ítems, la observación de 10 personas de 18 a 24 años sin formación en programación, '
+    'elegidas por conveniencia, una prueba de estrés de 10 a 100 estudiantes simultáneos y simulaciones con estudiantes '
+    'virtuales. La heurística dio 4,21 sobre 5. Las 10 personas completaron el recorrido; las barreras más frecuentes '
+    'fueron activar el tutor con una clave personal y entender los repasos (6 de 10 cada una), y la usabilidad '
+    'percibida (SUS, cuatro respuestas) fue de 63,1. El servidor no falló con 100 estudiantes, aunque la ejecución de '
+    'código fue el cuello de botella. En simulación, el nivel por competencia se correlacionó moderadamente con la '
+    'habilidad real (r de 0,32 a 0,48) y la subestimó. Se concluye que el sistema es viable para un curso y que su '
+    'efecto en el aprendizaje debe medirse con un grupo real.'
 )
-CLAVES = 'sistema tutor inteligente; enseñanza de la programación; inteligencia artificial; educación superior; evaluación de software'
-ABSTRACT = (
-    '[Por traducir al inglés cuando el resumen en español quede aprobado. RIED pide una traducción profesional.]'
-)
-KEYWORDS = 'intelligent tutoring system; programming education; artificial intelligence; higher education; software evaluation'
+CLAVES = 'sistema tutor inteligente; enseñanza de la programación; inteligencia artificial; repetición espaciada; usabilidad'
+ABSTRACT = '[Por traducir al inglés cuando el resumen en español quede aprobado. RIED pide una traducción profesional.]'
+KEYWORDS = 'intelligent tutoring system; programming education; artificial intelligence; spaced repetition; usability'
 
-# (tipo, contenido). Tipos: h (apartado), s (subapartado), p (párrafo), falta (por escribir), tabla, cap (título de tabla), fuente.
-CUERPO = [
-    ('h', 'INTRODUCCIÓN'),
-    ('falta', 'Del general al problema (plantilla del profesor, §1): la dificultad de aprender a programar en primer '
-              'semestre; los sistemas tutores inteligentes, la práctica espaciada y los tutores con modelos de lenguaje '
-              '(estado del arte crítico, con referencias de 2023 a 2026); la brecha: pocos sistemas reúnen las tres ideas y '
-              'casi ninguno se ha evaluado en un curso de América Latina; el objetivo del trabajo. Unas 900 palabras.'),
+# Cada sección: (clave, título RIED, título docente, bloques). Bloques: (tipo, texto).
+# Tipos: p (párrafo), s (subapartado: (título RIED, título docente)), falta, cap, tabla, nota, formula.
+SECCIONES = [
+    ('intro', 'INTRODUCCIÓN', '1. Introducción', [
+        ('p', 'Aprender a programar es una de las barreras más conocidas del primer año de las carreras de informática: '
+              'cada concepto se apoya en el anterior y el estudiante necesita practicar, equivocarse y recibir '
+              'orientación en el momento justo. En un curso con decenas de estudiantes, el docente no puede acompañar '
+              'cada intento, y los ejercicios con calificación automática solo dicen si la respuesta está bien o mal.'),
+        ('p', 'Desde hace décadas, los sistemas tutores inteligentes intentan cubrir ese vacío. En su revisión, VanLehn '
+              '(2011) encontró que los tutores que guían paso a paso se acercan a la efectividad de un tutor humano. Por '
+              'otra parte, la psicología del aprendizaje ha mostrado que distribuir la práctica en el tiempo (Cepeda et '
+              'al., 2006) y recuperar lo aprendido mediante pruebas (Roediger y Karpicke, 2006) mejoran la retención a '
+              'largo plazo, y que la retroalimentación es más útil cuando le dice al estudiante hacia dónde va, cómo va y '
+              'qué sigue (Hattie y Timperley, 2007).'),
+        ('p', 'Con los modelos de lenguaje apareció una tercera vía: asistentes que conversan con el estudiante. La '
+              'experiencia del curso CS50 de Harvard muestra que pueden usarse con una política pedagógica que guía sin '
+              'entregar la solución (Liu et al., 2024). Sin embargo, la mayoría de los trabajos se ocupa de una sola de '
+              'estas ideas, y son escasas las evaluaciones de sistemas que las reúnan en cursos de América Latina.'),
+        ('falta', 'Ampliar el estado del arte con 10 o más estudios de 2023 a 2026 sobre tutores con modelos de lenguaje '
+                  'en programación, repaso espaciado en educación superior y modelos de competencias; contrastarlos, no '
+                  'solo citarlos. Verificar antes la afirmación sobre la escasez de evaluaciones en América Latina.'),
+        ('p', 'En este contexto, el objetivo del trabajo es describir la implementación de STIRE, un sistema tutor '
+              'inteligente que integra calificación automática, un tutor conversacional socrático, repasos espaciados y '
+              'un nivel por competencia, y presentar una evaluación exploratoria de su usabilidad, de su comportamiento '
+              'bajo carga y de la validez de su modelo de competencias en simulación.'),
+    ]),
+    ('metodo', 'MÉTODO', '2. Materiales y Métodos', [
+        ('s', ('Diseño', '2.1. Diseño de la Investigación y Enfoque Metodológico')),
+        ('p', 'Se trata de una investigación aplicada de desarrollo tecnológico con una evaluación formativa de enfoque '
+              'mixto. El sistema se construyó entre abril y noviembre de 2026 con la metodología MODESEC de diseño de '
+              'software educativo basado en competencias (Caro Piñeres et al., 2009), en iteraciones semanales. La '
+              'evaluación es exploratoria: busca problemas y límites antes de llevar el sistema a un aula, no mide el '
+              'aprendizaje.'),
+        ('s', ('Participantes', '2.2. Población, Muestra o Corpus de Estudio')),
+        ('p', 'La evaluación tuvo cuatro niveles de evidencia, cada uno con sus participantes (Tabla 1). La inspección la '
+              'hicieron los cinco integrantes del equipo, que también desarrollaron el sistema. La observación incluyó '
+              'a 10 personas de 18 a 24 años (media de 20,0), familiares, amigos y conocidos del equipo de distintos '
+              'lugares, elegidas por conveniencia; nueve no sabían programar y una sabía un poco. Las pruebas de carga '
+              'y la simulación usaron estudiantes virtuales.'),
+        ('cap', 'Niveles de evidencia de la evaluación'),
+        ('tabla', 'pruebas'),
+        ('nota', 'Nota: la inspección heurística la hizo el mismo equipo que desarrolló el sistema; los ítems se repartieron entre sus integrantes.'),
+        ('s', ('Instrumentos', '2.3. Instrumentos, Herramientas o Algoritmos Base')),
+        ('p', 'Para la inspección se usaron dos listas de chequeo, una de interfaz basada en Pressman y Maxim (2019) y '
+              'otra de tutores inteligentes basada en Caro Piñeres (2015), y el instrumento de evaluación heurística del '
+              'curso, de 34 ítems con escala de 1 a 5, en el que cada problema se califica además por frecuencia (0 a 2) '
+              'e impacto (0 a 3), cuyo producto es la severidad. En la observación, un integrante del equipo acompañó a '
+              'cada persona con una hoja estructurada que registraba lo que hacía en seis momentos (crear la cuenta, '
+              'unirse a la clase, la lección, un ejercicio, el tutor y los repasos), si necesitaba una pista y sus '
+              'respuestas a tres preguntas finales. Al terminar, la persona podía responder la escala SUS (Brooke, '
+              '1996), interpretada con los rangos de Bangor et al. (2008).'),
+        ('p', 'La prueba de estrés usó una batería de ocho casos de uso reales por estudiante virtual (entrar, ver el '
+              'perfil y las clases, el contenido, el avance, el siguiente ejercicio, las competencias, responder una '
+              'opción múltiple y programar), con pausas de 1 a 3 segundos entre pasos. La simulación usó estudiantes '
+              'virtuales con una habilidad oculta por competencia, lo que permite comparar el nivel que calcula el '
+              'sistema con la habilidad real, algo imposible con personas.'),
+        ('s', ('Procedimiento', '2.4. Procedimiento y Fases Experimentales')),
+        ('p', 'Primero, entre el 4 y el 17 de octubre, el equipo aplicó las listas de chequeo antes y después de corregir '
+              'lo encontrado. Después, hasta el 5 de noviembre, hizo la evaluación heurística. Luego, del 13 al 20 de '
+              'noviembre, observó a las 10 personas, cada una en una sesión individual con la versión desplegada. '
+              'Finalmente, el 18 y el 20 de noviembre se corrieron la prueba de estrés y las simulaciones, en un '
+              'computador portátil con 8 GB de memoria y una base de datos de prueba.'),
+    ]),
+    ('sistema', 'EL SISTEMA STIRE', '3. Diseño del Modelo, Sistema o Propuesta Metodológica', [
+        ('p', 'STIRE es una aplicación web con un cliente en Nuxt 3 y un servidor en NestJS con base de datos MariaDB. El '
+              'docente organiza su clase en lecciones con contenido y ejercicios de cuatro tipos (opción múltiple, '
+              'completar, ordenar pasos y programar). El estudiante entra con el código de la clase y recorre las '
+              'lecciones a su ritmo.'),
+        ('falta', 'Figura 1: arquitectura. Figura 2: el tutor y un ejercicio en el celular.'),
+        ('s', ('Calificación y tutor', '3.1. Calificación automática y tutor socrático')),
+        ('p', 'Los ejercicios de programación se ejecutan en un juez aislado que compara la salida con casos de prueba y, '
+              'cuando falla, explica la diferencia en lenguaje sencillo. El tutor usa un modelo de lenguaje con una '
+              'política pedagógica explícita: explica primero el concepto, hace una pregunta de comprobación y nunca '
+              'entrega la solución del ejercicio. Cada estudiante lo activa con su propia clave de acceso al modelo, lo '
+              'que evita costos a la institución.'),
+        ('s', ('Repasos espaciados', '3.2. Repasos espaciados')),
+        ('p', 'Lo aprendido vuelve en repasos programados con una adaptación del algoritmo SM-2 (Woźniak, 1990), que '
+              'alarga el intervalo cuando el estudiante acierta y lo reinicia cuando falla (Tabla 2).'),
+        ('cap', 'Intervalos de repaso de STIRE'),
+        ('tabla', 'intervalos'),
+        ('s', ('Nivel por competencia', '3.3. Nivel por competencia y recomendación del siguiente ejercicio')),
+        ('p', 'Cada ejercicio está asociado a una o más competencias y tiene un peso según su dificultad: 1 punto si es '
+              'básico, 2 si es intermedio y 3 si es avanzado. El nivel de una competencia se calcula como'),
+        ('formula', 'Nivel = (puntos logrados + 1) / (puntos posibles + 2)'),
+        ('p', 'de modo que un estudiante sin intentos empieza en 0,5 y el nivel se mueve hacia lo que muestran sus '
+              'respuestas. El docente decide si las competencias se apagan, solo se informan o, además, se usan para '
+              'recomendar el siguiente ejercicio, que en ese caso trabaja la competencia más baja sin saltar niveles. '
+              'Tras dos intentos sin lograrlo, el sistema remite al concepto y a un ejercicio más sencillo, en lugar de '
+              'dar la respuesta. Este componente se incorporó el 18 de noviembre y está apagado por defecto.'),
+    ]),
+    ('casos', None, '4. Casos de Estudio o Instanciación de la Propuesta', [
+        ('p', 'El sistema se instanció con el curso Fundamentos de Algoritmia: 12 lecciones con su contenido, ejercicios '
+              'y competencias, cargadas como datos y calificadas por el motor real. Ese mismo curso se usó en la '
+              'observación, en la prueba de estrés (una clase con 100 estudiantes virtuales) y en la simulación, en la '
+              'que un docente virtual creó dos clases, una con las competencias en «recomendar» y otra en «informar», '
+              'con los mismos 15 perfiles de estudiante en cada una.'),
+    ]),
+    ('resultados', 'RESULTADOS', '5. Resultados', [
+        ('s', ('Inspección del equipo', '5.1. Inspección del equipo: listas de chequeo y evaluación heurística')),
+        ('p', 'Las listas de chequeo mostraron el efecto de las correcciones: la de interfaz pasó de 20 de 32 puntos '
+              '(62,5 %) a 32 (100 %) y la de tutores de 14 de 24 (58,3 %) a 23 (95,8 %). En la evaluación heurística se '
+              'calificaron 33 de los 34 ítems, con un promedio de 4,21 sobre 5: 13 ítems obtuvieron 5, 15 obtuvieron 4, '
+              '4 obtuvieron 3 y uno obtuvo 2. Dos problemas tuvieron severidad de 4 o más: que los números del avance no '
+              'coincidían entre pantallas (4) y que el registro solo admite mayores de 18 años (6), una restricción del '
+              'proveedor del modelo de lenguaje. Los problemas más repetidos fueron mensajes de error todavía técnicos y '
+              'ayudas que se abrían fuera de la pantalla.'),
+        ('s', ('Usuarios principiantes', '5.2. Observación de usuarios principiantes')),
+        ('p', 'Siete personas usaron un computador y tres un celular. Las diez completaron el recorrido y ocho '
+              'necesitaron al menos una pista del observador. Lo más valorado fueron las lecciones con ejemplos de la '
+              'vida diaria, poder escuchar la lección, los ejercicios de arrastrar y soltar y el tutor cuando estaba '
+              'activo. La Tabla 3 reúne las dificultades que se repitieron.'),
+        ('cap', 'Dificultades que se repitieron en la observación'),
+        ('tabla', 'usuarios'),
+        ('nota', 'Nota: n = 10. Una persona puede tener varias dificultades.'),
+        ('p', 'La barrera del tutor fue concreta: una persona escribió la clave del modelo en el campo del código de la '
+              'clase, y otra dijo que sin ayuda no habría podido activarlo. Con el tutor activo, una persona lo encontró '
+              'útil pero demasiado técnico y extenso para quien empieza. En programación, la comparación exacta de la '
+              'salida frustró a dos personas, que fallaron por un espacio o una mayúscula. Cuatro personas respondieron '
+              'la escala SUS, con 47,5, 62,5, 70 y 72,5 puntos (media de 63,1), por debajo de los 81,5 del equipo.'),
+        ('s', ('Prueba de estrés', '5.3. Prueba de estrés')),
+        ('p', 'El servidor no tuvo ninguna falla en las cuatro etapas (Tabla 4). Navegar, consultar las competencias y '
+              'entregar respondieron en menos de medio segundo en el 95 % de los pedidos, incluso con 100 estudiantes. '
+              'El cuello de botella fue probar el código: por seguridad y memoria, el juez ejecuta como máximo tres '
+              'programas a la vez, y con 100 estudiantes la espera llegó a 9,9 segundos en el percentil 95.'),
+        ('cap', 'Tiempo de respuesta según los estudiantes simultáneos'),
+        ('tabla', 'estres'),
+        ('nota', 'Nota: p95, tiempo por debajo del cual respondió el 95 % de los pedidos. Etapas de 45 segundos, en un portátil de 8 GB.'),
+        ('s', ('Simulación', '5.4. Simulación del modelo de competencias')),
+        ('p', 'La simulación con 30 estudiantes que entregaban sin pausas encontró un fallo que la batería no cubría: '
+              'con diez entregas simultáneas, el servidor agotaba sus conexiones a la base de datos y dejaba de '
+              'responder. Se corrigió liberando la conexión antes de procesar las consecuencias de cada entrega, y la '
+              'misma simulación terminó sin fallas. Para medir el error del modelo se usó la correlación entre el nivel '
+              'calculado y la habilidad oculta, y el sesgo medio:'),
+        ('formula', 'Sesgo = Σ (nivel calculado − habilidad real) / N'),
+        ('p', 'Con seis lecciones, la correlación fue de 0,46 y el sesgo de −0,15; el estado del sistema coincidió con el '
+              'real en el 43 % de las competencias. Con doce lecciones y tres semillas distintas, la correlación fue de '
+              '0,32, 0,48 y 0,39, con un error medio de 0,17 a 0,20. El sesgo creció a −0,24 en los estudiantes con '
+              'más de diez intentos. Las clases con «recomendar» y con «informar» terminaron casi las mismas lecciones '
+              '(por ejemplo, 9,7 frente a 9,5) con tasas de acierto parecidas.'),
+    ]),
+    ('discusion', 'DISCUSIÓN', '6. Discusión', [
+        ('s', (None, '6.1. Discusión y Contraste Epistemológico')),
+        ('p', 'Los resultados muestran un sistema estable y comprensible para el equipo, pero con barreras de entrada '
+              'para quien llega por primera vez. La distancia entre el SUS del equipo (81,5) y el de los usuarios (63,1) '
+              'es esperable: quien construye un sistema conoce sus caminos. Según los rangos de Bangor et al. (2008), '
+              '63,1 queda por debajo del promedio aceptable, y las dificultades observadas explican por qué: la mayoría '
+              'se concentra en la entrada (registrarse, activar el tutor) y no en el aprendizaje.'),
+        ('p', 'En cuanto a la clave personal, el diseño evita costos, pero traslada al estudiante un paso técnico que '
+              'seis de cada diez personas no pudieron hacer solas. Experiencias como la de CS50 (Liu et al., 2024), en '
+              'las que la institución provee el asistente, no tienen esa barrera; esto sugiere que la vía institucional '
+              'es necesaria para un uso en clase.'),
+        ('p', 'Respecto a la carga, probar el sistema antes del aula encontró dos problemas que ninguna persona habría '
+              'visto en una sesión individual: el límite del juez y el agotamiento de conexiones. Finalmente, el modelo '
+              'de competencias ordena razonablemente a los estudiantes, pero los subestima y su sesgo crece con los '
+              'intentos, porque todos los intentos pesan igual: un error antiguo sigue bajando el nivel de quien ya '
+              'aprendió. Que recomendar y solo informar no se diferencien puede deberse a que los estudiantes '
+              'simulados aprenden igual con cualquier ejercicio, una simplificación del propio modelo de simulación.'),
+        ('falta', 'Contrastar cada resultado con estudios de 2023 a 2026 (usabilidad de tutores con IA, modelos de '
+                  'competencias o de conocimiento como el rastreo bayesiano).'),
+        ('p', 'Este estudio tiene límites importantes. La muestra de observación es pequeña y por conveniencia, y solo '
+              'cuatro personas respondieron la escala SUS. La inspección la hizo el mismo equipo que desarrolló el '
+              'sistema, con los ítems repartidos y sin medir el acuerdo entre evaluadores. Ninguna persona evaluó el '
+              'componente de competencias, que se incorporó al final y solo se probó en simulación. La prueba de estrés '
+              'se hizo una vez, en un portátil y no en el servidor de producción. Y no se midió el aprendizaje.'),
+    ]),
+    ('conclusiones', 'CONCLUSIONES', '7. Conclusiones y Trabajo Futuro', [
+        ('p', 'STIRE muestra que es viable reunir en un solo sistema la calificación automática, un tutor conversacional '
+              'que no entrega soluciones, los repasos espaciados y un modelo de competencias configurable por el docente, '
+              'y mantenerlo estable con un curso completo. Las barreras que aparecieron son de entrada y tienen arreglos '
+              'concretos, varios ya aplicados. El aporte metodológico es combinar inspección, observación, carga y '
+              'simulación: cada nivel encontró problemas que los demás no veían.'),
+        ('p', 'Como trabajo futuro, se propone evaluar STIRE con un grupo real del curso durante 2027-1, con la escala '
+              'SUS y un cuestionario de aceptación para todos y una prueba corta del docente para validar el nivel por '
+              'competencia; dar más peso a los intentos recientes en la ecuación; repetir la prueba de estrés en el '
+              'servidor de producción, y ofrecer el tutor por una vía institucional.'),
+    ]),
+]
 
-    ('h', 'MÉTODO'),
-    ('s', 'Diseño'),
-    ('p', 'Se trata de una investigación aplicada de desarrollo tecnológico con evaluación de enfoque mixto: cuantitativa '
-          '(puntajes, tiempos de respuesta y la escala SUS) y cualitativa (lo que las personas hicieron y dijeron durante '
-          'la observación). El sistema se construyó en iteraciones semanales con la metodología MODESEC, de diseño de '
-          'software educativo basado en competencias.'),
-    ('s', 'Participantes y escenarios de evaluación'),
-    ('p', 'La Tabla 1 resume las tres pruebas que pidió el docente del curso, cada una con su propósito, participantes e '
-          'instrumento.'),
-    ('cap', 'Pruebas de evaluación de STIRE'),
-    ('tabla', 'pruebas'),
-    ('fuente', 'Nota: la evaluación heurística la hicieron los cinco integrantes del equipo, que también desarrollaron el sistema.'),
-    ('s', 'Instrumentos'),
-    ('p', 'Para la evaluación heurística se usó el instrumento del curso, de 34 ítems con escala Likert de 1 a 5, y, cuando '
-          'un ítem tenía un problema, su frecuencia (0 a 2) e impacto (0 a 3), cuyo producto es la severidad. Cada '
-          'evaluador hizo antes las tareas de un estudiante y de un docente, poniéndose en el lugar de alguien que no sabe '
-          'programar. En la prueba con usuarios finales, un observador por persona registró en una hoja estructurada lo que '
-          'hizo en cada momento (crear la cuenta, unirse a la clase, la lección, un ejercicio, el tutor y los repasos), si '
-          'necesitó ayuda y sus respuestas a tres preguntas finales; al terminar, la persona podía responder la escala SUS '
-          '(Brooke, 1996), interpretada con los rangos de Bangor et al. (2008). La prueba de estrés usó estudiantes '
-          'virtuales que repetían una batería de ocho casos de uso reales con pausas de persona de 1 a 3 segundos.'),
+CIERRE_DOCENTE = [
+    ('Agradecimientos', 'A las diez personas que participaron en la observación. [Por completar.]'),
+    ('Financiamiento', 'Este trabajo no recibió financiamiento externo.'),
+    ('Conflictos de Interés', 'Los autores desarrollaron el sistema evaluado e hicieron la inspección heurística; no '
+                              'tienen relaciones económicas con los proveedores mencionados.'),
+]
+CIERRE_RIED = [
+    ('CONFLICTO DE INTERESES', 'Los autores desarrollaron el sistema evaluado e hicieron la inspección heurística.'),
+    ('FINANCIACIÓN', 'Este trabajo no recibió financiación externa.'),
+    ('USO DE INTELIGENCIA ARTIFICIAL', '[Por escribir: declarar el uso de IA en la redacción, como pide RIED.]'),
+]
 
-    ('h', 'EL SISTEMA STIRE'),
-    ('falta', 'Arquitectura (cliente web y servidor), el tutor y su política pedagógica (pistas y preguntas, nunca la '
-              'solución), la adaptación de SM-2 y la ecuación del nivel por competencia, con sus fórmulas, y dos figuras '
-              '(el tutor y el ejercicio en el celular). Escribirlo de nuevo, sin copiar el artículo de Acta. Unas 900 palabras.'),
-
-    ('h', 'RESULTADOS'),
-    ('s', 'Evaluación heurística'),
-    ('p', 'De los 34 ítems se calificaron 33, con un promedio de 4,21 sobre 5: 13 ítems obtuvieron 5, 15 obtuvieron 4, 4 '
-          'obtuvieron 3 y uno obtuvo 2. La usabilidad general y el potencial educativo llegaron a 4,25 cada uno. Dos '
-          'ítems tuvieron severidad de 4 o más. El primero, con severidad 4, fue que los números del avance no coincidían '
-          'entre pantallas. El segundo, con severidad 6, fue que el registro solo admite mayores de 18 años, una decisión '
-          'que se tomó porque el proveedor del modelo de lenguaje no permite menores. Los problemas que más se repitieron '
-          'fueron los mensajes de error de programación todavía técnicos y ayudas que se abrían fuera de la pantalla.'),
-    ('s', 'Prueba con usuarios finales'),
-    ('p', 'Participaron 10 personas de 18 a 24 años (media de 20,0 años), familiares, amigos y conocidos del equipo de distintos lugares, elegidas por conveniencia; 9 no sabían programar y una sabía un poco. Siete '
-          'usaron un computador y tres un celular. Las diez completaron el recorrido y ocho necesitaron al menos una pista '
-          'del observador. Lo más valorado fueron las lecciones con ejemplos de la vida diaria, poder escuchar la lección, '
-          'los ejercicios de arrastrar y soltar y el tutor cuando estaba activo; todas las personas a quienes se les '
-          'preguntó dijeron que usarían STIRE o su tutor para aprender. La Tabla 2 reúne las dificultades que se '
-          'repitieron.'),
-    ('cap', 'Dificultades que se repitieron en la prueba con usuarios finales'),
-    ('tabla', 'usuarios'),
-    ('fuente', 'Nota: n = 10. Una persona puede tener varias dificultades.'),
-    ('p', 'La barrera del tutor fue concreta: una persona escribió la clave del modelo en el campo del código de la clase, '
-          'y otra dijo que sin la ayuda del observador no habría podido activarlo. Con el tutor activo, la décima persona '
-          'lo encontró útil, pero sus respuestas le parecieron demasiado técnicas y extensas para quien empieza. En '
-          'programación, la revisión exacta de la salida frustró a dos personas, que fallaron por un espacio o una '
-          'mayúscula. Cuatro personas respondieron la escala SUS, con puntajes de 47,5, 62,5, 70 y 72,5 (media de 63,1), '
-          'por debajo de los 81,5 que habían dado los integrantes del equipo.'),
-    ('s', 'Prueba de estrés'),
-    ('p', 'El servidor no tuvo ninguna falla en las cuatro etapas (Tabla 3). Navegar, consultar las competencias y entregar '
-          'un ejercicio respondieron en menos de medio segundo en el 95 % de los casos, incluso con 100 estudiantes. El '
-          'cuello de botella fue probar el código: por seguridad y memoria, el ejecutor corre como máximo tres programas a '
-          'la vez, y con 100 estudiantes la espera llegó a 9,9 segundos en el percentil 95.'),
-    ('cap', 'Tiempo de respuesta según los estudiantes simultáneos'),
-    ('tabla', 'estres'),
-    ('fuente', 'Nota: p95 es el tiempo por debajo del cual respondió el 95 % de los pedidos. Etapas de 45 segundos.'),
-    ('p', 'Una prueba complementaria con 30 estudiantes simulados que entregaban sin pausas durante seis minutos encontró '
-          'un caso que la batería anterior no cubría: con diez entregas simultáneas, el servidor se quedaba sin conexiones '
-          'libres a la base de datos y dejaba de responder. Se corrigió liberando la conexión antes de procesar las '
-          'consecuencias de cada entrega, y la misma simulación terminó sin fallas.'),
-
-    ('h', 'DISCUSIÓN'),
-    ('falta', 'Comparar con la literatura (plantilla del profesor, §6): por qué la usabilidad de los usuarios (63,1) es '
-              'menor que la del equipo (81,5); la barrera de la clave personal frente a cursos que proveen el asistente; '
-              'el valor de probar la carga antes de llevar el sistema al aula; las simulaciones del nivel por competencia '
-              '(r cercano a 0,4 frente a la habilidad real). Limitaciones: 10 personas, solo 4 respuestas SUS, evaluadores '
-              'del equipo en la heurística y sin medir el aprendizaje. Unas 900 palabras.'),
-
-    ('h', 'CONCLUSIONES'),
-    ('falta', 'Respuesta al objetivo, el aporte y el trabajo futuro: evaluación con un grupo real del curso (SUS y un '
-              'cuestionario de aceptación para todos), diagnóstico de competencias y análisis de los exámenes del docente. '
-              'Unas 400 palabras.'),
-
-    ('h', 'REFERENCIAS / REFERENCES'),
-    ('ref', 'Bangor, A., Kortum, P. T., y Miller, J. T. (2008). An empirical evaluation of the System Usability Scale. '
-            'International Journal of Human-Computer Interaction, 24(6), 574-594. https://doi.org/10.1080/10447310802205776'),
-    ('ref', 'Brooke, J. (1996). SUS: A «quick and dirty» usability scale. En P. W. Jordan, B. Thomas, B. A. Weerdmeester y '
-            'I. L. McClelland (Eds.), Usability evaluation in industry (pp. 189-194). Taylor & Francis.'),
-    ('falta', 'Faltan al menos 23 referencias más; el 40 % deben ser de 2023 a 2026 (norma de RIED).'),
+REFERENCIAS = [
+    'Bangor, A., Kortum, P. T., y Miller, J. T. (2008). An empirical evaluation of the System Usability Scale. International Journal of Human-Computer Interaction, 24(6), 574-594. https://doi.org/10.1080/10447310802205776',
+    'Brooke, J. (1996). SUS: A «quick and dirty» usability scale. En P. W. Jordan, B. Thomas, B. A. Weerdmeester y I. L. McClelland (Eds.), Usability evaluation in industry (pp. 189-194). Taylor & Francis.',
+    'Caro Piñeres, M. F. (2015). Metamodel for personalized adaptation of pedagogical strategies using metacognition in intelligent tutoring systems [Tesis doctoral, Universidad Nacional de Colombia]. https://repositorio.unal.edu.co/handle/unal/55505',
+    'Caro Piñeres, M. F., Toscano Miranda, R. E., Hernández Rozo, F. M., y David Lobo, M. E. (2009). Diseño de software educativo basado en competencias. Ciencia e Ingeniería Neogranadina, 19(1), 71-98. https://doi.org/10.18359/rcin.311',
+    'Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., y Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. Psychological Bulletin, 132(3), 354-380. https://doi.org/10.1037/0033-2909.132.3.354',
+    'Hattie, J., y Timperley, H. (2007). The power of feedback. Review of Educational Research, 77(1), 81-112. https://doi.org/10.3102/003465430298487',
+    'Liu, R., Zenke, C., Liu, C., Holmes, A., Thornton, P., y Malan, D. J. (2024). Teaching CS50 with AI: Leveraging generative artificial intelligence in computer science education. En Proceedings of the 55th ACM Technical Symposium on Computer Science Education V. 1 (pp. 750-756). ACM. https://doi.org/10.1145/3626252.3630938',
+    "Pressman, R. S., y Maxim, B. R. (2019). Software engineering: A practitioner's approach (9.ª ed.). McGraw-Hill Education.",
+    'Roediger, H. L., y Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. Psychological Science, 17(3), 249-255. https://doi.org/10.1111/j.1467-9280.2006.01693.x',
+    'VanLehn, K. (2011). The relative effectiveness of human tutoring, intelligent tutoring systems, and other tutoring systems. Educational Psychologist, 46(4), 197-221. https://doi.org/10.1080/00461520.2011.611369',
+    'Woźniak, P. A. (1990). Optimization of learning [Tesis de maestría, Universidad Tecnológica de Poznań]. https://www-v1.supermemo.com/archives1990-2015/english/ol/sm2',
 ]
 
 TABLAS = {
     'pruebas': [
-        ['Prueba', 'Propósito', 'Participantes', 'Instrumento'],
-        ['Evaluación heurística', 'Encontrar problemas de usabilidad y de potencial educativo', '5 evaluadores del equipo', '34 ítems Likert 1-5, frecuencia e impacto'],
-        ['Usuarios finales', 'Ver qué hace una persona nueva con el sistema', '10 personas de 18 a 24 años (familiares y conocidos)', 'Hoja de observación y escala SUS'],
-        ['Estrés', 'Saber si el servidor aguanta un curso completo', '10, 30, 60 y 100 estudiantes virtuales', 'Batería de 8 casos de uso por estudiante'],
+        ['Nivel', 'Pregunta', 'Participantes', 'Instrumento'],
+        ['Inspección', '¿Qué problemas ve quien conoce el sistema?', '5 integrantes del equipo', 'Dos listas de chequeo y evaluación heurística de 34 ítems'],
+        ['Observación', '¿Qué hace una persona nueva?', '10 personas de 18 a 24 años (familiares y conocidos)', 'Hoja de observación y escala SUS'],
+        ['Carga', '¿Aguanta un curso completo?', '10, 30, 60 y 100 estudiantes virtuales', 'Batería de 8 casos de uso'],
+        ['Simulación', '¿El nivel por competencia refleja la habilidad?', '30 estudiantes virtuales con habilidad oculta', 'Correlación y sesgo frente a la habilidad real'],
+    ],
+    'intervalos': [
+        ['Resultado en cada repaso', 'Días hasta los repasos 1 a 6'],
+        ['Acierta al primer intento', '1 · 3 · 8 · 20 · 50 · 60'],
+        ['Acierta tras varios intentos', '1 · 3 · 6 · 12 · 22 · 37'],
+        ['Falla', 'Vuelve a 1 día'],
     ],
     'usuarios': [
         ['Dificultad', 'Personas'],
@@ -159,95 +281,139 @@ TABLAS = {
 }
 
 
-def parrafo(doc, texto, tam=12, negrita=False, cursiva=False, centro=False, sangria=False, color=None):
-    p = doc.add_paragraph()
-    r = p.add_run(texto)
-    r.font.name = 'Times New Roman'
-    r.font.size = Pt(tam)
-    r.bold = negrita
-    r.italic = cursiva
-    if color:
-        from docx.shared import RGBColor
-        r.font.color.rgb = RGBColor(*color)
-    if centro:
-        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    else:
-        p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-    if sangria:
-        p.paragraph_format.first_line_indent = Cm(1)
-    return p
+class Escritor:
+    def __init__(self, doc, fuente, interlineado=None):
+        self.doc, self.fuente, self.interlineado = doc, fuente, interlineado
+        self.n_tabla = 0
+
+    def p(self, texto, tam=12, negrita=False, cursiva=False, centro=False, sangria=False, rojo=False, estilo=None):
+        par = self.doc.add_paragraph(style=estilo) if estilo else self.doc.add_paragraph()
+        r = par.add_run(texto)
+        r.font.name, r.font.size, r.bold, r.italic = self.fuente, Pt(tam), negrita, cursiva
+        r.font.color.rgb = RGBColor(0xB0, 0x30, 0x30) if rojo else RGBColor(0, 0, 0)
+        par.alignment = WD_ALIGN_PARAGRAPH.CENTER if centro else WD_ALIGN_PARAGRAPH.JUSTIFY
+        if sangria:
+            par.paragraph_format.first_line_indent = Cm(1)
+        if self.interlineado:
+            par.paragraph_format.line_spacing = self.interlineado
+        return par
+
+    def tabla(self, filas):
+        t = self.doc.add_table(rows=len(filas), cols=len(filas[0]))
+        # Ninguna de las dos plantillas trae el estilo «Table Grid»: los bordes se ponen a mano.
+        bordes = OxmlElement('w:tblBorders')
+        for lado in ('top', 'left', 'bottom', 'right', 'insideH', 'insideV'):
+            b = OxmlElement(f'w:{lado}')
+            b.set(qn('w:val'), 'single'); b.set(qn('w:sz'), '4'); b.set(qn('w:color'), '000000')
+            bordes.append(b)
+        t._tbl.tblPr.append(bordes)
+        for i, fila in enumerate(filas):
+            for j, valor in enumerate(fila):
+                celda = t.cell(i, j)
+                celda.text = ''
+                r = celda.paragraphs[0].add_run(valor)
+                r.font.name, r.font.size, r.bold = self.fuente, Pt(10), i == 0
+
+    def bloques(self, bloques, ried):
+        for tipo, contenido in bloques:
+            if tipo == 'p':
+                self.p(contenido, sangria=ried)
+            elif tipo == 's':
+                titulo = contenido[0] if ried else contenido[1]
+                if titulo:
+                    self.p(titulo, 12, negrita=True, estilo=None if ried else 'Heading 3')
+            elif tipo == 'falta':
+                self.p(f'[Por escribir: {contenido}]', cursiva=True, rojo=True)
+            elif tipo == 'cap':
+                self.n_tabla += 1
+                self.p(f'Tabla {self.n_tabla}', negrita=True)
+                self.p(contenido, cursiva=True)
+            elif tipo == 'tabla':
+                self.tabla(TABLAS[contenido])
+            elif tipo == 'nota':
+                self.p(contenido, 9)
+            elif tipo == 'formula':
+                self.p(contenido, cursiva=True, centro=True)
+
+    def referencias(self):
+        for ref in sorted(REFERENCIAS):
+            par = self.p(ref)
+            par.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            par.paragraph_format.left_indent = Cm(1.27)
+            par.paragraph_format.first_line_indent = Cm(-1.27)
+        self.p(f'[Por escribir: hay {len(REFERENCIAS)} referencias verificadas; RIED pide 25 o más, el 40 % de 2023 a 2026.]',
+               cursiva=True, rojo=True)
 
 
-def tabla(doc, filas):
-    t = doc.add_table(rows=len(filas), cols=len(filas[0]))
-    # La plantilla de RIED no trae el estilo «Table Grid»: los bordes se ponen a mano.
-    from docx.oxml import OxmlElement
-    from docx.oxml.ns import qn
-    bordes = OxmlElement('w:tblBorders')
-    for lado in ('top', 'left', 'bottom', 'right', 'insideH', 'insideV'):
-        b = OxmlElement(f'w:{lado}')
-        b.set(qn('w:val'), 'single'); b.set(qn('w:sz'), '4'); b.set(qn('w:color'), '000000')
-        bordes.append(b)
-    t._tbl.tblPr.append(bordes)
-    for i, fila in enumerate(filas):
-        for j, valor in enumerate(fila):
-            celda = t.cell(i, j)
-            celda.text = ''
-            r = celda.paragraphs[0].add_run(valor)
-            r.font.name = 'Times New Roman'
-            r.font.size = Pt(10)
-            r.bold = i == 0
-
-
-def main():
-    doc = docx.Document(PLANTILLA)
-    cuerpo = doc.element.body
-    for el in list(cuerpo):
+def vaciar(doc):
+    for el in list(doc.element.body):
         if not el.tag.endswith('sectPr'):
-            cuerpo.remove(el)
+            doc.element.body.remove(el)
 
-    parrafo(doc, TITULO, 17, negrita=True, centro=True)
-    parrafo(doc, TITULO_EN, 14, negrita=True, centro=True)
-    parrafo(doc, '[Autores, ORCID e institución: se suprimen en el primer envío (revisión ciega).]', 12, cursiva=True, centro=True)
 
-    parrafo(doc, 'Resumen', 10, negrita=True)
-    parrafo(doc, RESUMEN, 10, sangria=True)
-    p = parrafo(doc, 'Palabras clave: ', 10, cursiva=True)
-    r = p.add_run(CLAVES); r.font.size = Pt(10); r.font.name = 'Times New Roman'
-    parrafo(doc, 'Abstract', 10, negrita=True)
-    parrafo(doc, ABSTRACT, 10, sangria=True, cursiva=True)
-    p = parrafo(doc, 'Keywords: ', 10, cursiva=True)
-    r = p.add_run(KEYWORDS); r.font.size = Pt(10); r.font.name = 'Times New Roman'
+def ried():
+    doc = docx.Document(PLANTILLA)
+    vaciar(doc)
+    e = Escritor(doc, 'Times New Roman')
+    e.p(TITULO, 17, negrita=True, centro=True)
+    e.p(TITULO_EN, 14, negrita=True, centro=True)
+    e.p('[Autores, ORCID e institución: se suprimen en el primer envío (revisión ciega).]', cursiva=True, centro=True)
+    e.p('Resumen', 10, negrita=True)
+    e.p(RESUMEN, 10, sangria=True)
+    e.p(f'Palabras clave: {CLAVES}', 10, cursiva=True)
+    e.p('Abstract', 10, negrita=True)
+    e.p(ABSTRACT, 10, cursiva=True, rojo=True)
+    e.p(f'Keywords: {KEYWORDS}', 10, cursiva=True)
+    for clave, titulo_ried, _, bloques in SECCIONES:
+        if titulo_ried:
+            e.p(titulo_ried, 12, negrita=True)
+        e.bloques(bloques, ried=True)  # La sección de casos no tiene título en RIED: queda al final del método.
+    for titulo, texto in CIERRE_RIED:
+        e.p(titulo, 12, negrita=True)
+        e.p(texto, rojo=texto.startswith('[Por'))
+    e.p('REFERENCIAS / REFERENCES', 12, negrita=True)
+    e.referencias()
+    doc.save(SALIDA_RIED)
 
-    n_tabla = 0
-    for tipo, contenido in CUERPO:
-        if tipo == 'h':
-            parrafo(doc, contenido, 12, negrita=True)
-        elif tipo == 's':
-            parrafo(doc, contenido, 12, negrita=True)
-        elif tipo == 'p':
-            parrafo(doc, contenido, 12, sangria=True)
-        elif tipo == 'falta':
-            parrafo(doc, f'[Por escribir: {contenido}]', 12, cursiva=True, color=(0xB0, 0x30, 0x30))
-        elif tipo == 'cap':
-            n_tabla += 1
-            parrafo(doc, f'Tabla {n_tabla}', 12, negrita=True)
-            parrafo(doc, contenido, 12, cursiva=True)
-        elif tipo == 'tabla':
-            tabla(doc, TABLAS[contenido])
-        elif tipo == 'fuente':
-            parrafo(doc, contenido, 9)
-        elif tipo == 'ref':
-            p = parrafo(doc, contenido, 12)
-            p.alignment = WD_ALIGN_PARAGRAPH.LEFT
-            p.paragraph_format.left_indent = Cm(1.27)
-            p.paragraph_format.first_line_indent = Cm(-1.27)
 
-    doc.save(SALIDA)
-    palabras_resumen = len(RESUMEN.split())
-    palabras_titulo = len(TITULO.split())
-    print(f'Listo: {SALIDA}\nTítulo: {palabras_titulo} palabras (máx. 16) · Resumen: {palabras_resumen} palabras (200 a 250)')
+def docente():
+    doc = docx.Document()
+    for sec in doc.sections:
+        sec.left_margin = sec.right_margin = sec.top_margin = sec.bottom_margin = Cm(2.5)
+    estilo = doc.styles['Normal']
+    estilo.font.name, estilo.font.size = 'Times New Roman', Pt(12)
+    for h in ('Title', 'Heading 2', 'Heading 3'):
+        doc.styles[h].font.name = 'Times New Roman'
+        doc.styles[h].font.color.rgb = RGBColor(0, 0, 0)
+    e = Escritor(doc, 'Times New Roman', interlineado=1.15)
+
+    e.p(TITULO, 16, negrita=True, centro=True, estilo='Title')
+    e.p('[Autores y afiliaciones: nombres completos según su contribución, programa, facultad, institución, ciudad, '
+        'país y correo institucional.]', cursiva=True, centro=True, rojo=True)
+    e.p('Resumen', 13, negrita=True, estilo='Heading 2')
+    e.p(RESUMEN)
+    e.p(f'Palabras clave: {CLAVES}.', cursiva=True)
+    e.p('Abstract', 13, negrita=True, estilo='Heading 2')
+    e.p(ABSTRACT, cursiva=True, rojo=True)
+    e.p(f'Keywords: {KEYWORDS}.', cursiva=True)
+    for _, _, titulo_doc, bloques in SECCIONES:
+        e.p(titulo_doc, 13, negrita=True, estilo='Heading 2')
+        e.bloques(bloques, ried=False)
+    for titulo, texto in CIERRE_DOCENTE:
+        e.p(titulo, 13, negrita=True, estilo='Heading 2')
+        e.p(texto)
+    e.p('Referencias Bibliográficas', 13, negrita=True, estilo='Heading 2')
+    e.referencias()
+    doc.save(SALIDA_DOCENTE)
+
+
+def palabras_cuerpo():
+    return sum(len(c.split()) for _, _, _, bloques in SECCIONES for t, c in bloques if t == 'p')
 
 
 if __name__ == '__main__':
-    main()
+    ried()
+    docente()
+    print(f'Listo:\n  {SALIDA_RIED}\n  {SALIDA_DOCENTE}')
+    print(f'Título: {len(TITULO.split())} palabras (máx. 16) · Resumen: {len(RESUMEN.split())} (200 a 250) · '
+          f'Cuerpo escrito: {palabras_cuerpo()} palabras (RIED pide 5.000 a 7.000)')
