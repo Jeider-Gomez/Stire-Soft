@@ -128,11 +128,12 @@ Lo que el docente ve por competencia (cantidad de ejercicios básicos / intermed
 - Las competencias de lecciones que nadie ha empezado salen como «Sin evidencia», sin porcentaje. Es correcto; la
   ecuación daría 50 % y la pantalla no lo muestra.
 
-## 2 bis. Repetición con 3 semillas más y 12 lecciones (20/11)
+## 2 bis. Repetición con 4 semillas más y 12 lecciones (20–25/11)
 
 Para saber si lo de arriba era casualidad de una semilla, se repitió con las semillas `20261122`, `20261123` y
-`20261124`, 15 estudiantes por clase y 12 lecciones (hasta el Módulo 2). Cada corrida duró entre 13 y 21 minutos, sin
-cuelgues. Los datos están en `resultados-2026112{2,3,4}.json`.
+`20261124`, y luego `20261125`, 15 estudiantes por clase y 12 lecciones (hasta el Módulo 2). Las tres primeras corridas
+duraron entre 13 y 21 minutos; la última duró 15,0 minutos. Ninguna se colgó. Los datos están en
+`resultados-2026112{2,3,4,5}.json`.
 
 | Semilla | Lecciones | r | Error medio | Sesgo | Mismo estado | A: aprobación / lecciones | B: aprobación / lecciones |
 |---|---|---|---|---|---|---|---|
@@ -140,10 +141,17 @@ cuelgues. Los datos están en `resultados-2026112{2,3,4}.json`.
 | 20261122 | 12 | 0,32 | 0,17 | −0,13 | 45 % | 68 % / 9,7 | 70 % / 9,5 |
 | 20261123 | 12 | 0,48 | 0,20 | −0,17 | 39 % | 63 % / 8,4 | 63 % / 7,4 |
 | 20261124 | 12 | 0,39 | 0,20 | −0,16 | 45 % | 61 % / 7,9 | 64 % / 8,3 |
+| 20261125 | 12 | 0,47 | 0,19 | −0,15 | — | 60 % / 7,9 | 61 % / 7,7 |
 | **Las tres de 12, juntas** (1 260 pares) | | **0,41** | **0,19** | **−0,15** | **43 %** | | |
+| **Las cuatro de 12, juntas** (1 680 pares) | | **0,43** | **0,19** | **−0,15** | — | **63 % / 8,5** | **65 % / 8,2** |
 
-- **El hallazgo 3 se sostiene:** en las cuatro corridas la ecuación subestima entre 0,13 y 0,17, y acierta el estado
-  en 4 de cada 10 casos.
+La corrida `20261125` produjo 1 837 entregas (912 en A y 925 en B). En los cuatro grupos de 12 lecciones, la
+aprobación media fue 63 % en A y 65 % en B; terminaron 8,5 y 8,2 lecciones, respectivamente. La diferencia sigue
+siendo pequeña y no consistente entre semillas. La nueva corrida confirma también la correlación moderada entre la
+estimación de STIRE y la habilidad simulada (`r = 0,47`, error medio `0,19`, sesgo `−0,15`).
+
+- **El hallazgo 3 se sostiene:** en las cinco corridas la ecuación subestima entre 0,13 y 0,17; en las cuatro
+  corridas que compararon el estado, coincide en 39–45 % de los casos.
 - **Algo nuevo:** con más de 10 intentos en una competencia (486 pares), el sesgo crece a **−0,24**. Cuanta más historia
   tiene un estudiante, más pesan sus fallos del principio. Es el argumento más fuerte para dar más peso a lo reciente.
 - **El hallazgo 4 también se sostiene:** «recomendar» y «solo ver» no se diferencian de forma consistente. La clase A
@@ -155,7 +163,7 @@ cuelgues. Los datos están en `resultados-2026112{2,3,4}.json`.
 
 - El modelo del estudiante es inventado: cómo acierta y cómo aprende son supuestos razonables, no medidos en
   estudiantes de la Universidad de Córdoba. Los números dependen de esos supuestos.
-- Son cuatro semillas, 15 estudiantes por clase y hasta 12 lecciones; no llega al Módulo 3.
+- Son cinco semillas, 15 estudiantes por clase y hasta 12 lecciones; no llega al Módulo 3.
 - Los estudiantes simulados no usan el Tutor, no leen las explicaciones (la lectura no cambia su habilidad) y no
   vuelven a repasar otro día, así que la repetición espaciada (SM-2) no se puso a prueba aquí. Su comportamiento se
   explica aparte y se proyecta en `scripts/cursos/simular-al-azar.ts`.

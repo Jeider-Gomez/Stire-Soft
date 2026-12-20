@@ -1,0 +1,4350 @@
+{
+  "fecha": "2026-11-26T02:11:30.603Z",
+  "semilla": "20261125",
+  "estudiantes": 15,
+  "lecciones": 12,
+  "minutos": 15.042066666666667,
+  "clases": {
+    "A": {
+      "id": 16,
+      "code": "SIM-1125-A"
+    },
+    "B": {
+      "id": 17,
+      "code": "SIM-1125-B"
+    }
+  },
+  "resumen": [
+    {
+      "clase": "A",
+      "entregas": [
+        60.8,
+        5.12770253947451
+      ],
+      "aprobadas": 36.333333333333336,
+      "fallidas": 24.466666666666665,
+      "tasaAprobacion": 0.603435465037239,
+      "leccionesCompletas": 7.866666666666666,
+      "sinIntentos": 4.133333333333334,
+      "habilidadFinal": [
+        0.7415135871332635,
+        0.12571218410017532
+      ],
+      "motivos": {
+        "siguiente": 565,
+        "hermana": 96,
+        "sube_nivel": 47,
+        "baja_nivel": 1,
+        "reto": 5
+      }
+    },
+    {
+      "clase": "B",
+      "entregas": [
+        61.666666666666664,
+        6.619835513230084
+      ],
+      "aprobadas": 36.93333333333333,
+      "fallidas": 24.733333333333334,
+      "tasaAprobacion": 0.6089158968422343,
+      "leccionesCompletas": 7.733333333333333,
+      "sinIntentos": 4.266666666666667,
+      "habilidadFinal": [
+        0.7456414605547669,
+        0.12232826206128299
+      ],
+      "motivos": {
+        "siguiente": 569,
+        "hermana": 91,
+        "sube_nivel": 50,
+        "baja_nivel": 4,
+        "reto": 5
+      }
+    }
+  ],
+  "validez": {
+    "pares": 420,
+    "r": 0.47468640320611033,
+    "errorMedio": 0.19445591023681896,
+    "pocos": {
+      "n": 0,
+      "error": 0
+    },
+    "mas": {
+      "n": 420,
+      "error": 0.19445591023681896,
+      "r": 0.47468640320611033
+    }
+  },
+  "vista": {
+    "A": {
+      "modo": "recomendar",
+      "estudiantes": 15,
+      "competencias": [
+        {
+          "id": "pasos-precisos",
+          "nombre": "Pasos precisos y en orden",
+          "ejemplo": "un algoritmo no deja dudas en ningún paso",
+          "nivel": 0.542,
+          "estado": "lo-hace",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 7,
+            "lo-hace": 7,
+            "lo-domina": 1
+          },
+          "enCamino": [
+            {
+              "studentId": 378,
+              "nombre": "Simulado A7",
+              "nivel": 0.308
+            },
+            {
+              "studentId": 385,
+              "nombre": "Simulado A10",
+              "nivel": 0.333
+            },
+            {
+              "studentId": 376,
+              "nombre": "Simulado A6",
+              "nivel": 0.357
+            },
+            {
+              "studentId": 395,
+              "nombre": "Simulado A15",
+              "nivel": 0.417
+            },
+            {
+              "studentId": 393,
+              "nombre": "Simulado A14",
+              "nivel": 0.429
+            },
+            {
+              "studentId": 368,
+              "nombre": "Simulado A2",
+              "nivel": 0.438
+            },
+            {
+              "studentId": 367,
+              "nombre": "Simulado A1",
+              "nivel": 0.462
+            }
+          ],
+          "banco": {
+            "basico": 14,
+            "intermedio": 0,
+            "avanzado": 0
+          }
+        },
+        {
+          "id": "descomponer",
+          "nombre": "Descomponer el problema",
+          "ejemplo": "entradas, proceso y salidas",
+          "nivel": 0.704,
+          "estado": "lo-hace",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 2,
+            "lo-hace": 7,
+            "lo-domina": 6
+          },
+          "enCamino": [
+            {
+              "studentId": 385,
+              "nombre": "Simulado A10",
+              "nivel": 0.364
+            },
+            {
+              "studentId": 390,
+              "nombre": "Simulado A13",
+              "nivel": 0.429
+            }
+          ],
+          "banco": {
+            "basico": 8,
+            "intermedio": 0,
+            "avanzado": 0
+          }
+        },
+        {
+          "id": "representar",
+          "nombre": "Pseudocódigo y diagramas",
+          "ejemplo": "Leer, calcular, Escribir",
+          "nivel": 0.611,
+          "estado": "lo-hace",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 2,
+            "lo-hace": 12,
+            "lo-domina": 1
+          },
+          "enCamino": [
+            {
+              "studentId": 385,
+              "nombre": "Simulado A10",
+              "nivel": 0.25
+            },
+            {
+              "studentId": 393,
+              "nombre": "Simulado A14",
+              "nivel": 0.444
+            }
+          ],
+          "banco": {
+            "basico": 8,
+            "intermedio": 0,
+            "avanzado": 0
+          }
+        },
+        {
+          "id": "asignacion",
+          "nombre": "Asignación simple",
+          "ejemplo": "a = 2, b = 3, sumar",
+          "nivel": 0.509,
+          "estado": "lo-hace",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 6,
+            "lo-hace": 9,
+            "lo-domina": 0
+          },
+          "enCamino": [
+            {
+              "studentId": 387,
+              "nombre": "Simulado A11",
+              "nivel": 0.3
+            },
+            {
+              "studentId": 395,
+              "nombre": "Simulado A15",
+              "nivel": 0.353
+            },
+            {
+              "studentId": 370,
+              "nombre": "Simulado A3",
+              "nivel": 0.389
+            },
+            {
+              "studentId": 368,
+              "nombre": "Simulado A2",
+              "nivel": 0.391
+            },
+            {
+              "studentId": 376,
+              "nombre": "Simulado A6",
+              "nivel": 0.438
+            },
+            {
+              "studentId": 367,
+              "nombre": "Simulado A1",
+              "nivel": 0.471
+            }
+          ],
+          "banco": {
+            "basico": 16,
+            "intermedio": 2,
+            "avanzado": 0
+          }
+        },
+        {
+          "id": "variables",
+          "nombre": "Constantes y variables",
+          "ejemplo": "const no cambia; let sí",
+          "nivel": 0.5,
+          "estado": "lo-hace",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 6,
+            "lo-hace": 9,
+            "lo-domina": 0
+          },
+          "enCamino": [
+            {
+              "studentId": 387,
+              "nombre": "Simulado A11",
+              "nivel": 0.25
+            },
+            {
+              "studentId": 395,
+              "nombre": "Simulado A15",
+              "nivel": 0.333
+            },
+            {
+              "studentId": 370,
+              "nombre": "Simulado A3",
+              "nivel": 0.333
+            },
+            {
+              "studentId": 376,
+              "nombre": "Simulado A6",
+              "nivel": 0.333
+            },
+            {
+              "studentId": 368,
+              "nombre": "Simulado A2",
+              "nivel": 0.364
+            },
+            {
+              "studentId": 393,
+              "nombre": "Simulado A14",
+              "nivel": 0.444
+            }
+          ],
+          "banco": {
+            "basico": 10,
+            "intermedio": 0,
+            "avanzado": 0
+          }
+        },
+        {
+          "id": "tipos",
+          "nombre": "Tipos de datos y conversión",
+          "ejemplo": "Number(\"2\") pasa texto a número",
+          "nivel": 0.5,
+          "estado": "lo-hace",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 6,
+            "lo-hace": 9,
+            "lo-domina": 0
+          },
+          "enCamino": [
+            {
+              "studentId": 387,
+              "nombre": "Simulado A11",
+              "nivel": 0.25
+            },
+            {
+              "studentId": 395,
+              "nombre": "Simulado A15",
+              "nivel": 0.333
+            },
+            {
+              "studentId": 370,
+              "nombre": "Simulado A3",
+              "nivel": 0.333
+            },
+            {
+              "studentId": 376,
+              "nombre": "Simulado A6",
+              "nivel": 0.333
+            },
+            {
+              "studentId": 368,
+              "nombre": "Simulado A2",
+              "nivel": 0.364
+            },
+            {
+              "studentId": 393,
+              "nombre": "Simulado A14",
+              "nivel": 0.444
+            }
+          ],
+          "banco": {
+            "basico": 10,
+            "intermedio": 1,
+            "avanzado": 0
+          }
+        },
+        {
+          "id": "operadores",
+          "nombre": "Operadores y orden",
+          "ejemplo": "primero × y ÷, luego + y −",
+          "nivel": 0.514,
+          "estado": "lo-hace",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 6,
+            "lo-hace": 9,
+            "lo-domina": 0
+          },
+          "enCamino": [
+            {
+              "studentId": 387,
+              "nombre": "Simulado A11",
+              "nivel": 0.357
+            },
+            {
+              "studentId": 390,
+              "nombre": "Simulado A13",
+              "nivel": 0.385
+            },
+            {
+              "studentId": 395,
+              "nombre": "Simulado A15",
+              "nivel": 0.385
+            },
+            {
+              "studentId": 367,
+              "nombre": "Simulado A1",
+              "nivel": 0.417
+            },
+            {
+              "studentId": 368,
+              "nombre": "Simulado A2",
+              "nivel": 0.429
+            },
+            {
+              "studentId": 370,
+              "nombre": "Simulado A3",
+              "nivel": 0.429
+            }
+          ],
+          "banco": {
+            "basico": 6,
+            "intermedio": 2,
+            "avanzado": 0
+          }
+        },
+        {
+          "id": "entrada",
+          "nombre": "Leer los datos que entran",
+          "ejemplo": "leerNumero(), leerTexto()",
+          "nivel": 0.684,
+          "estado": "lo-hace",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 1,
+            "lo-hace": 11,
+            "lo-domina": 3
+          },
+          "enCamino": [
+            {
+              "studentId": 385,
+              "nombre": "Simulado A10",
+              "nivel": 0.484
+            }
+          ],
+          "banco": {
+            "basico": 21,
+            "intermedio": 12,
+            "avanzado": 4
+          }
+        },
+        {
+          "id": "mostrar",
+          "nombre": "Mostrar resultados",
+          "ejemplo": "console.log(resultado)",
+          "nivel": 0.58,
+          "estado": "lo-hace",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 6,
+            "lo-hace": 7,
+            "lo-domina": 2
+          },
+          "enCamino": [
+            {
+              "studentId": 376,
+              "nombre": "Simulado A6",
+              "nivel": 0.318
+            },
+            {
+              "studentId": 368,
+              "nombre": "Simulado A2",
+              "nivel": 0.348
+            },
+            {
+              "studentId": 395,
+              "nombre": "Simulado A15",
+              "nivel": 0.35
+            },
+            {
+              "studentId": 390,
+              "nombre": "Simulado A13",
+              "nivel": 0.45
+            },
+            {
+              "studentId": 389,
+              "nombre": "Simulado A12",
+              "nivel": 0.474
+            },
+            {
+              "studentId": 385,
+              "nombre": "Simulado A10",
+              "nivel": 0.478
+            }
+          ],
+          "banco": {
+            "basico": 17,
+            "intermedio": 4,
+            "avanzado": 0
+          }
+        },
+        {
+          "id": "condicionales",
+          "nombre": "Decidir con condicionales",
+          "ejemplo": "if (nota >= 3) { … } else { … }",
+          "nivel": 0.647,
+          "estado": "lo-hace",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 3,
+            "lo-hace": 8,
+            "lo-domina": 4
+          },
+          "enCamino": [
+            {
+              "studentId": 385,
+              "nombre": "Simulado A10",
+              "nivel": 0.067
+            },
+            {
+              "studentId": 393,
+              "nombre": "Simulado A14",
+              "nivel": 0.368
+            },
+            {
+              "studentId": 390,
+              "nombre": "Simulado A13",
+              "nivel": 0.419
+            }
+          ],
+          "banco": {
+            "basico": 6,
+            "intermedio": 10,
+            "avanzado": 2
+          }
+        },
+        {
+          "id": "ciclos",
+          "nombre": "Repetir con ciclos",
+          "ejemplo": "for (let i = 1; i <= 5; i++)",
+          "nivel": 0.619,
+          "estado": "lo-hace",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 4,
+            "lo-hace": 10,
+            "lo-domina": 1
+          },
+          "enCamino": [
+            {
+              "studentId": 390,
+              "nombre": "Simulado A13",
+              "nivel": 0.357
+            },
+            {
+              "studentId": 368,
+              "nombre": "Simulado A2",
+              "nivel": 0.412
+            },
+            {
+              "studentId": 395,
+              "nombre": "Simulado A15",
+              "nivel": 0.438
+            },
+            {
+              "studentId": 393,
+              "nombre": "Simulado A14",
+              "nivel": 0.45
+            }
+          ],
+          "banco": {
+            "basico": 10,
+            "intermedio": 6,
+            "avanzado": 0
+          }
+        },
+        {
+          "id": "contar-acumular",
+          "nombre": "Contar y acumular",
+          "ejemplo": "suma += nota; contador++",
+          "nivel": 0.634,
+          "estado": "lo-hace",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 2,
+            "lo-hace": 10,
+            "lo-domina": 3
+          },
+          "enCamino": [
+            {
+              "studentId": 390,
+              "nombre": "Simulado A13",
+              "nivel": 0.182
+            },
+            {
+              "studentId": 393,
+              "nombre": "Simulado A14",
+              "nivel": 0.467
+            }
+          ],
+          "banco": {
+            "basico": 4,
+            "intermedio": 6,
+            "avanzado": 0
+          }
+        },
+        {
+          "id": "funciones",
+          "nombre": "Funciones",
+          "ejemplo": "function area(b, h) { return b * h }",
+          "nivel": 0.5,
+          "estado": "lo-hace",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 6,
+            "lo-hace": 4,
+            "lo-domina": 5
+          },
+          "enCamino": [
+            {
+              "studentId": 389,
+              "nombre": "Simulado A12",
+              "nivel": 0.083
+            },
+            {
+              "studentId": 395,
+              "nombre": "Simulado A15",
+              "nivel": 0.083
+            },
+            {
+              "studentId": 368,
+              "nombre": "Simulado A2",
+              "nivel": 0.125
+            },
+            {
+              "studentId": 376,
+              "nombre": "Simulado A6",
+              "nivel": 0.125
+            },
+            {
+              "studentId": 390,
+              "nombre": "Simulado A13",
+              "nivel": 0.3
+            },
+            {
+              "studentId": 387,
+              "nombre": "Simulado A11",
+              "nivel": 0.417
+            }
+          ],
+          "banco": {
+            "basico": 0,
+            "intermedio": 8,
+            "avanzado": 0
+          }
+        },
+        {
+          "id": "pagina-web",
+          "nombre": "Página con HTML y CSS",
+          "ejemplo": "<h1>, <p> y una regla de estilo",
+          "nivel": 0.717,
+          "estado": "lo-hace",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 2,
+            "lo-hace": 8,
+            "lo-domina": 5
+          },
+          "enCamino": [
+            {
+              "studentId": 385,
+              "nombre": "Simulado A10",
+              "nivel": 0.333
+            },
+            {
+              "studentId": 395,
+              "nombre": "Simulado A15",
+              "nivel": 0.333
+            }
+          ],
+          "banco": {
+            "basico": 20,
+            "intermedio": 6,
+            "avanzado": 0
+          }
+        },
+        {
+          "id": "eventos",
+          "nombre": "Eventos en la página",
+          "ejemplo": "boton.addEventListener(\"click\", …)",
+          "nivel": 0.5,
+          "estado": "sin-evidencia",
+          "porEstado": {
+            "sin-evidencia": 15,
+            "en-camino": 0,
+            "lo-hace": 0,
+            "lo-domina": 0
+          },
+          "enCamino": [],
+          "banco": {
+            "basico": 4,
+            "intermedio": 4,
+            "avanzado": 0
+          }
+        },
+        {
+          "id": "arreglos",
+          "nombre": "Arreglos y posiciones",
+          "ejemplo": "la lista empieza en 0",
+          "nivel": 0.5,
+          "estado": "sin-evidencia",
+          "porEstado": {
+            "sin-evidencia": 15,
+            "en-camino": 0,
+            "lo-hace": 0,
+            "lo-domina": 0
+          },
+          "enCamino": [],
+          "banco": {
+            "basico": 2,
+            "intermedio": 4,
+            "avanzado": 2
+          }
+        },
+        {
+          "id": "ova",
+          "nombre": "Construir un OVA",
+          "ejemplo": "la lógica y la navegación de un recurso",
+          "nivel": 0.5,
+          "estado": "sin-evidencia",
+          "porEstado": {
+            "sin-evidencia": 15,
+            "en-camino": 0,
+            "lo-hace": 0,
+            "lo-domina": 0
+          },
+          "enCamino": [],
+          "banco": {
+            "basico": 12,
+            "intermedio": 6,
+            "avanzado": 2
+          }
+        }
+      ],
+      "masBaja": "Constantes y variables"
+    },
+    "B": {
+      "modo": "informar",
+      "estudiantes": 15,
+      "competencias": [
+        {
+          "id": "pasos-precisos",
+          "nombre": "Pasos precisos y en orden",
+          "ejemplo": "un algoritmo no deja dudas en ningún paso",
+          "nivel": 0.662,
+          "estado": "lo-hace",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 2,
+            "lo-hace": 11,
+            "lo-domina": 2
+          },
+          "enCamino": [
+            {
+              "studentId": 391,
+              "nombre": "Simulado B13",
+              "nivel": 0.385
+            },
+            {
+              "studentId": 384,
+              "nombre": "Simulado B10",
+              "nivel": 0.429
+            }
+          ],
+          "banco": {
+            "basico": 14,
+            "intermedio": 0,
+            "avanzado": 0
+          }
+        },
+        {
+          "id": "descomponer",
+          "nombre": "Descomponer el problema",
+          "ejemplo": "entradas, proceso y salidas",
+          "nivel": 0.674,
+          "estado": "lo-hace",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 3,
+            "lo-hace": 8,
+            "lo-domina": 4
+          },
+          "enCamino": [
+            {
+              "studentId": 386,
+              "nombre": "Simulado B11",
+              "nivel": 0.4
+            },
+            {
+              "studentId": 391,
+              "nombre": "Simulado B13",
+              "nivel": 0.444
+            },
+            {
+              "studentId": 392,
+              "nombre": "Simulado B14",
+              "nivel": 0.444
+            }
+          ],
+          "banco": {
+            "basico": 8,
+            "intermedio": 0,
+            "avanzado": 0
+          }
+        },
+        {
+          "id": "representar",
+          "nombre": "Pseudocódigo y diagramas",
+          "ejemplo": "Leer, calcular, Escribir",
+          "nivel": 0.709,
+          "estado": "lo-hace",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 2,
+            "lo-hace": 9,
+            "lo-domina": 4
+          },
+          "enCamino": [
+            {
+              "studentId": 394,
+              "nombre": "Simulado B15",
+              "nivel": 0.429
+            },
+            {
+              "studentId": 391,
+              "nombre": "Simulado B13",
+              "nivel": 0.444
+            }
+          ],
+          "banco": {
+            "basico": 8,
+            "intermedio": 0,
+            "avanzado": 0
+          }
+        },
+        {
+          "id": "asignacion",
+          "nombre": "Asignación simple",
+          "ejemplo": "a = 2, b = 3, sumar",
+          "nivel": 0.522,
+          "estado": "lo-hace",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 4,
+            "lo-hace": 9,
+            "lo-domina": 2
+          },
+          "enCamino": [
+            {
+              "studentId": 384,
+              "nombre": "Simulado B10",
+              "nivel": 0.192
+            },
+            {
+              "studentId": 377,
+              "nombre": "Simulado B6",
+              "nivel": 0.263
+            },
+            {
+              "studentId": 388,
+              "nombre": "Simulado B12",
+              "nivel": 0.435
+            },
+            {
+              "studentId": 394,
+              "nombre": "Simulado B15",
+              "nivel": 0.455
+            }
+          ],
+          "banco": {
+            "basico": 16,
+            "intermedio": 2,
+            "avanzado": 0
+          }
+        },
+        {
+          "id": "variables",
+          "nombre": "Constantes y variables",
+          "ejemplo": "const no cambia; let sí",
+          "nivel": 0.56,
+          "estado": "lo-hace",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 6,
+            "lo-hace": 6,
+            "lo-domina": 3
+          },
+          "enCamino": [
+            {
+              "studentId": 384,
+              "nombre": "Simulado B10",
+              "nivel": 0.273
+            },
+            {
+              "studentId": 391,
+              "nombre": "Simulado B13",
+              "nivel": 0.4
+            },
+            {
+              "studentId": 377,
+              "nombre": "Simulado B6",
+              "nivel": 0.429
+            },
+            {
+              "studentId": 386,
+              "nombre": "Simulado B11",
+              "nivel": 0.444
+            },
+            {
+              "studentId": 382,
+              "nombre": "Simulado B9",
+              "nivel": 0.444
+            },
+            {
+              "studentId": 379,
+              "nombre": "Simulado B7",
+              "nivel": 0.455
+            }
+          ],
+          "banco": {
+            "basico": 10,
+            "intermedio": 0,
+            "avanzado": 0
+          }
+        },
+        {
+          "id": "tipos",
+          "nombre": "Tipos de datos y conversión",
+          "ejemplo": "Number(\"2\") pasa texto a número",
+          "nivel": 0.56,
+          "estado": "lo-hace",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 6,
+            "lo-hace": 6,
+            "lo-domina": 3
+          },
+          "enCamino": [
+            {
+              "studentId": 384,
+              "nombre": "Simulado B10",
+              "nivel": 0.273
+            },
+            {
+              "studentId": 391,
+              "nombre": "Simulado B13",
+              "nivel": 0.4
+            },
+            {
+              "studentId": 377,
+              "nombre": "Simulado B6",
+              "nivel": 0.429
+            },
+            {
+              "studentId": 386,
+              "nombre": "Simulado B11",
+              "nivel": 0.444
+            },
+            {
+              "studentId": 382,
+              "nombre": "Simulado B9",
+              "nivel": 0.444
+            },
+            {
+              "studentId": 379,
+              "nombre": "Simulado B7",
+              "nivel": 0.455
+            }
+          ],
+          "banco": {
+            "basico": 10,
+            "intermedio": 1,
+            "avanzado": 0
+          }
+        },
+        {
+          "id": "operadores",
+          "nombre": "Operadores y orden",
+          "ejemplo": "primero × y ÷, luego + y −",
+          "nivel": 0.496,
+          "estado": "en-camino",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 4,
+            "lo-hace": 9,
+            "lo-domina": 2
+          },
+          "enCamino": [
+            {
+              "studentId": 384,
+              "nombre": "Simulado B10",
+              "nivel": 0.176
+            },
+            {
+              "studentId": 377,
+              "nombre": "Simulado B6",
+              "nivel": 0.214
+            },
+            {
+              "studentId": 388,
+              "nombre": "Simulado B12",
+              "nivel": 0.333
+            },
+            {
+              "studentId": 394,
+              "nombre": "Simulado B15",
+              "nivel": 0.375
+            }
+          ],
+          "banco": {
+            "basico": 6,
+            "intermedio": 2,
+            "avanzado": 0
+          }
+        },
+        {
+          "id": "entrada",
+          "nombre": "Leer los datos que entran",
+          "ejemplo": "leerNumero(), leerTexto()",
+          "nivel": 0.619,
+          "estado": "lo-hace",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 2,
+            "lo-hace": 12,
+            "lo-domina": 1
+          },
+          "enCamino": [
+            {
+              "studentId": 384,
+              "nombre": "Simulado B10",
+              "nivel": 0.321
+            },
+            {
+              "studentId": 377,
+              "nombre": "Simulado B6",
+              "nivel": 0.4
+            }
+          ],
+          "banco": {
+            "basico": 21,
+            "intermedio": 12,
+            "avanzado": 4
+          }
+        },
+        {
+          "id": "mostrar",
+          "nombre": "Mostrar resultados",
+          "ejemplo": "console.log(resultado)",
+          "nivel": 0.632,
+          "estado": "lo-hace",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 2,
+            "lo-hace": 8,
+            "lo-domina": 5
+          },
+          "enCamino": [
+            {
+              "studentId": 384,
+              "nombre": "Simulado B10",
+              "nivel": 0.304
+            },
+            {
+              "studentId": 392,
+              "nombre": "Simulado B14",
+              "nivel": 0.4
+            }
+          ],
+          "banco": {
+            "basico": 17,
+            "intermedio": 4,
+            "avanzado": 0
+          }
+        },
+        {
+          "id": "condicionales",
+          "nombre": "Decidir con condicionales",
+          "ejemplo": "if (nota >= 3) { … } else { … }",
+          "nivel": 0.618,
+          "estado": "lo-hace",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 4,
+            "lo-hace": 7,
+            "lo-domina": 4
+          },
+          "enCamino": [
+            {
+              "studentId": 384,
+              "nombre": "Simulado B10",
+              "nivel": 0.2
+            },
+            {
+              "studentId": 371,
+              "nombre": "Simulado B3",
+              "nivel": 0.4
+            },
+            {
+              "studentId": 377,
+              "nombre": "Simulado B6",
+              "nivel": 0.419
+            },
+            {
+              "studentId": 373,
+              "nombre": "Simulado B4",
+              "nivel": 0.444
+            }
+          ],
+          "banco": {
+            "basico": 6,
+            "intermedio": 10,
+            "avanzado": 2
+          }
+        },
+        {
+          "id": "ciclos",
+          "nombre": "Repetir con ciclos",
+          "ejemplo": "for (let i = 1; i <= 5; i++)",
+          "nivel": 0.562,
+          "estado": "lo-hace",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 4,
+            "lo-hace": 10,
+            "lo-domina": 1
+          },
+          "enCamino": [
+            {
+              "studentId": 377,
+              "nombre": "Simulado B6",
+              "nivel": 0.188
+            },
+            {
+              "studentId": 369,
+              "nombre": "Simulado B2",
+              "nivel": 0.267
+            },
+            {
+              "studentId": 384,
+              "nombre": "Simulado B10",
+              "nivel": 0.333
+            },
+            {
+              "studentId": 394,
+              "nombre": "Simulado B15",
+              "nivel": 0.467
+            }
+          ],
+          "banco": {
+            "basico": 10,
+            "intermedio": 6,
+            "avanzado": 0
+          }
+        },
+        {
+          "id": "contar-acumular",
+          "nombre": "Contar y acumular",
+          "ejemplo": "suma += nota; contador++",
+          "nivel": 0.543,
+          "estado": "lo-hace",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 3,
+            "lo-hace": 10,
+            "lo-domina": 2
+          },
+          "enCamino": [
+            {
+              "studentId": 377,
+              "nombre": "Simulado B6",
+              "nivel": 0.167
+            },
+            {
+              "studentId": 369,
+              "nombre": "Simulado B2",
+              "nivel": 0.182
+            },
+            {
+              "studentId": 384,
+              "nombre": "Simulado B10",
+              "nivel": 0.214
+            }
+          ],
+          "banco": {
+            "basico": 4,
+            "intermedio": 6,
+            "avanzado": 0
+          }
+        },
+        {
+          "id": "funciones",
+          "nombre": "Funciones",
+          "ejemplo": "function area(b, h) { return b * h }",
+          "nivel": 0.447,
+          "estado": "en-camino",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 6,
+            "lo-hace": 7,
+            "lo-domina": 2
+          },
+          "enCamino": [
+            {
+              "studentId": 384,
+              "nombre": "Simulado B10",
+              "nivel": 0.083
+            },
+            {
+              "studentId": 392,
+              "nombre": "Simulado B14",
+              "nivel": 0.083
+            },
+            {
+              "studentId": 371,
+              "nombre": "Simulado B3",
+              "nivel": 0.357
+            },
+            {
+              "studentId": 366,
+              "nombre": "Simulado B1",
+              "nivel": 0.417
+            },
+            {
+              "studentId": 386,
+              "nombre": "Simulado B11",
+              "nivel": 0.417
+            },
+            {
+              "studentId": 394,
+              "nombre": "Simulado B15",
+              "nivel": 0.417
+            }
+          ],
+          "banco": {
+            "basico": 0,
+            "intermedio": 8,
+            "avanzado": 0
+          }
+        },
+        {
+          "id": "pagina-web",
+          "nombre": "Página con HTML y CSS",
+          "ejemplo": "<h1>, <p> y una regla de estilo",
+          "nivel": 0.673,
+          "estado": "lo-hace",
+          "porEstado": {
+            "sin-evidencia": 0,
+            "en-camino": 2,
+            "lo-hace": 10,
+            "lo-domina": 3
+          },
+          "enCamino": [
+            {
+              "studentId": 384,
+              "nombre": "Simulado B10",
+              "nivel": 0.333
+            },
+            {
+              "studentId": 391,
+              "nombre": "Simulado B13",
+              "nivel": 0.417
+            }
+          ],
+          "banco": {
+            "basico": 20,
+            "intermedio": 6,
+            "avanzado": 0
+          }
+        },
+        {
+          "id": "eventos",
+          "nombre": "Eventos en la página",
+          "ejemplo": "boton.addEventListener(\"click\", …)",
+          "nivel": 0.5,
+          "estado": "sin-evidencia",
+          "porEstado": {
+            "sin-evidencia": 15,
+            "en-camino": 0,
+            "lo-hace": 0,
+            "lo-domina": 0
+          },
+          "enCamino": [],
+          "banco": {
+            "basico": 4,
+            "intermedio": 4,
+            "avanzado": 0
+          }
+        },
+        {
+          "id": "arreglos",
+          "nombre": "Arreglos y posiciones",
+          "ejemplo": "la lista empieza en 0",
+          "nivel": 0.5,
+          "estado": "sin-evidencia",
+          "porEstado": {
+            "sin-evidencia": 15,
+            "en-camino": 0,
+            "lo-hace": 0,
+            "lo-domina": 0
+          },
+          "enCamino": [],
+          "banco": {
+            "basico": 2,
+            "intermedio": 4,
+            "avanzado": 2
+          }
+        },
+        {
+          "id": "ova",
+          "nombre": "Construir un OVA",
+          "ejemplo": "la lógica y la navegación de un recurso",
+          "nivel": 0.5,
+          "estado": "sin-evidencia",
+          "porEstado": {
+            "sin-evidencia": 15,
+            "en-camino": 0,
+            "lo-hace": 0,
+            "lo-domina": 0
+          },
+          "enCamino": [],
+          "banco": {
+            "basico": 12,
+            "intermedio": 6,
+            "avanzado": 2
+          }
+        }
+      ],
+      "masBaja": "Funciones"
+    }
+  },
+  "medidas": [
+    {
+      "clase": "A",
+      "n": 1,
+      "entregas": 63,
+      "aprobadas": 40,
+      "fallidas": 23,
+      "leccionesCompletas": 9,
+      "sinIntentos": 3,
+      "motivos": {
+        "siguiente": 39,
+        "hermana": 8,
+        "sube_nivel": 4
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.462,
+          "posibles": 11,
+          "real": 0.8151274236117304
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.833,
+          "posibles": 4,
+          "real": 0.6592654511225716
+        },
+        {
+          "id": "representar",
+          "nivel": 0.556,
+          "posibles": 7,
+          "real": 0.9314442023215049
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.471,
+          "posibles": 15,
+          "real": 0.8543821736736944
+        },
+        {
+          "id": "variables",
+          "nivel": 0.571,
+          "posibles": 5,
+          "real": 0.962771683086052
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.571,
+          "posibles": 5,
+          "real": 0.82439525663992
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.417,
+          "posibles": 10,
+          "real": 0.9657511327309612
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.727,
+          "posibles": 31,
+          "real": 0.97
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.765,
+          "posibles": 15,
+          "real": 0.9507834580618587
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.75,
+          "posibles": 18,
+          "real": 0.97
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.667,
+          "posibles": 13,
+          "real": 0.9061854347287
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.7,
+          "posibles": 8,
+          "real": 0.9316639286328127
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.583,
+          "posibles": 10,
+          "real": 0.6473997872776805
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.692,
+          "posibles": 11,
+          "real": 0.97
+        }
+      ],
+      "habilidadFinal": 0.8827978522776777
+    },
+    {
+      "clase": "A",
+      "n": 2,
+      "entregas": 69,
+      "aprobadas": 35,
+      "fallidas": 34,
+      "leccionesCompletas": 7,
+      "sinIntentos": 5,
+      "motivos": {
+        "siguiente": 38,
+        "hermana": 6,
+        "sube_nivel": 3
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.438,
+          "posibles": 14,
+          "real": 0.813725859874563
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.833,
+          "posibles": 4,
+          "real": 0.7826763993459454
+        },
+        {
+          "id": "representar",
+          "nivel": 0.5,
+          "posibles": 8,
+          "real": 0.7743872623484523
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.391,
+          "posibles": 21,
+          "real": 0.8641580017689204
+        },
+        {
+          "id": "variables",
+          "nivel": 0.364,
+          "posibles": 9,
+          "real": 0.7613983318325834
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.364,
+          "posibles": 9,
+          "real": 0.704246057075694
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.429,
+          "posibles": 12,
+          "real": 0.7518428689150326
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.625,
+          "posibles": 30,
+          "real": 0.9411693061385815
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.348,
+          "posibles": 21,
+          "real": 0.9064264738573033
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.7,
+          "posibles": 18,
+          "real": 0.8981443842041651
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.412,
+          "posibles": 15,
+          "real": 0.7807300392331495
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.583,
+          "posibles": 10,
+          "real": 0.6826172405315256
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.125,
+          "posibles": 6,
+          "real": 0.4595100840338616
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.9,
+          "posibles": 8,
+          "real": 0.8570164351081904
+        }
+      ],
+      "habilidadFinal": 0.7841463388762836
+    },
+    {
+      "clase": "A",
+      "n": 3,
+      "entregas": 57,
+      "aprobadas": 39,
+      "fallidas": 18,
+      "leccionesCompletas": 9,
+      "sinIntentos": 3,
+      "motivos": {
+        "siguiente": 38,
+        "hermana": 7,
+        "sube_nivel": 4
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.8,
+          "posibles": 8,
+          "real": 0.8689104216354827
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.833,
+          "posibles": 4,
+          "real": 0.6334877175245905
+        },
+        {
+          "id": "representar",
+          "nivel": 0.833,
+          "posibles": 4,
+          "real": 0.7371727991776973
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.389,
+          "posibles": 16,
+          "real": 0.9023107957439293
+        },
+        {
+          "id": "variables",
+          "nivel": 0.333,
+          "posibles": 4,
+          "real": 0.588865562017764
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.333,
+          "posibles": 4,
+          "real": 0.5781992958380765
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.429,
+          "posibles": 12,
+          "real": 0.8725251383802965
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.75,
+          "posibles": 30,
+          "real": 0.97
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.611,
+          "posibles": 16,
+          "real": 0.947374045031668
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.833,
+          "posibles": 16,
+          "real": 0.8512861375616623
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.692,
+          "posibles": 11,
+          "real": 0.8047054931968878
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.778,
+          "posibles": 7,
+          "real": 0.7763604812231973
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.583,
+          "posibles": 10,
+          "real": 0.6810599520637807
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.667,
+          "posibles": 10,
+          "real": 0.8870967481368368
+        }
+      ],
+      "habilidadFinal": 0.792811041966562
+    },
+    {
+      "clase": "A",
+      "n": 4,
+      "entregas": 60,
+      "aprobadas": 42,
+      "fallidas": 18,
+      "leccionesCompletas": 10,
+      "sinIntentos": 2,
+      "motivos": {
+        "siguiente": 42,
+        "hermana": 6,
+        "sube_nivel": 2
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.727,
+          "posibles": 9,
+          "real": 0.9139364970802568
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.833,
+          "posibles": 4,
+          "real": 0.6690438412869938
+        },
+        {
+          "id": "representar",
+          "nivel": 0.714,
+          "posibles": 5,
+          "real": 0.8723565099489548
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.563,
+          "posibles": 14,
+          "real": 0.9369789309714109
+        },
+        {
+          "id": "variables",
+          "nivel": 0.5,
+          "posibles": 6,
+          "real": 0.7695210894234286
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.5,
+          "posibles": 6,
+          "real": 0.8316097043747789
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.6,
+          "posibles": 8,
+          "real": 0.7953889755889243
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.706,
+          "posibles": 32,
+          "real": 0.97
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.813,
+          "posibles": 14,
+          "real": 0.9168133750097439
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.56,
+          "posibles": 23,
+          "real": 0.9217665549978497
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.625,
+          "posibles": 14,
+          "real": 0.8710566321424855
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.636,
+          "posibles": 9,
+          "real": 0.8944287810113719
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.875,
+          "posibles": 6,
+          "real": 0.8136324305103858
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.818,
+          "posibles": 9,
+          "real": 0.8258728964121523
+        }
+      ],
+      "habilidadFinal": 0.8573147299113384
+    },
+    {
+      "clase": "A",
+      "n": 5,
+      "entregas": 52,
+      "aprobadas": 43,
+      "fallidas": 9,
+      "leccionesCompletas": 11,
+      "sinIntentos": 1,
+      "motivos": {
+        "siguiente": 40,
+        "hermana": 4,
+        "sube_nivel": 4
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.727,
+          "posibles": 9,
+          "real": 0.7607888007029708
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.833,
+          "posibles": 4,
+          "real": 0.6001109236863011
+        },
+        {
+          "id": "representar",
+          "nivel": 0.714,
+          "posibles": 5,
+          "real": 0.7752706190074647
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.769,
+          "posibles": 11,
+          "real": 0.9300234619456093
+        },
+        {
+          "id": "variables",
+          "nivel": 0.714,
+          "posibles": 5,
+          "real": 0.9124110579315746
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.714,
+          "posibles": 5,
+          "real": 0.9083155373981475
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.75,
+          "posibles": 6,
+          "real": 0.7231041129721785
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.926,
+          "posibles": 25,
+          "real": 0.9220173767211238
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.929,
+          "posibles": 12,
+          "real": 0.8976075274575365
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.833,
+          "posibles": 16,
+          "real": 0.9248018363856039
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.75,
+          "posibles": 10,
+          "real": 0.869703327879643
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.875,
+          "posibles": 6,
+          "real": 0.6801319766356065
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.875,
+          "posibles": 6,
+          "real": 0.8212521763597385
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.75,
+          "posibles": 10,
+          "real": 0.9562314501118092
+        }
+      ],
+      "habilidadFinal": 0.8344121560853791
+    },
+    {
+      "clase": "A",
+      "n": 6,
+      "entregas": 60,
+      "aprobadas": 33,
+      "fallidas": 27,
+      "leccionesCompletas": 7,
+      "sinIntentos": 5,
+      "motivos": {
+        "siguiente": 36,
+        "hermana": 6,
+        "sube_nivel": 3
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.357,
+          "posibles": 12,
+          "real": 0.7446389155110723
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.556,
+          "posibles": 7,
+          "real": 0.5982592748757588
+        },
+        {
+          "id": "representar",
+          "nivel": 0.556,
+          "posibles": 7,
+          "real": 0.5133508008892398
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.438,
+          "posibles": 14,
+          "real": 0.4958037641685063
+        },
+        {
+          "id": "variables",
+          "nivel": 0.333,
+          "posibles": 4,
+          "real": 0.5806766687580818
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.333,
+          "posibles": 4,
+          "real": 0.38320628224248043
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.5,
+          "posibles": 10,
+          "real": 0.505825586686996
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.688,
+          "posibles": 30,
+          "real": 0.8147663409989696
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.318,
+          "posibles": 20,
+          "real": 0.6744702759769792
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.619,
+          "posibles": 19,
+          "real": 0.7565703350194242
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.692,
+          "posibles": 11,
+          "real": 0.6732011804659952
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.667,
+          "posibles": 7,
+          "real": 0.5539975676484101
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.125,
+          "posibles": 6,
+          "real": 0.44953881937585904
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.9,
+          "posibles": 8,
+          "real": 0.7088140458088273
+        }
+      ],
+      "habilidadFinal": 0.6037942756019
+    },
+    {
+      "clase": "A",
+      "n": 7,
+      "entregas": 61,
+      "aprobadas": 39,
+      "fallidas": 22,
+      "leccionesCompletas": 9,
+      "sinIntentos": 3,
+      "motivos": {
+        "siguiente": 39,
+        "hermana": 6,
+        "sube_nivel": 4
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.308,
+          "posibles": 11,
+          "real": 0.7987389398851785
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.714,
+          "posibles": 5,
+          "real": 0.8627616820947769
+        },
+        {
+          "id": "representar",
+          "nivel": 0.5,
+          "posibles": 6,
+          "real": 0.798089220882117
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.625,
+          "posibles": 14,
+          "real": 0.9147513785092345
+        },
+        {
+          "id": "variables",
+          "nivel": 0.714,
+          "posibles": 5,
+          "real": 0.6596293337970626
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.714,
+          "posibles": 5,
+          "real": 0.7776949853034569
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.545,
+          "posibles": 9,
+          "real": 0.8760933474302268
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.735,
+          "posibles": 32,
+          "real": 0.97
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.765,
+          "posibles": 15,
+          "real": 0.9291253032403398
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.682,
+          "posibles": 20,
+          "real": 0.8668316064962174
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.692,
+          "posibles": 11,
+          "real": 0.8652638457861943
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.875,
+          "posibles": 6,
+          "real": 0.8303428707178153
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.875,
+          "posibles": 6,
+          "real": 0.7044917656426484
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.692,
+          "posibles": 11,
+          "real": 0.8741631284132853
+        }
+      ],
+      "habilidadFinal": 0.8377126720141824
+    },
+    {
+      "clase": "A",
+      "n": 8,
+      "entregas": 60,
+      "aprobadas": 41,
+      "fallidas": 19,
+      "leccionesCompletas": 8,
+      "sinIntentos": 4,
+      "motivos": {
+        "siguiente": 40,
+        "hermana": 6,
+        "sube_nivel": 4,
+        "baja_nivel": 1
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.583,
+          "posibles": 10,
+          "real": 0.8728665548380812
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.5,
+          "posibles": 6,
+          "real": 0.7200952846500311
+        },
+        {
+          "id": "representar",
+          "nivel": 0.625,
+          "posibles": 6,
+          "real": 0.7919913311830399
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.563,
+          "posibles": 14,
+          "real": 0.8619398783388058
+        },
+        {
+          "id": "variables",
+          "nivel": 0.5,
+          "posibles": 6,
+          "real": 0.6853409685759387
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.5,
+          "posibles": 6,
+          "real": 0.802891004506678
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.6,
+          "posibles": 8,
+          "real": 0.856862022388806
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.8,
+          "posibles": 28,
+          "real": 0.9393379108619178
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.706,
+          "posibles": 15,
+          "real": 0.9681887038751534
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.938,
+          "posibles": 14,
+          "real": 0.9226772501767596
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.667,
+          "posibles": 13,
+          "real": 0.8226747611372924
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.583,
+          "posibles": 10,
+          "real": 0.9061298986881055
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.875,
+          "posibles": 6,
+          "real": 0.8077915078146972
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.692,
+          "posibles": 11,
+          "real": 0.8026936765424246
+        }
+      ],
+      "habilidadFinal": 0.8401057681126952
+    },
+    {
+      "clase": "A",
+      "n": 9,
+      "entregas": 53,
+      "aprobadas": 43,
+      "fallidas": 10,
+      "leccionesCompletas": 11,
+      "sinIntentos": 1,
+      "motivos": {
+        "siguiente": 40,
+        "hermana": 4,
+        "sube_nivel": 4
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.727,
+          "posibles": 9,
+          "real": 0.9673093424736406
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.833,
+          "posibles": 4,
+          "real": 0.9205527377864634
+        },
+        {
+          "id": "representar",
+          "nivel": 0.714,
+          "posibles": 5,
+          "real": 0.7723834846583659
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.6,
+          "posibles": 13,
+          "real": 0.920327669740328
+        },
+        {
+          "id": "variables",
+          "nivel": 0.571,
+          "posibles": 5,
+          "real": 0.7680779629353108
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.571,
+          "posibles": 5,
+          "real": 0.8678154661725199
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.6,
+          "posibles": 8,
+          "real": 0.896675461354677
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.857,
+          "posibles": 26,
+          "real": 0.97
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.722,
+          "posibles": 16,
+          "real": 0.97
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.938,
+          "posibles": 14,
+          "real": 0.9314293675524109
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.909,
+          "posibles": 9,
+          "real": 0.9479654059318933
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.875,
+          "posibles": 6,
+          "real": 0.8646424608573592
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.5,
+          "posibles": 12,
+          "real": 0.958664531717474
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.818,
+          "posibles": 9,
+          "real": 0.97
+        }
+      ],
+      "habilidadFinal": 0.9089888493700317
+    },
+    {
+      "clase": "A",
+      "n": 10,
+      "entregas": 63,
+      "aprobadas": 26,
+      "fallidas": 37,
+      "leccionesCompletas": 5,
+      "sinIntentos": 7,
+      "motivos": {
+        "siguiente": 35,
+        "hermana": 9,
+        "sube_nivel": 1
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.333,
+          "posibles": 10,
+          "real": 0.5262148236738755
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.364,
+          "posibles": 9,
+          "real": 0.42449674385476094
+        },
+        {
+          "id": "representar",
+          "nivel": 0.25,
+          "posibles": 6,
+          "real": 0.22716627426710417
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.667,
+          "posibles": 13,
+          "real": 0.4897536747121246
+        },
+        {
+          "id": "variables",
+          "nivel": 0.556,
+          "posibles": 7,
+          "real": 0.38410322801018354
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.556,
+          "posibles": 7,
+          "real": 0.4915991232800408
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.75,
+          "posibles": 6,
+          "real": 0.4754066972998207
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.484,
+          "posibles": 29,
+          "real": 0.7997710656614399
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.478,
+          "posibles": 21,
+          "real": 0.5758497488395807
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.067,
+          "posibles": 13,
+          "real": 0.25884181250951976
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.588,
+          "posibles": 15,
+          "real": 0.5816111795678626
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.5,
+          "posibles": 12,
+          "real": 0.3669261856063297
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.7,
+          "posibles": 8,
+          "real": 0.24706600406442253
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.333,
+          "posibles": 10,
+          "real": 0.4021774619703504
+        }
+      ],
+      "habilidadFinal": 0.44649885880838674
+    },
+    {
+      "clase": "A",
+      "n": 11,
+      "entregas": 69,
+      "aprobadas": 36,
+      "fallidas": 33,
+      "leccionesCompletas": 7,
+      "sinIntentos": 5,
+      "motivos": {
+        "siguiente": 37,
+        "hermana": 8,
+        "sube_nivel": 5
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.5,
+          "posibles": 10,
+          "real": 0.7817400335499072
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.625,
+          "posibles": 6,
+          "real": 0.6871467395688461
+        },
+        {
+          "id": "representar",
+          "nivel": 0.625,
+          "posibles": 6,
+          "real": 0.6276660736576469
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.3,
+          "posibles": 18,
+          "real": 0.83224282235825
+        },
+        {
+          "id": "variables",
+          "nivel": 0.25,
+          "posibles": 6,
+          "real": 0.47438485583166323
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.25,
+          "posibles": 6,
+          "real": 0.5149668774954439
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.357,
+          "posibles": 12,
+          "real": 0.6035883347792594
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.558,
+          "posibles": 41,
+          "real": 0.943202388307506
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.524,
+          "posibles": 19,
+          "real": 0.874163586952702
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.625,
+          "posibles": 22,
+          "real": 0.7520644252289796
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.588,
+          "posibles": 15,
+          "real": 0.8182083636752159
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.538,
+          "posibles": 11,
+          "real": 0.6577608573904858
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.417,
+          "posibles": 10,
+          "real": 0.6154908332829285
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.615,
+          "posibles": 11,
+          "real": 0.665286125397352
+        }
+      ],
+      "habilidadFinal": 0.703422308391156
+    },
+    {
+      "clase": "A",
+      "n": 12,
+      "entregas": 60,
+      "aprobadas": 39,
+      "fallidas": 21,
+      "leccionesCompletas": 9,
+      "sinIntentos": 3,
+      "motivos": {
+        "siguiente": 38,
+        "hermana": 7,
+        "sube_nivel": 5
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.727,
+          "posibles": 9,
+          "real": 0.7191497199957154
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.714,
+          "posibles": 5,
+          "real": 0.5268283948282078
+        },
+        {
+          "id": "representar",
+          "nivel": 0.714,
+          "posibles": 5,
+          "real": 0.4623658928603841
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.667,
+          "posibles": 13,
+          "real": 0.7486836018679678
+        },
+        {
+          "id": "variables",
+          "nivel": 0.625,
+          "posibles": 6,
+          "real": 0.47453027962098066
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.625,
+          "posibles": 6,
+          "real": 0.6809168700131999
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.667,
+          "posibles": 7,
+          "real": 0.505046152115521
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.657,
+          "posibles": 33,
+          "real": 0.8837136804076958
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.474,
+          "posibles": 17,
+          "real": 0.7566327711968674
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.609,
+          "posibles": 21,
+          "real": 0.6843816751036922
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.769,
+          "posibles": 11,
+          "real": 0.6933311442127241
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.778,
+          "posibles": 7,
+          "real": 0.6494315414475071
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.083,
+          "posibles": 10,
+          "real": 0.3398079575280971
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.667,
+          "posibles": 10,
+          "real": 0.7622062212622811
+        }
+      ],
+      "habilidadFinal": 0.6347875644614885
+    },
+    {
+      "clase": "A",
+      "n": 13,
+      "entregas": 64,
+      "aprobadas": 32,
+      "fallidas": 32,
+      "leccionesCompletas": 6,
+      "sinIntentos": 6,
+      "motivos": {
+        "siguiente": 37,
+        "hermana": 5,
+        "sube_nivel": 2
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.727,
+          "posibles": 9,
+          "real": 0.6665346598615409
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.429,
+          "posibles": 5,
+          "real": 0.4788623244660505
+        },
+        {
+          "id": "representar",
+          "nivel": 0.625,
+          "posibles": 6,
+          "real": 0.6927383998095354
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.5,
+          "posibles": 16,
+          "real": 0.6399190488250683
+        },
+        {
+          "id": "variables",
+          "nivel": 0.714,
+          "posibles": 5,
+          "real": 0.5785295328242952
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.714,
+          "posibles": 5,
+          "real": 0.3788528476962306
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.385,
+          "posibles": 11,
+          "real": 0.7326566156386455
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.513,
+          "posibles": 37,
+          "real": 0.7989718102881789
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.45,
+          "posibles": 18,
+          "real": 0.5652993044461339
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.419,
+          "posibles": 29,
+          "real": 0.7102835747886245
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.357,
+          "posibles": 12,
+          "real": 0.5583635751178624
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.182,
+          "posibles": 9,
+          "real": 0.6479978570665739
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.3,
+          "posibles": 8,
+          "real": 0.46751610656206655
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.545,
+          "posibles": 9,
+          "real": 0.5172691518401544
+        }
+      ],
+      "habilidadFinal": 0.6024139149450686
+    },
+    {
+      "clase": "A",
+      "n": 14,
+      "entregas": 67,
+      "aprobadas": 35,
+      "fallidas": 32,
+      "leccionesCompletas": 5,
+      "sinIntentos": 7,
+      "motivos": {
+        "siguiente": 40,
+        "hermana": 8,
+        "sube_nivel": 2
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.429,
+          "posibles": 12,
+          "real": 0.7763374839583677
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.556,
+          "posibles": 7,
+          "real": 0.6636469123310359
+        },
+        {
+          "id": "representar",
+          "nivel": 0.444,
+          "posibles": 7,
+          "real": 0.6011269202996701
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.533,
+          "posibles": 13,
+          "real": 0.777685377808375
+        },
+        {
+          "id": "variables",
+          "nivel": 0.444,
+          "posibles": 7,
+          "real": 0.5830704486684374
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.444,
+          "posibles": 7,
+          "real": 0.6271056338049896
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.625,
+          "posibles": 6,
+          "real": 0.5916294914616306
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.655,
+          "posibles": 27,
+          "real": 0.9330325214019098
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.65,
+          "posibles": 18,
+          "real": 0.8849226584271641
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.368,
+          "posibles": 17,
+          "real": 0.8103396814788884
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.45,
+          "posibles": 18,
+          "real": 0.783808499768041
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.467,
+          "posibles": 13,
+          "real": 0.7360933933909238
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.875,
+          "posibles": 6,
+          "real": 0.6018413035222177
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.818,
+          "posibles": 9,
+          "real": 0.7518835839074817
+        }
+      ],
+      "habilidadFinal": 0.7230374221592237
+    },
+    {
+      "clase": "A",
+      "n": 15,
+      "entregas": 54,
+      "aprobadas": 22,
+      "fallidas": 32,
+      "leccionesCompletas": 5,
+      "sinIntentos": 7,
+      "motivos": {
+        "siguiente": 26,
+        "hermana": 6,
+        "reto": 5
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.417,
+          "posibles": 10,
+          "real": 0.6788427785329695
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.714,
+          "posibles": 5,
+          "real": 0.7138567227260474
+        },
+        {
+          "id": "representar",
+          "nivel": 0.571,
+          "posibles": 5,
+          "real": 0.743531990003306
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.353,
+          "posibles": 15,
+          "real": 0.7653630639285398
+        },
+        {
+          "id": "variables",
+          "nivel": 0.333,
+          "posibles": 4,
+          "real": 0.6578597848879029
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.333,
+          "posibles": 4,
+          "real": 0.44486215385199157
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.385,
+          "posibles": 11,
+          "real": 0.6208290748092095
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.559,
+          "posibles": 32,
+          "real": 0.9144886301406452
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.35,
+          "posibles": 18,
+          "real": 0.8134733306192167
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.75,
+          "posibles": 10,
+          "real": 0.6901199497869486
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.438,
+          "posibles": 14,
+          "real": 0.6826847076847875
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.5,
+          "posibles": 8,
+          "real": 0.7217907733794936
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.083,
+          "posibles": 10,
+          "real": 0.39339638489792317
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.333,
+          "posibles": 7,
+          "real": 0.5453414109971251
+        }
+      ],
+      "habilidadFinal": 0.6704600540175789
+    },
+    {
+      "clase": "B",
+      "n": 1,
+      "entregas": 55,
+      "aprobadas": 43,
+      "fallidas": 12,
+      "leccionesCompletas": 11,
+      "sinIntentos": 1,
+      "motivos": {
+        "siguiente": 39,
+        "hermana": 2,
+        "sube_nivel": 5
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.727,
+          "posibles": 9,
+          "real": 0.8102942045958326
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.833,
+          "posibles": 4,
+          "real": 0.6592654511225716
+        },
+        {
+          "id": "representar",
+          "nivel": 0.833,
+          "posibles": 4,
+          "real": 0.9223064486779528
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.833,
+          "posibles": 10,
+          "real": 0.8442111957875797
+        },
+        {
+          "id": "variables",
+          "nivel": 0.833,
+          "posibles": 4,
+          "real": 0.9622881832589095
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.833,
+          "posibles": 4,
+          "real": 0.8221146038976473
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.75,
+          "posibles": 6,
+          "real": 0.9638287214723632
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.649,
+          "posibles": 35,
+          "real": 0.97
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.813,
+          "posibles": 14,
+          "real": 0.9486873208315472
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.75,
+          "posibles": 18,
+          "real": 0.97
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.556,
+          "posibles": 16,
+          "real": 0.9061854347287
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.5,
+          "posibles": 12,
+          "real": 0.9344554761740304
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.417,
+          "posibles": 10,
+          "real": 0.6370957014106521
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.9,
+          "posibles": 8,
+          "real": 0.9694783475620407
+        }
+      ],
+      "habilidadFinal": 0.8800150778228447
+    },
+    {
+      "clase": "B",
+      "n": 2,
+      "entregas": 56,
+      "aprobadas": 37,
+      "fallidas": 19,
+      "leccionesCompletas": 7,
+      "sinIntentos": 5,
+      "motivos": {
+        "siguiente": 39,
+        "hermana": 9,
+        "sube_nivel": 4
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.727,
+          "posibles": 9,
+          "real": 0.7422329180029167
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.714,
+          "posibles": 5,
+          "real": 0.7985294198728959
+        },
+        {
+          "id": "representar",
+          "nivel": 0.714,
+          "posibles": 5,
+          "real": 0.7168286050930073
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.533,
+          "posibles": 13,
+          "real": 0.7563860057544382
+        },
+        {
+          "id": "variables",
+          "nivel": 0.571,
+          "posibles": 5,
+          "real": 0.6769613435423977
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.571,
+          "posibles": 5,
+          "real": 0.5995838709003917
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.5,
+          "posibles": 8,
+          "real": 0.6712892471403442
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.846,
+          "posibles": 24,
+          "real": 0.9228603841347145
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.867,
+          "posibles": 13,
+          "real": 0.8647255989079781
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.938,
+          "posibles": 14,
+          "real": 0.8788650799894019
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.267,
+          "posibles": 13,
+          "real": 0.7307404997720282
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.182,
+          "posibles": 9,
+          "real": 0.597577044224733
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.5,
+          "posibles": 8,
+          "real": 0.5501273744406414
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.75,
+          "posibles": 10,
+          "real": 0.8771159232359044
+        }
+      ],
+      "habilidadFinal": 0.7417016653579852
+    },
+    {
+      "clase": "B",
+      "n": 3,
+      "entregas": 62,
+      "aprobadas": 36,
+      "fallidas": 26,
+      "leccionesCompletas": 7,
+      "sinIntentos": 5,
+      "motivos": {
+        "siguiente": 40,
+        "hermana": 7,
+        "sube_nivel": 2
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.7,
+          "posibles": 8,
+          "real": 0.8577492336676591
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.714,
+          "posibles": 5,
+          "real": 0.6720811533935012
+        },
+        {
+          "id": "representar",
+          "nivel": 0.571,
+          "posibles": 5,
+          "real": 0.7448270688290762
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.588,
+          "posibles": 15,
+          "real": 0.9235482857821652
+        },
+        {
+          "id": "variables",
+          "nivel": 0.714,
+          "posibles": 5,
+          "real": 0.7121260568909065
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.714,
+          "posibles": 5,
+          "real": 0.7046575993263509
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.5,
+          "posibles": 10,
+          "real": 0.8575223627004899
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.667,
+          "posibles": 28,
+          "real": 0.97
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.571,
+          "posibles": 19,
+          "real": 0.9611787754102956
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.4,
+          "posibles": 18,
+          "real": 0.7998011684389705
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.6,
+          "posibles": 13,
+          "real": 0.8252698409261132
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.636,
+          "posibles": 9,
+          "real": 0.799909534933957
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.357,
+          "posibles": 12,
+          "real": 0.6903483861447649
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.692,
+          "posibles": 11,
+          "real": 0.9069111109768452
+        }
+      ],
+      "habilidadFinal": 0.8161378983872208
+    },
+    {
+      "clase": "B",
+      "n": 4,
+      "entregas": 54,
+      "aprobadas": 39,
+      "fallidas": 15,
+      "leccionesCompletas": 9,
+      "sinIntentos": 3,
+      "motivos": {
+        "siguiente": 38,
+        "hermana": 5,
+        "sube_nivel": 4
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.8,
+          "posibles": 8,
+          "real": 0.9045391298317293
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.625,
+          "posibles": 6,
+          "real": 0.7309966263218513
+        },
+        {
+          "id": "representar",
+          "nivel": 0.714,
+          "posibles": 5,
+          "real": 0.8723565099489548
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.643,
+          "posibles": 12,
+          "real": 0.9224648723229626
+        },
+        {
+          "id": "variables",
+          "nivel": 0.571,
+          "posibles": 5,
+          "real": 0.7443548471459289
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.571,
+          "posibles": 5,
+          "real": 0.8132229853197345
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.667,
+          "posibles": 7,
+          "real": 0.7730472758642296
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.792,
+          "posibles": 22,
+          "real": 0.97
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.813,
+          "posibles": 14,
+          "real": 0.9168133750097439
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.444,
+          "posibles": 16,
+          "real": 0.875817856491445
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.909,
+          "posibles": 9,
+          "real": 0.8048248641339458
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.875,
+          "posibles": 6,
+          "real": 0.8701152159194497
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.5,
+          "posibles": 8,
+          "real": 0.8187876617253527
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.75,
+          "posibles": 10,
+          "real": 0.843014331823887
+        }
+      ],
+      "habilidadFinal": 0.8471682537042298
+    },
+    {
+      "clase": "B",
+      "n": 5,
+      "entregas": 54,
+      "aprobadas": 43,
+      "fallidas": 11,
+      "leccionesCompletas": 11,
+      "sinIntentos": 1,
+      "motivos": {
+        "siguiente": 39,
+        "sube_nivel": 5,
+        "hermana": 4
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.727,
+          "posibles": 9,
+          "real": 0.7607888007029708
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.625,
+          "posibles": 6,
+          "real": 0.6310811514703427
+        },
+        {
+          "id": "representar",
+          "nivel": 0.714,
+          "posibles": 5,
+          "real": 0.7752706190074647
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.833,
+          "posibles": 10,
+          "real": 0.9271454297061098
+        },
+        {
+          "id": "variables",
+          "nivel": 0.833,
+          "posibles": 4,
+          "real": 0.9088086533813431
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.833,
+          "posibles": 4,
+          "real": 0.9045446901032411
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.75,
+          "posibles": 6,
+          "real": 0.7231041129721785
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.75,
+          "posibles": 30,
+          "real": 0.9289508274849105
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.813,
+          "posibles": 14,
+          "real": 0.905537522013136
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.75,
+          "posibles": 18,
+          "real": 0.9277724494625923
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.643,
+          "posibles": 12,
+          "real": 0.8748505413152473
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.7,
+          "posibles": 8,
+          "real": 0.692767978466571
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.7,
+          "posibles": 8,
+          "real": 0.8283133943053229
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.9,
+          "posibles": 8,
+          "real": 0.9525571408017348
+        }
+      ],
+      "habilidadFinal": 0.8386780936566546
+    },
+    {
+      "clase": "B",
+      "n": 6,
+      "entregas": 68,
+      "aprobadas": 33,
+      "fallidas": 35,
+      "leccionesCompletas": 5,
+      "sinIntentos": 7,
+      "motivos": {
+        "siguiente": 37,
+        "hermana": 8,
+        "sube_nivel": 3,
+        "baja_nivel": 1
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.727,
+          "posibles": 9,
+          "real": 0.7344203754583998
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.714,
+          "posibles": 5,
+          "real": 0.5627724593997241
+        },
+        {
+          "id": "representar",
+          "nivel": 0.714,
+          "posibles": 5,
+          "real": 0.47036379645979626
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.263,
+          "posibles": 17,
+          "real": 0.5023550672874152
+        },
+        {
+          "id": "variables",
+          "nivel": 0.429,
+          "posibles": 5,
+          "real": 0.6096381304564268
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.429,
+          "posibles": 5,
+          "real": 0.4258064580536099
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.214,
+          "posibles": 12,
+          "real": 0.4760596081854191
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.4,
+          "posibles": 43,
+          "real": 0.8431309050934012
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.55,
+          "posibles": 18,
+          "real": 0.6796904773249967
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.419,
+          "posibles": 29,
+          "real": 0.8111623667061749
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.188,
+          "posibles": 14,
+          "real": 0.6624624617720413
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.167,
+          "posibles": 10,
+          "real": 0.565512585015339
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.5,
+          "posibles": 8,
+          "real": 0.5023268088446196
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.692,
+          "posibles": 11,
+          "real": 0.7435350938849227
+        }
+      ],
+      "habilidadFinal": 0.6135168995673063
+    },
+    {
+      "clase": "B",
+      "n": 7,
+      "entregas": 67,
+      "aprobadas": 42,
+      "fallidas": 25,
+      "leccionesCompletas": 10,
+      "sinIntentos": 2,
+      "motivos": {
+        "siguiente": 40,
+        "hermana": 6,
+        "sube_nivel": 4
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.636,
+          "posibles": 9,
+          "real": 0.8017907275082622
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.556,
+          "posibles": 7,
+          "real": 0.8858799405615914
+        },
+        {
+          "id": "representar",
+          "nivel": 0.833,
+          "posibles": 4,
+          "real": 0.7728271081107089
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.625,
+          "posibles": 14,
+          "real": 0.9222624827159533
+        },
+        {
+          "id": "variables",
+          "nivel": 0.455,
+          "posibles": 9,
+          "real": 0.7646439696968257
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.455,
+          "posibles": 9,
+          "real": 0.8462827999864353
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.857,
+          "posibles": 5,
+          "real": 0.8365952337111664
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.632,
+          "posibles": 36,
+          "real": 0.97
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.565,
+          "posibles": 21,
+          "real": 0.9592478034579155
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.609,
+          "posibles": 21,
+          "real": 0.8816402174457987
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.625,
+          "posibles": 14,
+          "real": 0.8850494500774038
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.538,
+          "posibles": 11,
+          "real": 0.8713523023141504
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.875,
+          "posibles": 6,
+          "real": 0.7044917656426484
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.6,
+          "posibles": 13,
+          "real": 0.8953607747149986
+        }
+      ],
+      "habilidadFinal": 0.8569588982817041
+    },
+    {
+      "clase": "B",
+      "n": 8,
+      "entregas": 59,
+      "aprobadas": 43,
+      "fallidas": 16,
+      "leccionesCompletas": 11,
+      "sinIntentos": 1,
+      "motivos": {
+        "siguiente": 39,
+        "hermana": 5,
+        "sube_nivel": 5
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.667,
+          "posibles": 10,
+          "real": 0.8791434162256512
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.833,
+          "posibles": 4,
+          "real": 0.6930437664349769
+        },
+        {
+          "id": "representar",
+          "nivel": 0.714,
+          "posibles": 5,
+          "real": 0.7765865541798591
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.714,
+          "posibles": 12,
+          "real": 0.8373843398283721
+        },
+        {
+          "id": "variables",
+          "nivel": 0.833,
+          "posibles": 4,
+          "real": 0.6549306037149658
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.833,
+          "posibles": 4,
+          "real": 0.7838413162037431
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.6,
+          "posibles": 8,
+          "real": 0.8462614611798545
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.75,
+          "posibles": 30,
+          "real": 0.9393379108619178
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.813,
+          "posibles": 14,
+          "real": 0.9675197222266853
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.833,
+          "posibles": 16,
+          "real": 0.9280087991080567
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.588,
+          "posibles": 15,
+          "real": 0.8462855098326026
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.636,
+          "posibles": 9,
+          "real": 0.8991780346807059
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.875,
+          "posibles": 6,
+          "real": 0.8077915078146972
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.571,
+          "posibles": 12,
+          "real": 0.8067575059973646
+        }
+      ],
+      "habilidadFinal": 0.8332907463063893
+    },
+    {
+      "clase": "B",
+      "n": 9,
+      "entregas": 57,
+      "aprobadas": 42,
+      "fallidas": 15,
+      "leccionesCompletas": 10,
+      "sinIntentos": 2,
+      "motivos": {
+        "siguiente": 39,
+        "hermana": 4,
+        "sube_nivel": 5
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.889,
+          "posibles": 7,
+          "real": 0.9600773941934475
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.833,
+          "posibles": 4,
+          "real": 0.9205527377864634
+        },
+        {
+          "id": "representar",
+          "nivel": 0.833,
+          "posibles": 4,
+          "real": 0.7484632862820253
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.5,
+          "posibles": 16,
+          "real": 0.940964304696563
+        },
+        {
+          "id": "variables",
+          "nivel": 0.444,
+          "posibles": 7,
+          "real": 0.8100904554368288
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.444,
+          "posibles": 7,
+          "real": 0.8917605893118733
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.545,
+          "posibles": 9,
+          "real": 0.9065012375803739
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.667,
+          "posibles": 34,
+          "real": 0.97
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.765,
+          "posibles": 15,
+          "real": 0.97
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.714,
+          "posibles": 19,
+          "real": 0.9491904535646689
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.667,
+          "posibles": 13,
+          "real": 0.9614433463834847
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.7,
+          "posibles": 8,
+          "real": 0.8775144553275401
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.5,
+          "posibles": 8,
+          "real": 0.9457170890296603
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.9,
+          "posibles": 8,
+          "real": 0.97
+        }
+      ],
+      "habilidadFinal": 0.9158768106852093
+    },
+    {
+      "clase": "B",
+      "n": 10,
+      "entregas": 71,
+      "aprobadas": 21,
+      "fallidas": 50,
+      "leccionesCompletas": 2,
+      "sinIntentos": 10,
+      "motivos": {
+        "siguiente": 36,
+        "hermana": 8
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.429,
+          "posibles": 12,
+          "real": 0.5730184362273837
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.833,
+          "posibles": 4,
+          "real": 0.3424583717730495
+        },
+        {
+          "id": "representar",
+          "nivel": 0.5,
+          "posibles": 6,
+          "real": 0.2591432064356025
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.192,
+          "posibles": 24,
+          "real": 0.5526869495746123
+        },
+        {
+          "id": "variables",
+          "nivel": 0.273,
+          "posibles": 9,
+          "real": 0.39599688338684164
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.273,
+          "posibles": 9,
+          "real": 0.5014169127147254
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.176,
+          "posibles": 15,
+          "real": 0.5310536354170964
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.321,
+          "posibles": 26,
+          "real": 0.7586231436091785
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.304,
+          "posibles": 21,
+          "real": 0.5436670798216232
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.2,
+          "posibles": 13,
+          "real": 0.2964017703441264
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.333,
+          "posibles": 16,
+          "real": 0.5896907355421365
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.214,
+          "posibles": 12,
+          "real": 0.3596817569103633
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.083,
+          "posibles": 10,
+          "real": 0.2221885523086515
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.333,
+          "posibles": 10,
+          "real": 0.4021774619703504
+        }
+      ],
+      "habilidadFinal": 0.45201463543112436
+    },
+    {
+      "clase": "B",
+      "n": 11,
+      "entregas": 73,
+      "aprobadas": 38,
+      "fallidas": 35,
+      "leccionesCompletas": 6,
+      "sinIntentos": 6,
+      "motivos": {
+        "siguiente": 41,
+        "hermana": 8,
+        "sube_nivel": 3
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.538,
+          "posibles": 11,
+          "real": 0.806861781395945
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.4,
+          "posibles": 8,
+          "real": 0.714759280860104
+        },
+        {
+          "id": "representar",
+          "nivel": 0.625,
+          "posibles": 6,
+          "real": 0.6276660736576469
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.5,
+          "posibles": 16,
+          "real": 0.8559217090758457
+        },
+        {
+          "id": "variables",
+          "nivel": 0.444,
+          "posibles": 7,
+          "real": 0.5578857774461017
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.444,
+          "posibles": 7,
+          "real": 0.5920208079082407
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.545,
+          "posibles": 9,
+          "real": 0.5952403172088595
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.575,
+          "posibles": 38,
+          "real": 0.940247291611453
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.545,
+          "posibles": 20,
+          "real": 0.8886473729160199
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.519,
+          "posibles": 25,
+          "real": 0.7571780040326861
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.714,
+          "posibles": 12,
+          "real": 0.7902361804645782
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.636,
+          "posibles": 9,
+          "real": 0.6323724744988939
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.417,
+          "posibles": 10,
+          "real": 0.6154908332829285
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.533,
+          "posibles": 13,
+          "real": 0.709920504406391
+        }
+      ],
+      "habilidadFinal": 0.7203177434832638
+    },
+    {
+      "clase": "B",
+      "n": 12,
+      "entregas": 70,
+      "aprobadas": 41,
+      "fallidas": 29,
+      "leccionesCompletas": 8,
+      "sinIntentos": 4,
+      "motivos": {
+        "siguiente": 43,
+        "hermana": 7,
+        "baja_nivel": 1,
+        "sube_nivel": 1
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.615,
+          "posibles": 11,
+          "real": 0.7490282676161308
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.625,
+          "posibles": 6,
+          "real": 0.5527054067922055
+        },
+        {
+          "id": "representar",
+          "nivel": 0.556,
+          "posibles": 7,
+          "real": 0.5195626536123604
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.435,
+          "posibles": 21,
+          "real": 0.8102876101390855
+        },
+        {
+          "id": "variables",
+          "nivel": 0.714,
+          "posibles": 5,
+          "real": 0.4441306583256489
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.714,
+          "posibles": 5,
+          "real": 0.6624571834943815
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.333,
+          "posibles": 16,
+          "real": 0.6468050000720811
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.511,
+          "posibles": 45,
+          "real": 0.9215571361127941
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.684,
+          "posibles": 17,
+          "real": 0.7873457592210401
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.536,
+          "posibles": 26,
+          "real": 0.7436663508443166
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.769,
+          "posibles": 11,
+          "real": 0.6933311442127241
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.875,
+          "posibles": 6,
+          "real": 0.6291503568905795
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.5,
+          "posibles": 8,
+          "real": 0.3544464272033752
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.583,
+          "posibles": 10,
+          "real": 0.7526670374240733
+        }
+      ],
+      "habilidadFinal": 0.6619386422829141
+    },
+    {
+      "clase": "B",
+      "n": 13,
+      "entregas": 64,
+      "aprobadas": 31,
+      "fallidas": 33,
+      "leccionesCompletas": 4,
+      "sinIntentos": 8,
+      "motivos": {
+        "siguiente": 35,
+        "hermana": 9,
+        "sube_nivel": 4,
+        "baja_nivel": 1
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.385,
+          "posibles": 11,
+          "real": 0.6658668300285613
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.444,
+          "posibles": 7,
+          "real": 0.5245823471126371
+        },
+        {
+          "id": "representar",
+          "nivel": 0.444,
+          "posibles": 7,
+          "real": 0.6960168746330351
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.529,
+          "posibles": 15,
+          "real": 0.6399190488250683
+        },
+        {
+          "id": "variables",
+          "nivel": 0.4,
+          "posibles": 8,
+          "real": 0.6105805105267463
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.4,
+          "posibles": 8,
+          "real": 0.42608836021466673
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.667,
+          "posibles": 7,
+          "real": 0.7106530511466529
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.645,
+          "posibles": 29,
+          "real": 0.7847477919327029
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.5,
+          "posibles": 20,
+          "real": 0.6296413317147684
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.611,
+          "posibles": 16,
+          "real": 0.6272496095691945
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.714,
+          "posibles": 12,
+          "real": 0.6022043632190769
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.636,
+          "posibles": 9,
+          "real": 0.6829407433188486
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.5,
+          "posibles": 8,
+          "real": 0.47986034982337633
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.417,
+          "posibles": 10,
+          "real": 0.5224198798557533
+        }
+      ],
+      "habilidadFinal": 0.6144836494229349
+    },
+    {
+      "clase": "B",
+      "n": 14,
+      "entregas": 62,
+      "aprobadas": 36,
+      "fallidas": 26,
+      "leccionesCompletas": 7,
+      "sinIntentos": 5,
+      "motivos": {
+        "siguiente": 37,
+        "hermana": 5,
+        "sube_nivel": 5
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.6,
+          "posibles": 8,
+          "real": 0.694093596174317
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.444,
+          "posibles": 7,
+          "real": 0.6443390103783294
+        },
+        {
+          "id": "representar",
+          "nivel": 0.833,
+          "posibles": 4,
+          "real": 0.5229208525794229
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.692,
+          "posibles": 11,
+          "real": 0.7541190424558293
+        },
+        {
+          "id": "variables",
+          "nivel": 0.5,
+          "posibles": 6,
+          "real": 0.5491194315487689
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.5,
+          "posibles": 6,
+          "real": 0.5967404486793932
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.857,
+          "posibles": 5,
+          "real": 0.5823500846036016
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.656,
+          "posibles": 30,
+          "real": 0.9330325214019098
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.4,
+          "posibles": 18,
+          "real": 0.8528666570280932
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.833,
+          "posibles": 16,
+          "real": 0.8225765982596985
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.5,
+          "posibles": 16,
+          "real": 0.7471655220565352
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.583,
+          "posibles": 10,
+          "real": 0.6662303953568317
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.083,
+          "posibles": 10,
+          "real": 0.5974860225520089
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.643,
+          "posibles": 12,
+          "real": 0.8038180813828568
+        }
+      ],
+      "habilidadFinal": 0.6976327331755426
+    },
+    {
+      "clase": "B",
+      "n": 15,
+      "entregas": 53,
+      "aprobadas": 29,
+      "fallidas": 24,
+      "leccionesCompletas": 8,
+      "sinIntentos": 4,
+      "motivos": {
+        "siguiente": 27,
+        "hermana": 4,
+        "reto": 5,
+        "baja_nivel": 1
+      },
+      "estimacion": [
+        {
+          "id": "pasos-precisos",
+          "nivel": 0.545,
+          "posibles": 9,
+          "real": 0.6717888536995548
+        },
+        {
+          "id": "descomponer",
+          "nivel": 0.625,
+          "posibles": 6,
+          "real": 0.7345825371584166
+        },
+        {
+          "id": "representar",
+          "nivel": 0.429,
+          "posibles": 5,
+          "real": 0.7294474562637673
+        },
+        {
+          "id": "asignacion",
+          "nivel": 0.455,
+          "posibles": 20,
+          "real": 0.8487969539892507
+        },
+        {
+          "id": "variables",
+          "nivel": 0.625,
+          "posibles": 6,
+          "real": 0.7492501058068489
+        },
+        {
+          "id": "tipos",
+          "nivel": 0.625,
+          "posibles": 6,
+          "real": 0.5931470489704932
+        },
+        {
+          "id": "operadores",
+          "nivel": 0.375,
+          "posibles": 14,
+          "real": 0.6666023339757484
+        },
+        {
+          "id": "entrada",
+          "nivel": 0.528,
+          "posibles": 34,
+          "real": 0.9097925755570198
+        },
+        {
+          "id": "mostrar",
+          "nivel": 0.6,
+          "posibles": 18,
+          "real": 0.841113983430084
+        },
+        {
+          "id": "condicionales",
+          "nivel": 0.857,
+          "posibles": 5,
+          "real": 0.5085661239494068
+        },
+        {
+          "id": "ciclos",
+          "nivel": 0.467,
+          "posibles": 13,
+          "real": 0.6579063159592837
+        },
+        {
+          "id": "contar-acumular",
+          "nivel": 0.5,
+          "posibles": 8,
+          "real": 0.7217907733794936
+        },
+        {
+          "id": "funciones",
+          "nivel": 0.417,
+          "posibles": 10,
+          "real": 0.45491007474584
+        },
+        {
+          "id": "pagina-web",
+          "nivel": 0.6,
+          "posibles": 8,
+          "real": 0.6407671137012976
+        }
+      ],
+      "habilidadFinal": 0.694890160756179
+    }
+  ]
+}
