@@ -2,6 +2,8 @@ import { ref, watch, type Ref } from 'vue'
 import { esPestana, type PestanaLeccion } from '~/utils/estadoCurso'
 
 export type GrupoAbierto = { nivel: 'modulo' | 'tema'; id: number }
+/** Qué abrir en la pestaña «Lección» al llegar: escribir una explicación nueva o editar una (`?explicacion=nueva|34`). */
+export type ExplicacionPedida = { create?: boolean; editId?: number }
 
 /**
  * Qué está abierto en «Contenido del curso» vive en la dirección de la página (27/10, como en el prototipo del panel v2):
@@ -15,6 +17,7 @@ export function useNavegacionContenido(claseId: Ref<number | null>) {
   const leccionAbierta = ref<number | null>(null)
   const grupoAbierto = ref<GrupoAbierto | null>(null)
   const pestana = ref<PestanaLeccion>('leccion')
+  const explicacionPedida = ref<ExplicacionPedida | null>(null)
 
   function leerRuta() {
     const q = route.query
@@ -23,6 +26,8 @@ export function useNavegacionContenido(claseId: Ref<number | null>) {
     const tema = Number(q.tema) || null
     leccionAbierta.value = unidad
     pestana.value = esPestana(q.pestana) ? q.pestana : 'leccion'
+    const e = String(q.explicacion ?? '')
+    explicacionPedida.value = e === 'nueva' ? { create: true } : Number(e) > 0 ? { editId: Number(e) } : null
     grupoAbierto.value = unidad ? null : tema ? { nivel: 'tema', id: tema } : modulo ? { nivel: 'modulo', id: modulo } : null
   }
 
@@ -36,9 +41,12 @@ export function useNavegacionContenido(claseId: Ref<number | null>) {
     if (!reemplazar && import.meta.client) window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  /** Abre una lección (en la pestaña pedida) o, con null, vuelve al mapa del curso. */
-  function abrirLeccion(id: number | null, p?: PestanaLeccion) {
+  /** Abre una lección (en la pestaña pedida) o, con null, vuelve al mapa del curso. Con `explicacion`, abre la pestaña
+   *  «Lección» directo en el editor de esa explicación (o de una nueva): así ya no hace falta una ventana encima (P11). */
+  function abrirLeccion(id: number | null, p?: PestanaLeccion, explicacion?: ExplicacionPedida) {
     if (id === null) return ir({})
+    const e = explicacion?.create ? 'nueva' : explicacion?.editId ? String(explicacion.editId) : null
+    if (e) return ir({ unitId: String(id), explicacion: e })
     ir({ unitId: String(id), ...(p && p !== 'leccion' ? { pestana: p } : {}) })
   }
   function abrirGrupo(nivel: 'modulo' | 'tema', id: number) {
@@ -51,6 +59,6 @@ export function useNavegacionContenido(claseId: Ref<number | null>) {
 
   watch(() => route.fullPath, leerRuta, { immediate: true })
 
-  return { leccionAbierta, grupoAbierto, pestana, abrirLeccion, abrirGrupo, cambiarPestana }
+  return { leccionAbierta, grupoAbierto, pestana, explicacionPedida, abrirLeccion, abrirGrupo, cambiarPestana }
 }
 

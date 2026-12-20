@@ -163,3 +163,21 @@ describe('P59: menos pedidos en la primera visita', () => {
     expect(c).toContain('experimentalMinChunkSize: 10_000');
   });
 });
+
+describe('P11: sin la ventana vieja de explicaciones', () => {
+  it('crear o editar una explicación desde el árbol lleva a la pestaña «Lección» con ?explicacion=', () => {
+    const nav = leer('composables', 'useNavegacionContenido.ts');
+    expect(nav).toContain("explicacion?.create ? 'nueva'");
+    expect(nav).toContain("e === 'nueva' ? { create: true } : Number(e) > 0 ? { editId: Number(e) } : null");
+    const pagina = leer('pages', 'docente', 'contenidos.vue');
+    expect(pagina).not.toContain('<UnitLessonsModal');
+    expect(pagina).toContain(':explicacion="explicacionPedida"');
+  });
+  it('el panel abre el editor pedido y avisa cada cambio, para que el árbol y la guía no se queden atrás', () => {
+    const panel = leer('components', 'docente', 'UnitLessonsModal.vue');
+    expect(panel).toContain('void openModal(props.abrir ?? {})');
+    expect(panel).toContain("watch(lessons, (l) => emit('cambio', l), { deep: true })");
+    expect(panel).not.toContain('incrustado');
+    expect(leer('components', 'docente', 'contenidos', 'EditorUnidad.vue')).toContain('contenidos.explicaciones[leccion.id] = l');
+  });
+});

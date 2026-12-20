@@ -24,9 +24,8 @@ describe('el docente aprovecha el ancho de la pantalla', () => {
     expect(leer('pages', 'docente', 'clase', '[classId]', 'index.vue')).toContain('xl:grid-cols-[minmax(0,1fr),380px]');
     expect(leer('pages', 'docente', 'clase', '[classId]', 'ajustes.vue')).toContain('<div class="grid gap-6 lg:grid-cols-2 items-start">');
   });
-  it('las ventanas de editar un ejercicio, el banco y la explicación son anchas', () => {
+  it('las ventanas de editar un ejercicio y el banco son anchas (la explicación ya va en la página, P11)', () => {
     expect(leer('components', 'docente', 'ejercicios', 'VentanaEditarEjercicio.vue')).toContain('ancho="4xl"');
     expect(leer('components', 'docente', 'ejercicios', 'VentanaBancoEjercicios.vue')).toContain('ancho="4xl"');
-    expect(leer('components', 'docente', 'UnitLessonsModal.vue')).toContain('shadow-xl max-w-4xl');
   });
 });

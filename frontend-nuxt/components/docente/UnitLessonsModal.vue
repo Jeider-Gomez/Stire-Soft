@@ -1,19 +1,8 @@
 <template>
-  <!-- Con `incrustado` (Contenido del curso, 27/10) va dentro de la página, en la pestaña «Lección»: sin fondo oscuro ni
-       ventana encima, como en el prototipo del panel v2. Sin él, sigue siendo la ventana de siempre. -->
-  <Teleport to="body" :disabled="incrustado">
-    <div
-      v-if="isOpen"
-      :class="incrustado ? '' : 'fixed inset-0 z-50 flex items-center justify-center p-4'"
-      ref="dialogRef"
-      :role="incrustado ? undefined : 'dialog'"
-      :aria-modal="incrustado ? undefined : 'true'"
-      aria-labelledby="modal-lessons-title"
-      tabindex="-1"
-      @click.self="incrustado || handleClose()">
-      <div v-if="!incrustado" class="absolute inset-0 bg-base-texto-primario/40 backdrop-blur-sm" aria-hidden="true"></div>
-
-      <div class="relative bg-base-blanco rounded-2xl border w-full flex flex-col overflow-hidden" :class="incrustado ? 'border-base-borde-sutil' : 'border-base-borde-fuerte shadow-xl max-w-4xl max-h-[90vh]'">
+  <!-- Las explicaciones de una lección, dentro de la página (pestaña «Lección» de Contenido del curso, 27/10). Desde el
+       19/12 (P11) ya no hay versión en ventana: el árbol «Organizar el curso» lleva a esta pestaña con `?explicacion=`. -->
+  <div v-if="isOpen" ref="dialogRef" aria-labelledby="modal-lessons-title">
+      <div class="relative bg-base-blanco rounded-2xl border border-base-borde-sutil w-full flex flex-col overflow-hidden">
         <header class="p-5 border-b border-base-borde-sutil flex items-center justify-between gap-4">
           <div class="min-w-0">
             <p class="text-[11px] font-semibold text-base-texto-secundario">Lecciones</p>
@@ -29,13 +18,6 @@
               @click="abrirRecurso(null)"
               class="px-3 py-1.5 rounded-md borde-afordancia bg-base-blanco text-acento-ambar-fuerte font-bold text-xs hover:bg-acento-ambar/10 inline-flex items-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-acento-ambar-fuerte">
               <ImagePlus :size="14" aria-hidden="true" /> Recurso
-            </button>
-            <button title="Cerrar la explicación"
-              v-if="!incrustado"
-              @click="handleClose"
-              class="p-1.5 rounded text-slate-600 hover:text-base-texto-primario hover:bg-base-bg-secundario focus:outline-none focus:ring-2 focus:ring-acento-ambar-fuerte"
-              aria-label="Cerrar la explicación">
-              <X :size="18" aria-hidden="true" />
             </button>
           </div>
         </header>
@@ -130,7 +112,6 @@
         </div>
       </div>
     </div>
-  </Teleport>
 
   <!-- Editor a pantalla completa (fase C) -->
   <DocenteLessonEditor
@@ -156,7 +137,7 @@
 </template>
 
 <script setup lang="ts">
-import { Plus, X, FileText, ChevronUp, ChevronDown, Eye, EyeOff, Pencil, Trash2, ImagePlus, ScanEye } from 'lucide-vue-next'
+import { Plus, FileText, ChevronUp, ChevronDown, Eye, EyeOff, Pencil, Trash2, ImagePlus, ScanEye } from 'lucide-vue-next'
 import { NOMBRE_PROVEEDOR } from '~/utils/recursoSeguro'
 import { insertadosDe, type Insertados } from '~/utils/contenidoLeccion'
 import { useApi } from '~/composables/useApi'
@@ -181,13 +162,12 @@ const recursoForm = reactive({ open: false, order: 0, recurso: null as LessonIte
 
 const props = defineProps<{
   unit: { id: number; title: string } | null
-  /** Dentro de la página (pestaña «Lección» de Contenido del curso), no como ventana. */
-  incrustado?: boolean
+  /** Al llegar desde el árbol: escribir una explicación nueva o editar una (`?explicacion=` en la dirección). */
+  abrir?: { create?: boolean; editId?: number } | null
 }>()
 
-const emit = defineEmits<{
-  (e: 'close'): void
-}>()
+/** Cada cambio en la lista, para que el árbol y la guía de la lección se enteren sin recargar. */
+const emit = defineEmits<{ cambio: [lista: LessonItem[]] }>()
 
 const api = useApi()
 const { messageOf } = useApiErrorMessage()
@@ -228,7 +208,6 @@ async function openModal(opts: { create?: boolean; editId?: number } = {}) {
   feedbackMsg.value = null
   errorMsg.value = null
   lessonToDelete.value = null
-  if (!props.incrustado) nextTick(() => dialogRef.value?.focus())
   await fetchLessons()
   if (opts.create) openCreateForm()
   else if (opts.editId) {
@@ -245,18 +224,12 @@ useEscapeToClose(
     if (recursoForm.open) recursoForm.open = false
     else if (showForm.value) void editorRef.value?.cancelar()
     else if (lessonToDelete.value) lessonToDelete.value = null
-    else handleClose()
   }
 )
 
-// Incrustado, se abre solo y vuelve a cargar al elegir otra lección.
-watch(() => props.unit?.id, (id) => { if (props.incrustado && id) void openModal() }, { immediate: true })
-
-function handleClose() {
-  if (props.incrustado) return
-  isOpen.value = false
-  emit('close')
-}
+// Se abre solo y vuelve a cargar al elegir otra lección o al pedir otra explicación desde el árbol.
+watch([() => props.unit?.id, () => props.abrir?.create, () => props.abrir?.editId], ([id]) => { if (id) void openModal(props.abrir ?? {}) }, { immediate: true })
+watch(lessons, (l) => emit('cambio', l), { deep: true })
 
 async function fetchLessons() {
   if (!props.unit) return

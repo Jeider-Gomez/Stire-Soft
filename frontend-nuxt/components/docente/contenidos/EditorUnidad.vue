@@ -42,7 +42,7 @@
     </div>
 
     <div v-show="!comoEstudiante && pestana === 'leccion'" id="panel-leccion" role="tabpanel" aria-labelledby="pestana-leccion">
-      <UnitLessonsModal :unit="{ id: leccion.id, title: leccion.title }" incrustado />
+      <UnitLessonsModal :unit="{ id: leccion.id, title: leccion.title }" :abrir="explicacion" @cambio="(l) => contenidos && (contenidos.explicaciones[leccion.id] = l)" />
     </div>
     <div v-if="!comoEstudiante && pestana === 'actividades'" id="panel-actividades" role="tabpanel" aria-labelledby="pestana-actividades" class="space-y-2">
       <p class="text-xs text-base-texto-secundario">Lo que está en borrador no lo ve el estudiante.</p>
@@ -83,12 +83,15 @@ import UnitLessonsModal from '~/components/docente/UnitLessonsModal.vue'
 import { TEXTO_ESTADO, estadoDeLeccion, faltasDeLeccion, type EstadoLeccion, type LeccionConConteos, type PestanaLeccion } from '~/utils/estadoCurso'
 import type { LeccionDelArbol } from '~/utils/contenidosCurso'
 import { CLAVE_CONTENIDOS } from '~/composables/useContenidosCurso'
+import type { ExplicacionPedida } from '~/composables/useNavegacionContenido'
 
 type Leccion = LeccionDelArbol & LeccionConConteos
 const props = defineProps<{
   leccion: Leccion; ruta: { modulo: string; tema: string; moduloId: number; temaId: number }; classId: number; pestana: PestanaLeccion
   /** Los temas de la clase, para «Mover a otro tema». */
   temas: Array<{ id: number; titulo: string; modulo: string }>
+  /** Desde el árbol: abrir el editor de una explicación nueva o de una que ya existe. */
+  explicacion?: ExplicacionPedida | null
 }>()
 const emit = defineEmits<{
   volver: []; editar: [l: Leccion]; archivar: [l: Leccion]; ejercicios: [n: number]

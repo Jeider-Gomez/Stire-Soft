@@ -97,7 +97,7 @@
       <div class="min-w-0 space-y-8">
         <DocenteContenidosEditorUnidad v-if="leccionEnEditor" :key="leccionEnEditor.leccion.id" :leccion="leccionEnEditor.leccion"
           :ruta="leccionEnEditor" :class-id="selectedClassId!" :pestana="pestana" @update:pestana="cambiarPestana" @ir-grupo="abrirGrupo"
-          :temas="temasDeLaClase" @mover-a="moverLeccionA"
+          :temas="temasDeLaClase" :explicacion="explicacionPedida" @mover-a="moverLeccionA"
           @renombrar="renombrarLeccion" @volver="abrirLeccion(null)" @editar="openEditUnitModal" @archivar="confirmArchiveUnit"
           @ejercicios="(n) => setExerciseCount(leccionEnEditor!.leccion.id, n)" />
         <DocenteContenidosPanelGrupo v-else-if="grupoEnPanel" :key="`${grupoEnPanel.nivel}-${grupoEnPanel.grupo.id}`" v-bind="grupoEnPanel"
@@ -153,12 +153,6 @@
       @cerrar="confirmacion = null"
       @confirmar="ejecutarEliminar"
       @archivar="onArchivar" />
-
-    <!-- Modal para gestionar Lecciones de una unidad -->
-    <UnitLessonsModal
-      ref="lessonsModalRef"
-      :unit="selectedUnitForLessons"
-      @close="onLessonsModalClosed" />
   </div>
 </template>
 
@@ -166,10 +160,9 @@
 // Contenidos del curso (DOC-V02): la página organiza el árbol y abre una ventana a la vez; los datos y la API están en
 // composables/useContenidosCurso.ts y cada ventana en components/docente/contenidos/ (PAT-01 y PAT-04; antes un solo
 // archivo de 1131 líneas con cuatro ventanas y sus llamadas a la API).
-import { computed, nextTick, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
 import { EVENTO_CONTENIDO_CAMBIO } from '~/utils/asistenteDocente'
 import { ListTree, Archive, BookOpen, Check, ChevronRight, CopyPlus, EyeOff, FileText, Folder, Loader2, Pencil, Plus, Trash2, TriangleAlert } from 'lucide-vue-next'
-import UnitLessonsModal from '~/components/docente/UnitLessonsModal.vue'
 import { CLAVE_CONTENIDOS, useContenidosCurso } from '~/composables/useContenidosCurso'
 import { useContenidosAcciones } from '~/composables/useContenidosAcciones'
 import { useAvisos } from '~/composables/useAvisos'
@@ -276,10 +269,6 @@ function onArchivar() {
   void loadSections()
 }
 
-// Crear módulos, temas y lecciones, y escribir las explicaciones: sus ventanas ya eran componentes aparte.
-const lessonsModalRef = ref<InstanceType<typeof UnitLessonsModal> | null>(null)
-const selectedUnitForLessons = ref<{ id: number; title: string } | null>(null)
-
 // Crear módulo, tema o lección: una sola ventana (VentanaCrear) sobre la base común.
 function openNewModuleModal() {
   if (selectedClassId.value) ventana.value = { tipo: 'crear', nivel: 'modulo', padreId: selectedClassId.value, orden: mayorOrden(sections.value) + 1 }
@@ -292,7 +281,7 @@ function openNewUnitModal(sec: ModuloDelArbol, topic: TemaDelArbol) {
 }
 // Qué está abierto a la derecha lo dice la dirección (useNavegacionContenido.ts): la lección (EditorUnidad.vue) en su
 // pestaña, un módulo o un tema (PanelGrupo.vue), o nada (el mapa del curso).
-const { leccionAbierta, grupoAbierto, pestana, abrirLeccion, abrirGrupo, cambiarPestana } = useNavegacionContenido(selectedClassId)
+const { leccionAbierta, grupoAbierto, pestana, explicacionPedida, abrirLeccion, abrirGrupo, cambiarPestana } = useNavegacionContenido(selectedClassId)
 const organizar = useOrganizarCurso(estado)
 const route = useRoute()
 const arbolMovil = ref(false)
@@ -328,14 +317,10 @@ const { grupoEnPanel, agregarEnGrupo, publicarGrupo, archivarGrupo, duplicarGrup
   nuevoTema: (m) => crearYAbrir('tema', m), nuevaLeccion: (t) => crearYAbrir('leccion', t), archivarModulo: confirmArchiveModule, archivarTema: confirmArchiveTopic,
   duplicarTema: async (t) => { const id = await organizar.duplicarTema(t); if (id) abrirGrupo('tema', id) }, alternarAbierto: organizar.alternarAbiertoSiempre,
 })
+/** La explicación se edita en la página, en la pestaña «Lección» (27/10); desde el 19/12 (P11) también al crearla o al
+ *  editar una desde el árbol, sin la ventana vieja encima. */
 function openLessonsModal(unit: LeccionDelArbol, opts: { create?: boolean; editId?: number } = {}) {
-  // Desde el 27/10 la explicación se edita en la página, en la pestaña «Lección» (sin ventana encima).
-  if (!opts.create && !opts.editId) { abrirLeccion(unit.id); return }
-  selectedUnitForLessons.value = { id: unit.id, title: unit.title }
-  nextTick(() => lessonsModalRef.value?.openModal(opts))
-}
-function onLessonsModalClosed() {
-  if (selectedUnitForLessons.value) void loadLessons(selectedUnitForLessons.value.id)
+  abrirLeccion(unit.id, 'leccion', opts)
 }
 /** Lo recién creado se agrega al árbol en su lugar, sin recargar. */
 function onCreado(creado: ModuloDelArbol | TemaDelArbol | LeccionDelArbol) {
