@@ -72,12 +72,14 @@ describe('la página', () => {
   });
   it('la explicación se edita en la página (pestaña «Lección»), no en una ventana encima', () => {
     const editor = leer('components', 'docente', 'contenidos', 'EditorUnidad.vue');
-    expect(editor).toContain('<UnitLessonsModal :unit="{ id: leccion.id, title: leccion.title }" incrustado />');
+    expect(editor).toContain('<UnitLessonsModal :unit="{ id: leccion.id, title: leccion.title }" :abrir="explicacion"');
     for (const p of ["texto: 'Lección'", "texto: 'Actividades'", "texto: 'Ajustes'"]) expect(editor).toContain(p);
     const modal = leer('components', 'docente', 'UnitLessonsModal.vue');
-    expect(modal).toContain('<Teleport to="body" :disabled="incrustado">');
-    expect(modal).toContain(":role=\"incrustado ? undefined : 'dialog'\"");
-    expect(pagina).toContain('if (!opts.create && !opts.editId) { abrirLeccion(unit.id); return }');
+    // P11 (19/12): ya no hay versión en ventana; crear o editar desde el árbol lleva a la pestaña con `?explicacion=`.
+    expect(modal).not.toContain('<Teleport');
+    expect(modal).not.toContain("'dialog'");
+    expect(pagina).toContain("abrirLeccion(unit.id, 'leccion', opts)");
+    expect(pagina).not.toContain('lessonsModalRef');
   });
   it('desde la lección se le puede pedir al Asistente', () => {
     expect(leer('components', 'docente', 'contenidos', 'EditorUnidad.vue')).toContain('Pedírselo al Asistente');

@@ -1,13 +1,15 @@
 # Documentación de STIRE
 
 Si llegas a continuar el proyecto, empieza por **[`CONTINUAR_STIRE.md`](CONTINUAR_STIRE.md)**: qué es, en qué estado
-queda, cómo montarlo con tus cuentas y qué preguntas de investigación siguen abiertas.
+queda, cómo montarlo con tus cuentas y qué preguntas de investigación siguen abiertas. Si prefieres leerla de corrido o
+imprimirla, está junto con el despliegue en **[`GUIA_CONTINUAR_STIRE.pdf`](GUIA_CONTINUAR_STIRE.pdf)**.
 
 ## Empieza aquí
 
 | Si quieres… | Abre |
 |---|---|
 | **Continuar el proyecto** (estado, primer día, preguntas abiertas) | [`CONTINUAR_STIRE.md`](CONTINUAR_STIRE.md) |
+| Todo lo anterior y el despliegue **en un PDF** para leer o imprimir (`npm run docs:guia-pdf` lo regenera) | [`GUIA_CONTINUAR_STIRE.pdf`](GUIA_CONTINUAR_STIRE.pdf) |
 | **Desplegarlo** en Azure for Students + Vercel, paso a paso y gratis | [`DESPLIEGUE.md`](DESPLIEGUE.md) |
 | Lo que falta, numerado (P01, P02…) | [`PENDIENTES.md`](PENDIENTES.md) |
 | Qué hace cada pantalla | [`INVENTARIO_STIRE.md`](INVENTARIO_STIRE.md) |

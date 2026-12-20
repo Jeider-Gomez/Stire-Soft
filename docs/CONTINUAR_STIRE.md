@@ -4,7 +4,10 @@ Para quien recibe el proyecto: otro estudiante, un semillero, un docente o una n
 qué es STIRE, en qué estado queda, cómo ponerlo a andar con tus propias cuentas y **qué preguntas de investigación
 quedaron abiertas**, con los datos que ya hay y lo que falta para cerrarlas.
 
-Última revisión: **19/12/2026**, al cierre del semestre 2026-2.
+Última revisión: **20/12/2026**, al cierre del semestre 2026-2.
+
+> **¿Prefieres leerla de corrido o imprimirla?** Esta guía, la de despliegue y la forma de trabajar están juntas en
+> un PDF: [`GUIA_CONTINUAR_STIRE.pdf`](GUIA_CONTINUAR_STIRE.pdf). Se regenera con `npm run docs:guia-pdf`.
 
 ---
 
@@ -23,12 +26,12 @@ Universidad de Córdoba en el curso Diseño y Desarrollo de Software Educativo I
 
 Tecnología: NestJS 11 + TypeORM + MariaDB (backend), Nuxt 3 estático (frontend), Docker + Caddy en una VM.
 
-## 2. En qué estado queda (19/12/2026)
+## 2. En qué estado queda (20/12/2026)
 
 | Qué | Estado |
 |---|---|
 | Aplicación | En producción: https://stire-soft.vercel.app (frontend) y https://stire-unicor.duckdns.org (API), en la cuenta de Azure for Students de Jeider Gómez. **Esa máquina no se hereda**: quien continúe monta la suya (sección 4) |
-| Código | Versión **`v3.0.0`**: el commit `d8b25a8` de `main` es el punto de retorno (`git checkout v3.0.0`, o ese commit si la etiqueta aún no está). `main` compila y pasa ≈3100 pruebas; GitHub lo comprueba solo en cada cambio (pestaña *Actions*). El servidor quedó al día con `main` del 20/11, salvo el commit `746a82e` (mejora del juez al entregar), que falta desplegar |
+| Código | Versión **`v3.0.0`**: el commit `d8b25a8` de `main` es el punto de retorno (`git checkout v3.0.0`, o ese commit si la etiqueta aún no está). `main` compila y pasa ≈3100 pruebas; GitHub lo comprueba solo en cada cambio (pestaña *Actions*). El servidor quedó al día con `main` del 20/11, salvo el commit `746a82e` (mejora del juez al entregar), que falta desplegar. Después de `v3.0.0` solo hubo cambios de frontend y documentación (P11, 20/12) |
 | Contenido | Dos cursos completos como datos: Fundamentos de Algoritmia 203413 y Pensamiento algorítmico desde cero (`src/seeds/cursos/`, `docs/cursos/`) |
 | Evaluación con personas | 10 personas (familiares y conocidos de distintos lugares, **no** estudiantes del curso), 4 respuestas SUS, evaluación heurística humana del equipo, auditoría de accesibilidad, simulaciones de docente y estudiantes |
 | Artículos | Uno para *Acta Scientiæ Informaticæ* (6 páginas, completo salvo datos de autores) y un borrador para la revista RIED (implementación y evaluación) |

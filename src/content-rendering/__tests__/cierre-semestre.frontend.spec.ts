@@ -163,3 +163,39 @@ describe('P59: menos pedidos en la primera visita', () => {
     expect(c).toContain('experimentalMinChunkSize: 10_000');
   });
 });
+
+describe('P11: sin la ventana vieja de explicaciones', () => {
+  it('crear o editar una explicación desde el árbol lleva a la pestaña «Lección» con ?explicacion=', () => {
+    const nav = leer('composables', 'useNavegacionContenido.ts');
+    expect(nav).toContain("explicacion?.create ? 'nueva'");
+    expect(nav).toContain("e === 'nueva' ? { create: true } : Number(e) > 0 ? { editId: Number(e) } : null");
+    const pagina = leer('pages', 'docente', 'contenidos.vue');
+    expect(pagina).not.toContain('<UnitLessonsModal');
+    expect(pagina).toContain(':explicacion="explicacionPedida"');
+  });
+  it('el panel abre el editor pedido y avisa cada cambio, para que el árbol y la guía no se queden atrás', () => {
+    const panel = leer('components', 'docente', 'UnitLessonsModal.vue');
+    expect(panel).toContain('void openModal(props.abrir ?? {})');
+    expect(panel).toContain("watch(lessons, (l) => emit('cambio', l), { deep: true })");
+    expect(panel).not.toContain('incrustado');
+    expect(leer('components', 'docente', 'contenidos', 'EditorUnidad.vue')).toContain('contenidos.explicaciones[leccion.id] = l');
+  });
+});
+
+describe('la guía en PDF para quien continúe el proyecto', () => {
+  const repo = path.join(raiz, '..');
+  it('existe, es un PDF y el README la pone al inicio', () => {
+    const pdf = readFileSync(path.join(repo, 'docs', 'GUIA_CONTINUAR_STIRE.pdf'));
+    expect(pdf.subarray(0, 5).toString()).toBe('%PDF-');
+    const readme = readFileSync(path.join(repo, 'README.md'), 'utf8');
+    const aviso = readme.indexOf('(docs/GUIA_CONTINUAR_STIRE.pdf)');
+    expect(aviso).toBeGreaterThan(-1);
+    expect(aviso).toBeLessThan(readme.indexOf('## Qué hace'));
+  });
+  it('se regenera con un comando desde los Markdown', () => {
+    const pkg = JSON.parse(readFileSync(path.join(repo, 'package.json'), 'utf8'));
+    expect(pkg.scripts['docs:guia-pdf']).toBe('node scripts/docs/generar-guia-pdf.mjs');
+    const script = readFileSync(path.join(repo, 'scripts', 'docs', 'generar-guia-pdf.mjs'), 'utf8');
+    for (const md of ["'CONTINUAR_STIRE.md'", "'DESPLIEGUE.md'", "'TRASPASO_SESION.md'"]) expect(script).toContain(md);
+  });
+});

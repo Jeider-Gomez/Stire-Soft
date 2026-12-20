@@ -28,7 +28,6 @@ aquí (queda en `CHANGELOG.md` y en los commits) y su número no se reutiliza. E
 | P08 | «Mi progreso»: una frase y una acción arriba; lo demás plegado | 3 |
 | P09 | Lección del estudiante: decidir qué va primero y qué se pliega | 3 |
 | P10 | Asistente del docente con la cara de STIRE, el mismo lenguaje del Tutor y un lugar claro en el Inicio | 2–3 |
-| P11 | Docente: quitar las ventanas viejas que quedan (`UnitLessonsModal`) y llevar «Nuevo ejercicio» al panel de contenidos | 3 |
 | P12 | Administrador: desactivar y reactivar a la vista, borrado definitivo, «Eliminar mi cuenta», «Borrar usuarios de prueba» (marca `esPrueba`) | 3 |
 | P13 | **Evaluación heurística humana** con el instrumento del curso (Empower-peque-chef adaptado), repartida entre los 5: `docs/calidad/EVALUACION_HEURISTICA_HUMANA_S11.md`, hasta el jueves 5/11. Antes, Claude lleva a 5 lo que se pueda y lo registra en `docs/calidad/EVALUACION_HEURISTICA_PLAN_A_5.md`. La segunda, después de la remodelación, abre la v3.0.0 | 1 y 4 |
 | P34 | **Sesión con Jeider:** recorrer juntos el panel del docente y cómo se crean los ejercicios de programar (constructor y Asistente) para decidir qué se queda en el rediseño | 1 |

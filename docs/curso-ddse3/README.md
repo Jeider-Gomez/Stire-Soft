@@ -44,7 +44,7 @@ que la cumple y su estado. Leyenda: ✅ entregado · 🔄 en curso · 📅 segú
 | Mapa de navegación | [`3.3.3_MAPA_NAVEGACION.md`](../modesec/contenidos/3.3.3_MAPA_NAVEGACION.md) | ✅ |
 | Documento consolidado de la Fase II | [`FASE_II_DISENO_MULTIMEDIAL.md`](../modesec/FASE_II_DISENO_MULTIMEDIAL.md) · [presentación .pptx / .pdf](../modesec/entregables/) | ✅ |
 | Pitch en inglés de 1 minuto: guion (Hook · Problem · Solution · Tech Stack & CTA) | [`PITCH_RETO_01_EN.md`](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/docs/pitch/PITCH_RETO_01_EN.md) · [guía de pronunciación](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/docs/pitch/GUIA_PRONUNCIACION.md) | ✅ |
-| Pitch: prompt ROCAS utilizado | [Bitácora N.º 1 §2.2](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/docs/seguimiento/MONITOREO_SEMANAL_01.md) · versión entregada con su sección de evidencia ROCAS: [`_archivo/pitch/`](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/docs/_archivo/pitch/README.md) | ✅ |
+| Pitch: prompt ROCAS utilizado | [Bitácora N.º 1 §2.2](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/docs/seguimiento/MONITOREO_SEMANAL_01.md) · versión entregada con su sección de evidencia ROCAS: [`_archivo/pitch/`](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/docs/_archivo/pitch/README.md) · el pitch en PDF: [`material-visual/presentacion/`](../material-visual/presentacion/STIRE_Pitch_Ingles_60s.pdf) | ✅ |
 | Pitch progresivo (+30 s por reto) | Reto 1: 60 s · [Reto 2](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/docs/pitch/PITCH_RETO_02.md) · Reto 3: pendiente (Pedro, S07-P03) | 🔄 |
 
 ## 3. Guía de la Semana 03 — Interfaces, frontend en Nuxt y respaldo científico
@@ -131,7 +131,7 @@ Informaticæ, máximo 200: con 150 a 200 se cumplen las dos.
 | 7 | 21 – 25 sep | [N.º 6](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/docs/seguimiento/MONITOREO_SEMANAL_06.md) |
 | 8 | 28 sep – 2 oct | [N.º 7 — en curso](https://github.com/Jeider-Gomez/Stire-Soft/blob/ce334e9/MONITOREO_SEMANAL.md) |
 
-Evidencias de las reuniones (capturas con fecha): [`seguimiento/evidencias/`](https://github.com/Jeider-Gomez/Stire-Soft/tree/ce334e9/docs/seguimiento/evidencias).
+Evidencias de las reuniones (capturas con fecha): [`evidencias-reuniones/`](evidencias-reuniones/) — 18/09 (revisión del Trello de la semana 5 y de la bitácora) y 08/10 (reunión de la semana 8).
 
 ## 6. Guías originales del docente
 

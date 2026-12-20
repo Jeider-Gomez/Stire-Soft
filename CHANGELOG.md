@@ -12,6 +12,25 @@ entry to the oldest.
 
 ---
 
+## Después de v3.0.0 (sin versión todavía) · 20 de Diciembre de 2026
+
+- **P11 cerrado: sin la ventana vieja de explicaciones.** En «Contenido del curso», «Escribir la explicación» y
+  «Editar la explicación» del árbol «Organizar el curso» ya no abren una ventana encima: llevan a la pestaña «Lección»
+  con `?explicacion=nueva` o `?explicacion=<id>` y el editor se abre ahí. `UnitLessonsModal.vue` quedó solo en su forma
+  dentro de la página (405 → 378 líneas) y avisa cada cambio, así el árbol y la guía de la lección se actualizan sin
+  recargar. «Nuevo ejercicio» ya estaba en el panel de la lección. Probado en el navegador (editar y crear, 0 errores
+  de consola) y con pruebas en `cierre-semestre.frontend.spec.ts`. Solo frontend: no hace falta desplegar el servidor.
+- **Documentación recuperada de la limpieza:** las capturas de cómo era STIRE (primeras vistas del 15/09, variantes de
+  la fase 28, encuesta UX-08) en `docs/material-visual/07-historial/`, las fotos de las reuniones en
+  `docs/curso-ddse3/evidencias-reuniones/` y el pitch en PDF en `docs/material-visual/presentacion/`.
+- **Guía en PDF para quien continúe** (`docs/GUIA_CONTINUAR_STIRE.pdf`, 13 páginas, enlazada al inicio del `README.md`):
+  portada, `CONTINUAR_STIRE.md`, `DESPLIEGUE.md` (Azure for Students y Vercel) y cómo verificar. Se arma desde los
+  Markdown con `npm run docs:guia-pdf` (`scripts/docs/generar-guia-pdf.mjs`, con `marked` y el Chromium de Playwright);
+  una prueba comprueba que el PDF exista y que el README lo ponga antes de «Qué hace». `TRASPASO_SESION.md` §0 ter
+  resume el estado al 20/12.
+
+---
+
 ## v3.0.0 — cierre del semestre 2026-2 y proyecto listo para continuar · 19 de Diciembre de 2026
 
 Punto de retorno del proyecto: el commit `d8b25a8` de `main` (la fusión del Pull Request n.º 8), que lleva la etiqueta
