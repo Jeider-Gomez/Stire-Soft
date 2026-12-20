@@ -28,6 +28,13 @@
       </ul>
     </section>
 
+    <article v-if="resumenRecordados && resumenRecordados.total > 0" class="tarjeta-inicio p-4">
+      <h2 id="este-mes-titulo" class="m-0 font-poppins text-base font-bold text-base-texto-primario">Este mes recordaste</h2>
+      <p class="m-0 mt-1 text-sm text-base-texto-secundario">
+        Aprobaste {{ resumenRecordados.recordados }} de {{ resumenRecordados.total }} ejercicios calificados en los últimos 30 días.
+      </p>
+    </article>
+
     <div v-if="lista.length" class="grid gap-[18px] items-start" :class="recogida ? 'lg:grid-cols-[minmax(0,1fr)_48px]' : 'lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]'">
       <section id="tus-repasos" class="tarjeta-inicio scroll-mt-4" style="--acento: 209 47 58; --acento2: 124 58 237" aria-labelledby="titulo-tus-repasos">
         <div class="flex items-center gap-2.5 mb-2.5">
@@ -112,6 +119,7 @@ import { ubicacionLeccion } from '~/utils/leccionV3'
 definePageMeta({ layout: 'student' })
 
 const studentStore = useStudentStore()
+const { resumen: resumenRecordados } = useResumenRecordados()
 const lista = computed(() => studentStore.reviews)
 const grupos = computed(() => agruparRepasos(lista.value))
 const portada = computed(() => portadaRepasos(grupos.value))

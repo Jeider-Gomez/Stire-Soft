@@ -14,6 +14,12 @@ export const CALIDADES: Record<NombreCalidad, { texto: string; significa: string
   facil: { texto: 'Fácil', significa: 'Pasó al primer intento y estabas seguro (o era un reto).' },
 }
 
+/** Resultados aprobados y total de calificaciones de los últimos 30 días. */
+export function resumenRecordados(escala: Record<NombreCalidad, number>) {
+  const total = ORDEN_CALIDADES.reduce((n, calidad) => n + escala[calidad], 0)
+  return { total, recordados: total - escala['otra-vez'] }
+}
+
 /** Igual que calidadDeRepaso en el servidor: falló, varios intentos, primer intento, primer intento estando seguro. */
 export function calidadDelResultado(r: { aprobado: boolean; primerIntento: boolean; seguro: boolean }): NombreCalidad {
   if (!r.aprobado) return 'otra-vez'

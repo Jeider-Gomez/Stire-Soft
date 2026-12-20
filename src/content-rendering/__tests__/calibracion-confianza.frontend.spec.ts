@@ -67,6 +67,7 @@ describe('dónde se ve', () => {
 describe('cada resultado contado como en Anki', () => {
   const e = cargar<{
     calidadDelResultado: (r: { aprobado: boolean; primerIntento: boolean; seguro: boolean }) => string;
+    resumenRecordados: (escala: Record<string, number>) => { total: number; recordados: number };
     ORDEN_CALIDADES: string[];
   }>('escalaResultados');
 
@@ -81,6 +82,15 @@ describe('cada resultado contado como en Anki', () => {
   it('las claves son las mismas que cuenta el servidor', () => {
     const servidor = readFileSync(path.join(__dirname, '..', '..', 'common', 'utils', 'spaced-repetition.ts'), 'utf8');
     for (const c of e.ORDEN_CALIDADES) expect(servidor).toContain(`'${c}'`);
+  });
+
+  it('resume lo aprobado de los últimos 30 días y no crea el dato si no hubo resultados', () => {
+    expect(e.resumenRecordados({ 'otra-vez': 2, dificil: 1, bien: 3, facil: 4 })).toEqual({ total: 10, recordados: 8 });
+    expect(e.resumenRecordados({ 'otra-vez': 0, dificil: 0, bien: 0, facil: 0 })).toEqual({ total: 0, recordados: 0 });
+    const pagina = leer('pages', 'estudiante', 'repasos.vue');
+    expect(pagina).toContain('<article v-if="resumenRecordados && resumenRecordados.total > 0"');
+    expect(pagina).toContain('useResumenRecordados()');
+    expect(leer('composables', 'useResumenRecordados.ts')).toContain('/analytics/student/${id}/calibracion');
   });
 
   it('al calificar, el ejercicio dice cómo quedó para sus repasos; «Cómo avanzas» cuenta los de 30 días y explica el reto', () => {

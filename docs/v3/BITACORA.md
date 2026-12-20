@@ -59,6 +59,7 @@ Para el informe al profesor, separado de la prueba con personas:
 | Cambio de tema con un círculo (como remotion.dev); Apariencia como acceso rápido de dos íconos (claro/oscuro y contraste), lo demás en el perfil | `a1f735c`, `9b812d6` |
 | Menú del docente sin scroll (abierto y plegado); «Asistencia y notas» una sola entrada con sus dos pestañas dentro | `2b2496c`, `bf5a39e`, `37da8d1` |
 | El SUS por periodo: el admin elige desde qué fecha hasta cuál mira los resultados | `905f902` |
+| P-15 cerrado (20/12): «Este mes recordaste…» en Repasos, con el dato real de los últimos 30 días y oculto si no hay resultados (las competencias en Mi progreso ya estaban desde el 18/11). Solo frontend: usa `/analytics/student/:id/calibracion`, que ya estaba desplegado | este commit |
 | Barra de arriba solo con íconos; «Mi asistencia» como entrada fija del estudiante y el plan del curso fuera del menú; íconos más grandes y responsive | `9b812d6`, `ecb88e8`, `ce538c4` |
 
 ## Pendiente
@@ -76,7 +77,6 @@ Para el informe al profesor, separado de la prueba con personas:
 | P-18 | Inicio del docente: «practicaron esta semana», «asistencia abierta», «próxima sesión», sugerencia del Asistente | `src/class/`, `src/asistencia/` |
 | P-17 | Laboratorio: «Reto de la semana» y pantalla del docente para lo reportado | `src/proyectos/laboratorio*` |
 | P-16 | Mi clase y Mi cuenta: próxima sesión con horario, historial de notas, avisos por tipo, memoria del Tutor visible, eliminar la cuenta (30 días) | `src/asistencia/`, `src/users/`, `src/tutor/` |
-| P-15 | Competencias en Mi progreso y «Este mes recordaste…» en Repasos (no se muestran hasta tener el dato) | `src/analytics/`, `src/review-schedules/` |
 | P-14 | Ejercicios de respuesta abierta y por bloques | `src/activities/` |
 | P-13 | Ver la clase (nombre y docente) antes de unirse con un código | `src/class/`, `login.vue` |
 | P-12 | «Recordarme en este equipo» (sesión larga). Lo demás de la mascota ya se hizo el 16/11; faltan los detalles finos (contar qué hace cada enlace, reaccionar al tocarla, «{…}» al cargar) | `login.vue`, `MascotaEntrar.vue` |
